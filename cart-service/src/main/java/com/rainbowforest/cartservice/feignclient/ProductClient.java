@@ -14,4 +14,7 @@ public interface ProductClient {
 
     @GetMapping(value = "/product-variants/{variantId}")
     ProductVariantInfo getVariantById(@PathVariable(value = "variantId") Long variantId);
+
+    @GetMapping(value = "/products/batch")
+    java.util.List<Product> getProductsBatch(@org.springframework.web.bind.annotation.RequestParam(value = "ids") java.util.List<Long> ids);
 }

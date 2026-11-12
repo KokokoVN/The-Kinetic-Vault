@@ -159,29 +159,33 @@ export function ProductListAutoFilterForm(props: {
     searchParams,
   ]);
 
+  const inputCls =
+    "w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm text-slate-900 dark:text-white outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20";
+  const labelCls = "mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400";
+
   return (
     <form
       className="flex flex-wrap items-end gap-3 md:flex-nowrap md:gap-4 md:overflow-x-hidden"
       onSubmit={(e) => e.preventDefault()}
     >
       <div className="w-full min-w-0 md:flex-[2_2_0%]">
-        <label className="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-on-surface-variant">Tìm sản phẩm</label>
+        <label className={labelCls}>Tìm sản phẩm</label>
         <input
           type="text"
           name="q"
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Tên sản phẩm, SKU, danh mục..."
-          className="w-full rounded-xl border border-outline-variant/20 bg-surface-container-low dark:bg-slate-800 px-4 py-2.5 text-sm outline-none focus:border-secondary"
+          className={inputCls}
         />
       </div>
       <div className="min-w-[160px] flex-1 md:flex-[0.9_1_0%]">
-        <label className="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-on-surface-variant">Trạng thái</label>
+        <label className={labelCls}>Trạng thái</label>
         <select
           name="status"
           value={status}
           onChange={(e) => setStatus(e.target.value as StatusFilter)}
-          className="w-full rounded-xl border border-outline-variant/20 bg-surface-container-low dark:bg-slate-800 px-4 py-2.5 text-sm outline-none focus:border-secondary"
+          className={inputCls}
         >
           <option value="all">Tất cả</option>
           <option value="in_stock">Còn hàng</option>
@@ -190,12 +194,12 @@ export function ProductListAutoFilterForm(props: {
         </select>
       </div>
       <div className="min-w-[140px] flex-1 md:flex-[0.55_1_0%]">
-        <label className="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-on-surface-variant">Mỗi trang</label>
+        <label className={labelCls}>Mỗi trang</label>
         <select
           name="size"
           value={String(size)}
           onChange={(e) => setSize(Number(e.target.value))}
-          className="w-full rounded-xl border border-outline-variant/20 bg-surface-container-low dark:bg-slate-800 px-4 py-2.5 text-sm outline-none focus:border-secondary"
+          className={inputCls}
         >
           <option value="10">10</option>
           <option value="20">20</option>
@@ -205,12 +209,12 @@ export function ProductListAutoFilterForm(props: {
       </div>
 
       <div className="min-w-[200px] flex-1 md:flex-[1_1_0%]">
-        <label className="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-on-surface-variant">Danh mục</label>
+        <label className={labelCls}>Danh mục</label>
         <select
           name="categoryId"
           value={categoryId}
           onChange={(e) => setCategoryId(e.target.value)}
-          className="w-full rounded-xl border border-outline-variant/20 bg-surface-container-low dark:bg-slate-800 px-4 py-2.5 text-sm outline-none focus:border-secondary"
+          className={inputCls}
         >
           <option value="">Tất cả danh mục</option>
           {props.categories
@@ -225,12 +229,12 @@ export function ProductListAutoFilterForm(props: {
       </div>
 
       <div className="min-w-[190px] flex-1 md:flex-[0.9_1_0%]">
-        <label className="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-on-surface-variant">Sắp xếp</label>
+        <label className={labelCls}>Sắp xếp</label>
         <select
           name="sort"
           value={sort}
           onChange={(e) => setSort(e.target.value as SortKey)}
-          className="w-full rounded-xl border border-outline-variant/20 bg-surface-container-low dark:bg-slate-800 px-4 py-2.5 text-sm outline-none focus:border-secondary"
+          className={inputCls}
         >
           <option value="newest">Mới nhất</option>
           <option value="name_asc">Tên A → Z</option>
@@ -243,41 +247,41 @@ export function ProductListAutoFilterForm(props: {
       </div>
 
       <div className="min-w-[240px] flex-1 md:flex-[1_1_0%]">
-        <label className="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-on-surface-variant">Khoảng giá (VND)</label>
+        <label className={labelCls}>Khoảng giá (VND)</label>
         <div className="grid grid-cols-2 gap-2">
           <input
             inputMode="numeric"
             value={minPrice}
             onChange={(e) => setMinPrice(e.target.value)}
             placeholder="Từ"
-            className="w-full rounded-xl border border-outline-variant/20 bg-surface-container-low dark:bg-slate-800 px-4 py-2.5 text-sm outline-none focus:border-secondary"
+            className={inputCls}
           />
           <input
             inputMode="numeric"
             value={maxPrice}
             onChange={(e) => setMaxPrice(e.target.value)}
             placeholder="Đến"
-            className="w-full rounded-xl border border-outline-variant/20 bg-surface-container-low dark:bg-slate-800 px-4 py-2.5 text-sm outline-none focus:border-secondary"
+            className={inputCls}
           />
         </div>
       </div>
 
       <div className="min-w-[200px] flex-1 md:flex-[0.9_1_0%]">
-        <label className="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-on-surface-variant">Khoảng tồn</label>
+        <label className={labelCls}>Khoảng tồn</label>
         <div className="grid grid-cols-2 gap-2">
           <input
             inputMode="numeric"
             value={minStock}
             onChange={(e) => setMinStock(e.target.value)}
             placeholder="Từ"
-            className="w-full rounded-xl border border-outline-variant/20 bg-surface-container-low dark:bg-slate-800 px-4 py-2.5 text-sm outline-none focus:border-secondary"
+            className={inputCls}
           />
           <input
             inputMode="numeric"
             value={maxStock}
             onChange={(e) => setMaxStock(e.target.value)}
             placeholder="Đến"
-            className="w-full rounded-xl border border-outline-variant/20 bg-surface-container-low dark:bg-slate-800 px-4 py-2.5 text-sm outline-none focus:border-secondary"
+            className={inputCls}
           />
         </div>
       </div>

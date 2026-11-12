@@ -44,7 +44,7 @@ export function PersonalInfoCard({ user }: { user: UserProfile | null }) {
   const roleName = useMemo(() => String((user as any)?.role?.roleName ?? "").replace(/^ROLE_/, "") || "USER", [user]);
 
   return (
-    <section className="overflow-hidden rounded-3xl border border-outline-variant/10 bg-white shadow-sm">
+    <section className="overflow-hidden rounded-[2.5rem] border border-slate-200/80 dark:border-white/10 bg-white/85 dark:bg-zinc-950/80 shadow-sm backdrop-blur-xl">
       <div className="bg-gradient-to-r from-blue-600 to-cyan-500 px-6 py-6 text-white sm:px-8">
         <div className="flex items-center justify-between gap-4">
           <div>
@@ -66,13 +66,13 @@ export function PersonalInfoCard({ user }: { user: UserProfile | null }) {
 
       <div className="grid gap-6 p-6 sm:p-8 xl:grid-cols-[1.15fr_0.85fr]">
         <div className="space-y-5">
-          <div className="rounded-2xl border border-outline-variant/10 bg-slate-50 p-5">
+          <div className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-50 dark:bg-zinc-900/50 p-5">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">Họ tên</p>
-                <p className="mt-1 text-lg font-black text-blue-950">{fullName}</p>
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">Họ tên</p>
+                <p className="mt-1 text-lg font-black text-slate-900 dark:text-white">{fullName}</p>
               </div>
-              <span className="material-symbols-outlined text-4xl text-blue-600">badge</span>
+              <span className="material-symbols-outlined text-4xl text-indigo-600 dark:text-cyan-400">badge</span>
             </div>
           </div>
 
@@ -87,36 +87,36 @@ export function PersonalInfoCard({ user }: { user: UserProfile | null }) {
             <InfoBox label="Trạng thái" value={user?.activated ? "Đã kích hoạt" : "Chưa kích hoạt"} icon={user?.activated ? "verified" : "error"} tone={user?.activated ? "green" : "amber"} />
           </div>
 
-          <div className="rounded-2xl border border-outline-variant/10 bg-white p-5 shadow-sm">
-            <p className="text-sm font-black text-blue-950">Thông tin hồ sơ</p>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+          <div className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-zinc-900/60 p-5 shadow-sm">
+            <p className="text-sm font-black text-slate-900 dark:text-white">Thông tin hồ sơ</p>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
               Các thông tin cá nhân được lấy trực tiếp từ hồ sơ tài khoản của bạn. Bạn có thể dùng khu vực quản lý bên cạnh để cập nhật họ tên, số điện thoại, ngày sinh, Gmail, avatar và mật khẩu.
             </p>
           </div>
         </div>
 
-        <div className="space-y-4 rounded-2xl border border-outline-variant/10 bg-slate-50 p-5">
-          <p className="text-sm font-black text-blue-950">Lối tắt</p>
-          <Link href="/notifications" className="flex items-center justify-between rounded-2xl bg-white px-4 py-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+        <div className="space-y-4 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-50 dark:bg-zinc-900/50 p-5">
+          <p className="text-sm font-black text-slate-900 dark:text-white">Lối tắt</p>
+          <Link href="/notifications" className="flex items-center justify-between rounded-2xl border border-slate-200/70 dark:border-white/10 bg-white dark:bg-zinc-900/80 px-4 py-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md hover:border-indigo-300 dark:hover:border-cyan-500/40">
             <div>
-              <p className="font-bold text-slate-900">Hộp thư thông báo</p>
-              <p className="text-xs text-slate-500">Xem thông báo web gần đây</p>
+              <p className="font-bold text-slate-900 dark:text-white">Hộp thư thông báo</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Xem thông báo web gần đây</p>
             </div>
-            <span className="material-symbols-outlined text-blue-600">arrow_forward</span>
+            <span className="material-symbols-outlined text-indigo-600 dark:text-cyan-400">arrow_forward</span>
           </Link>
-          <Link href="/my-orders" className="flex items-center justify-between rounded-2xl bg-white px-4 py-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+          <Link href="/my-orders" className="flex items-center justify-between rounded-2xl border border-slate-200/70 dark:border-white/10 bg-white dark:bg-zinc-900/80 px-4 py-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md hover:border-indigo-300 dark:hover:border-cyan-500/40">
             <div>
-              <p className="font-bold text-slate-900">Đơn hàng của tôi</p>
-              <p className="text-xs text-slate-500">Theo dõi đơn và trạng thái</p>
+              <p className="font-bold text-slate-900 dark:text-white">Đơn hàng của tôi</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Theo dõi đơn và trạng thái</p>
             </div>
-            <span className="material-symbols-outlined text-blue-600">arrow_forward</span>
+            <span className="material-symbols-outlined text-indigo-600 dark:text-cyan-400">arrow_forward</span>
           </Link>
-          <Link href="/cart" className="flex items-center justify-between rounded-2xl bg-white px-4 py-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+          <Link href="/cart" className="flex items-center justify-between rounded-2xl border border-slate-200/70 dark:border-white/10 bg-white dark:bg-zinc-900/80 px-4 py-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md hover:border-indigo-300 dark:hover:border-cyan-500/40">
             <div>
-              <p className="font-bold text-slate-900">Giỏ hàng</p>
-              <p className="text-xs text-slate-500">Xem sản phẩm đang chọn</p>
+              <p className="font-bold text-slate-900 dark:text-white">Giỏ hàng</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Xem sản phẩm đang chọn</p>
             </div>
-            <span className="material-symbols-outlined text-blue-600">arrow_forward</span>
+            <span className="material-symbols-outlined text-indigo-600 dark:text-cyan-400">arrow_forward</span>
           </Link>
         </div>
       </div>
@@ -206,16 +206,16 @@ function resolveAvatarUrl(raw: string): string {
 function InfoBox({ label, value, icon, tone = "default" }: { label: string; value: string; icon: string; tone?: "default" | "green" | "amber" }) {
   const toneClass =
     tone === "green"
-      ? "text-emerald-700 bg-emerald-100"
+      ? "text-emerald-700 bg-emerald-100 dark:text-emerald-300 dark:bg-emerald-950/60"
       : tone === "amber"
-        ? "text-amber-700 bg-amber-100"
-        : "text-blue-700 bg-blue-100";
+        ? "text-amber-700 bg-amber-100 dark:text-amber-300 dark:bg-amber-950/60"
+        : "text-indigo-700 bg-indigo-100 dark:text-cyan-300 dark:bg-cyan-950/60";
   return (
-    <div className="rounded-2xl border border-outline-variant/10 bg-white p-4 shadow-sm">
+    <div className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-zinc-900/60 p-4 shadow-sm">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">{label}</p>
-          <p className="mt-1 break-words text-sm font-bold text-slate-900">{value}</p>
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">{label}</p>
+          <p className="mt-1 break-words text-sm font-bold text-slate-900 dark:text-white">{value}</p>
         </div>
         <span className={`material-symbols-outlined rounded-xl p-2 ${toneClass}`}>{icon}</span>
       </div>

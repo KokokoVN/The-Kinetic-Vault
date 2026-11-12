@@ -1,49 +1,107 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { approveDeviceByToken } from "@/lib/api";
 
-export default async function LoginDeviceApprovalPage({
+export const metadata: Metadata = {
+  title: "Phê Duyệt Thiết Bị Đăng Nhập",
+};
+
+export default async function DeviceApprovalPage({
   searchParams,
 }: {
-  searchParams?: Promise<{ token?: string; error?: string; approved?: string }>;
+  searchParams?: Promise<{ token?: string; done?: string; ok?: string }>;
 }) {
   const sp = searchParams ? await searchParams : undefined;
   const token = String(sp?.token ?? "").trim();
-  const hasError = String(sp?.error ?? "").trim() === "invalid";
-  const approved = String(sp?.approved ?? "").trim() === "1";
-  if (token) {
-    redirect(`/api/auth/device-approval?approveOnly=1&token=${encodeURIComponent(token)}`);
+  const done = String(sp?.done ?? "").trim() === "1";
+  const ok = String(sp?.ok ?? "").trim() === "1";
+
+  async function submitDecision(formData: FormData) {
+    "use server";
+    const t = String(formData.get("token") ?? "").trim();
+    const decision = String(formData.get("decision") ?? "").trim();
+    if (!t) {
+      redirect("/login/device-approval?done=1&ok=0");
+    }
+    try {
+      await approveDeviceByToken(t, decision === "yes");
+      redirect(`/login/device-approval?done=1&ok=${decision === "yes" ? "1" : "0"}`);
+    } catch {
+      redirect("/login/device-approval?done=1&ok=0");
+    }
   }
 
   return (
-    <div className="kinetic-mesh kinetic-grid flex min-h-screen items-center justify-center px-6 py-20">
-      <div className="glass-panel w-full max-w-xl rounded-3xl border border-white/50 p-10 shadow-panel">
-        <div className="mb-6 flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-kinetic">
-            <span className="material-symbols-outlined material-filled text-white">{hasError ? "error" : "mail"}</span>
+    <div className="relative min-h-screen w-full bg-slate-950 text-slate-100 flex items-center justify-center p-4 sm:p-6 md:p-10 overflow-hidden font-sans">
+      {/* Ambient Glowing Orbs */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute -top-40 -left-40 h-[600px] w-[600px] rounded-full bg-gradient-to-tr from-cyan-500/20 via-indigo-600/15 to-blue-500/15 blur-[140px]" />
+        <div className="absolute -bottom-40 -right-40 h-[600px] w-[600px] rounded-full bg-gradient-to-bl from-indigo-500/20 via-purple-600/15 to-cyan-500/15 blur-[140px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
+      </div>
+
+      <div className="relative z-10 w-full max-w-md rounded-[2.5rem] bg-slate-900/75 backdrop-blur-2xl border border-slate-800/80 p-8 sm:p-10 shadow-[0_30px_90px_-20px_rgba(0,0,0,0.85)] space-y-6">
+        <div className="text-center space-y-2">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-tr from-indigo-600 via-blue-600 to-cyan-400 text-white shadow-xl shadow-indigo-500/25">
+            <span className="material-symbols-outlined text-[32px]">devices</span>
           </div>
-          <h1 className="font-headline text-3xl font-extrabold text-primary">Phê duyệt thiết bị</h1>
+          <p className="text-[11px] font-black uppercase tracking-[0.24em] text-cyan-400">Bảo mật tài khoản</p>
+          <h1 className="font-headline text-2xl sm:text-3xl font-black text-white tracking-tight">Xác Nhận Thiết Bị Mới</h1>
         </div>
-        {hasError ? (
-          <p className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
-            Liên kết phê duyệt không hợp lệ hoặc đã hết hạn.
-          </p>
-        ) : approved ? (
-          <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
-            Thiết bị đã được phê duyệt thành công. Bạn có thể quay lại tab chờ để vào thẳng hệ thống.
-          </p>
+
+        {!done ? (
+          <>
+            <p className="text-sm text-slate-300 text-center leading-relaxed">
+              Hệ thống phát hiện yêu cầu đăng nhập từ thiết bị lạ. Đây có phải là bạn không?
+            </p>
+            <form action={submitDecision} className="grid grid-cols-2 gap-3 pt-2">
+              <input type="hidden" name="token" value={token} />
+              <button
+                type="submit"
+                name="decision"
+                value="yes"
+                className="flex items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-500 py-3.5 text-sm font-black text-white shadow-lg shadow-indigo-500/25 transition-all hover:scale-[1.02] active:scale-95"
+              >
+                <span className="material-symbols-outlined text-[18px]">check_circle</span>
+                <span>Phải, là tôi</span>
+              </button>
+              <button
+                type="submit"
+                name="decision"
+                value="no"
+                className="flex items-center justify-center gap-1.5 rounded-2xl border border-slate-700 bg-slate-800/70 py-3.5 text-sm font-bold text-slate-200 transition-all hover:bg-rose-950/60 hover:border-rose-500/40 hover:text-rose-200"
+              >
+                <span className="material-symbols-outlined text-[18px]">block</span>
+                <span>Không phải tôi</span>
+              </button>
+            </form>
+          </>
         ) : (
-          <p className="rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-sm text-sky-900">
-            Đang xử lý phê duyệt thiết bị, vui lòng chờ trong giây lát...
-          </p>
+          <div className="space-y-5 text-center">
+            <div
+              className={`mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border ${
+                ok
+                  ? "bg-emerald-500/15 border-emerald-500/30 text-emerald-400"
+                  : "bg-amber-500/15 border-amber-500/30 text-amber-400"
+              }`}
+            >
+              <span className="material-symbols-outlined text-[28px]">{ok ? "verified" : "gpp_maybe"}</span>
+            </div>
+            <p className="text-sm text-slate-300 leading-relaxed">
+              {ok
+                ? "Thiết bị đã được phê duyệt. Bạn có thể quay lại thiết bị vừa đăng nhập và bấm đăng nhập lại."
+                : "Yêu cầu đã bị từ chối hoặc liên kết không còn hiệu lực."}
+            </p>
+            <Link
+              href="/login"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-500 py-3.5 text-sm font-black text-white shadow-lg shadow-indigo-500/25 transition-all hover:scale-[1.01]"
+            >
+              <span className="material-symbols-outlined text-[18px]">login</span>
+              <span>Về trang đăng nhập</span>
+            </Link>
+          </div>
         )}
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/login" className="rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white transition-all hover:brightness-110">
-            Đi tới đăng nhập
-          </Link>
-          <Link href="/" className="rounded-xl border border-outline-variant/40 px-5 py-3 text-sm font-bold text-on-surface transition-all hover:bg-surface-container">
-            Về trang chủ
-          </Link>
-        </div>
       </div>
     </div>
   );

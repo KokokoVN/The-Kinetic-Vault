@@ -8,6 +8,11 @@ yarn-error.log*
 .next-dev/
 out/
 dist/
+*.tsbuildinfo
+
+# Binaries & external tools
+*.exe
+tools/cloudflared.exe
 
 # Java build and IDE files
 target/
@@ -51,3 +56,47 @@ cartjar.txt
 *.xlsx
 *.xls
 *.csv
+
+# Secrets & Environment Configuration (Security Hardening)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.p12
+*.jks
+application-local.properties
+application-local.yml
+application-secret.properties
+application-secrets.yml
+credentials.json
+secrets/
+
+# Personal docs
+docs/CV_*.html
+
+# Uploaded files (user content - có thể chứa PII)
+uploads/
+logs/
+
+# Các file output tạm có thể chứa thông tin nhạy cảm
+*.bak
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+ọ.txt
+o.js
+test.txt
+cartjar.txt
+
+# Tài liệu nội bộ / API docs có thể chứa thông tin nhạy cảm
+*.docx
+# Cho phép commit README/docx mẫu nếu cần - chỉ ignore các file local
+
+# Backup files
+*.bak
+*.orig
+

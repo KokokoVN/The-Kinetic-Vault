@@ -120,7 +120,7 @@ export function WriteReviewButton({ orderId, productId, variantId, productName, 
         return (
             <button
                 onClick={() => setIsOpen(true)}
-                className="mt-2 rounded-xl bg-primary/10 px-3 py-1.5 text-xs font-bold text-primary hover:bg-primary/20"
+                className="mt-2 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200/60 dark:border-indigo-500/20 px-3 py-1.5 text-xs font-bold text-indigo-600 dark:text-cyan-400 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 transition"
             >
                 Đánh giá sản phẩm
             </button>
@@ -156,7 +156,7 @@ export function WriteReviewButton({ orderId, productId, variantId, productName, 
                     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
                     <div className="space-y-8">
                         {error ? (
-                            <div className="rounded-2xl border border-rose-200 bg-rose-50/80 px-4 py-3 text-sm font-medium text-rose-700 backdrop-blur-sm">
+                            <div className="rounded-2xl border border-rose-200 dark:border-rose-800/60 bg-rose-50/80 dark:bg-rose-950/60 px-4 py-3 text-sm font-medium text-rose-700 dark:text-rose-300 backdrop-blur-sm">
                                 {error}
                             </div>
                         ) : null}

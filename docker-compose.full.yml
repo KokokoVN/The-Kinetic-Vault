@@ -1,0 +1,102 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: ecommerce-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_ROOT_HOST: '%'
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --default-authentication-plugin=mysql_native_password
+
+  redis:
+    image: redis:7-alpine
+    container_name: ecommerce-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: ecommerce-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+
+  eureka-server:
+    build:
+      context: .
+      args:
+        JAR_FILE: eureka-server/target/eureka-server-0.0.1-SNAPSHOT.jar
+    container_name: eureka-server
+    ports:
+      - "8761:8761"
+    restart: unless-stopped
+
+  user-service:
+    build:
+      context: .
+      args:
+        JAR_FILE: user-service/target/user-service-0.0.1-SNAPSHOT.jar
+    container_name: user-service
+    ports:
+      - "8811:8811"
+    depends_on:
+      - mysql
+      - eureka-server
+    restart: unless-stopped
+
+  product-catalog-service:
+    build:
+      context: .
+      args:
+        JAR_FILE: product-catalog-service/target/product-catalog-service-0.0.1-SNAPSHOT.jar
+    container_name: product-catalog-service
+    ports:
+      - "8810:8810"
+    depends_on:
+      - mysql
+      - redis
+      - eureka-server
+    restart: unless-stopped
+
+  inventory-service:
+    build:
+      context: .
+      args:
+        JAR_FILE: inventory-service/target/inventory-service-0.0.1-SNAPSHOT.jar
+    container_name: inventory-service
+    ports:
+      - "8820:8820"
+    depends_on:
+      - mysql
+      - eureka-server
+    restart: unless-stopped
+
+  api-gateway:
+    build:
+      context: .
+      args:
+        JAR_FILE: api-gateway/target/api-gateway-0.0.1-SNAPSHOT.jar
+    container_name: api-gateway
+    ports:
+      - "8900:8900"
+    depends_on:
+      - eureka-server
+      - user-service
+      - product-catalog-service
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
+  rabbitmq_data:

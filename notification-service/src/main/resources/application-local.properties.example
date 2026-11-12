@@ -1,0 +1,4 @@
+# Copy thanh application-local.properties va dien thong tin Gmail SMTP cua ban
+# (File application-local.properties da duoc .gitignore)
+spring.mail.username=your_email@gmail.com
+spring.mail.password=xxxx xxxx xxxx xxxx

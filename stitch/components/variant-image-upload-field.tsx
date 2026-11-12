@@ -49,19 +49,19 @@ export function VariantImageUploadField({
           <img
             src={showSrc}
             alt={showName || "variant-preview"}
-            className="h-12 w-12 rounded-lg object-cover ring-1 ring-outline-variant/15"
+            className="h-12 w-12 rounded-lg object-cover ring-1 ring-slate-200 dark:ring-slate-700"
           />
         ) : (
-          <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-surface-container dark:bg-slate-800-high text-on-surface-variant">
+          <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-400">
             <span className="material-symbols-outlined">image</span>
           </div>
         )}
         {previewUrl ? (
-          <p className="text-[11px] text-on-surface-variant">
-            Đang xem trước: <span className="font-medium">{fileName}</span>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+            Đang xem trước: <span className="font-medium text-slate-800 dark:text-slate-200">{fileName}</span>
           </p>
         ) : (
-          <p className="text-[11px] text-on-surface-variant">
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">
             {initialSrc ? "Đang có ảnh. Chọn file mới để thay." : "Chưa có ảnh. Chọn file để thêm."}
           </p>
         )}
@@ -69,4 +69,3 @@ export function VariantImageUploadField({
     </div>
   );
 }
-

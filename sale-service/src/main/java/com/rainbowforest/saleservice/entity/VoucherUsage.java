@@ -9,7 +9,11 @@ import java.time.LocalDateTime;
  */
 @Entity
 @Table(name = "voucher_usages",
-        uniqueConstraints = @UniqueConstraint(columnNames = {"voucher_id", "user_id"}, name = "uk_voucher_user"))
+        uniqueConstraints = @UniqueConstraint(columnNames = {"voucher_id", "user_id"}, name = "uk_voucher_user"),
+        indexes = {
+                @Index(name = "idx_vu_order_id", columnList = "order_id"),
+                @Index(name = "idx_vu_user_id", columnList = "user_id")
+        })
 public class VoucherUsage {
 
     @Id

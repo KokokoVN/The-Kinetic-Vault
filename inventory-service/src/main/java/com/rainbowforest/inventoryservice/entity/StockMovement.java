@@ -6,7 +6,11 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "stock_movements")
+@Table(name = "stock_movements", indexes = {
+        @Index(name = "idx_sm_product_variant", columnList = "product_id, variant_id"),
+        @Index(name = "idx_sm_movement_type_at", columnList = "movement_type, movement_at"),
+        @Index(name = "idx_sm_movement_at", columnList = "movement_at")
+})
 public class StockMovement extends AuditableEntity {
 
     public static final String INBOUND = "INBOUND";

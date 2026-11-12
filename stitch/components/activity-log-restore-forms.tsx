@@ -22,8 +22,8 @@ export function ActivityLogRestoreForms({
             type="submit"
             className={
               b.variant === "primary"
-                ? "rounded-xl bg-kinetic px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-opacity hover:brightness-110"
-                : "rounded-xl border border-outline-variant/40 bg-surface-container dark:bg-slate-800-high px-5 py-2.5 text-sm font-bold text-primary transition-colors hover:bg-surface-container dark:bg-slate-800-highest"
+                ? "rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:brightness-110"
+                : "rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-5 py-2.5 text-sm font-bold text-slate-800 dark:text-slate-200 transition-colors hover:bg-slate-50 dark:hover:bg-slate-700"
             }
           >
             {b.label}

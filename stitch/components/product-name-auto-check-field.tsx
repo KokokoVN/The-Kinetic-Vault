@@ -76,14 +76,14 @@ export function ProductNameAutoCheckField(props: { defaultValue?: string; exclud
 
   const statusClass =
     state === "exists"
-      ? "border-rose-300 bg-rose-50/40 focus:border-rose-400 focus:ring-rose-200"
+      ? "border-rose-300 dark:border-rose-500/40 bg-rose-50/40 dark:bg-rose-500/10 focus:border-rose-400 focus:ring-rose-200 text-slate-900 dark:text-white"
       : state === "available"
-        ? "border-emerald-300 bg-emerald-50/30 focus:border-emerald-400 focus:ring-emerald-200"
-        : "border-outline-variant/20 bg-surface-container-lowest dark:bg-slate-900 focus:border-secondary focus:ring-secondary/10";
+        ? "border-emerald-300 dark:border-emerald-500/40 bg-emerald-50/30 dark:bg-emerald-500/10 focus:border-emerald-400 focus:ring-emerald-200 text-slate-900 dark:text-white"
+        : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white focus:border-blue-500 focus:ring-blue-500/10";
 
   return (
     <div className="space-y-2">
-      <label className="block text-xs font-bold uppercase tracking-[0.2em] text-on-surface-variant">{props.label ?? "Tên sản phẩm"}</label>
+      <label className="block text-xs font-bold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">{props.label ?? "Tên sản phẩm"}</label>
       <input
         ref={inputRef}
         name="productName"
@@ -106,12 +106,12 @@ export function ProductNameAutoCheckField(props: { defaultValue?: string; exclud
         <p
           className={`inline-flex min-h-6 items-center rounded-lg px-2 py-1 text-sm font-medium ${
             state === "exists"
-              ? "bg-rose-50 text-rose-700"
+              ? "bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300"
               : state === "available"
-                ? "bg-emerald-50 text-emerald-700"
+                ? "bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
                 : state === "checking"
-                  ? "bg-slate-100 text-on-surface-variant"
-                  : "bg-amber-50 text-amber-700"
+                  ? "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
+                  : "bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300"
           }`}
         >
           {message}

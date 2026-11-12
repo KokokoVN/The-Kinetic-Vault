@@ -86,7 +86,6 @@ export default async function AdminCustomerDetailPage({
   const computedCompletedOrders = orders.filter(o => o.status === 'DELIVERED').length;
   const computedTotalSpent = orders.filter(o => o.status === 'DELIVERED').reduce((sum, o) => sum + Number(o.total ?? 0), 0);
   
-  const address = user.userDetails?.address;
   const avatarUrl = resolveAvatarUrl(user.userDetails?.avatarUrl ?? null);
   const changeLogs = Array.isArray(user.userDetails?.changeLogs) ? user.userDetails!.changeLogs! : [];
   const roleName = user.role?.roleName ?? "ROLE_USER";
@@ -114,28 +113,44 @@ export default async function AdminCustomerDetailPage({
     }
   }
 
+  const rank =
+    computedTotalSpent >= 50_000_000
+      ? { label: "Hội viên Kim Cương", tone: "from-cyan-500 to-blue-600 text-white shadow-cyan-500/25", icon: "diamond" }
+      : computedTotalSpent >= 20_000_000
+      ? { label: "Hội viên Bạch Kim", tone: "from-indigo-500 to-purple-600 text-white shadow-indigo-500/25", icon: "military_tech" }
+      : computedTotalSpent >= 5_000_000
+      ? { label: "Hội viên Vàng", tone: "from-amber-400 to-orange-500 text-white shadow-amber-500/25", icon: "stars" }
+      : { label: "Hội viên Bạc", tone: "from-slate-500 to-slate-700 text-white shadow-slate-500/20", icon: "workspace_premium" };
+
   const overviewContent = (
     <div key="overview" className="grid gap-6 md:grid-cols-3">
       <div className="md:col-span-2 space-y-6">
-        <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 p-6 shadow-sm backdrop-blur-md">
-          <div className="flex items-center gap-4 mb-6">
-            <div className="h-20 w-20 flex-shrink-0 overflow-hidden rounded-full ring-4 ring-slate-100">
+        <section className="rounded-[2.2rem] border border-slate-200/80 dark:border-white/10 bg-white/85 dark:bg-zinc-950/80 p-6 sm:p-8 shadow-sm dark:shadow-2xl backdrop-blur-2xl">
+          <div className="flex flex-wrap items-center gap-5 mb-8">
+            <div className="h-20 w-20 flex-shrink-0 overflow-hidden rounded-2xl ring-4 ring-indigo-500/20 shadow-md">
               {avatarUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
                 <img src={avatarUrl} alt="Avatar" className="h-full w-full object-cover" />
               ) : (
-                <div className="flex h-full w-full items-center justify-center bg-slate-100 dark:bg-slate-800 text-slate-400">
-                  <span className="material-symbols-outlined text-4xl">person</span>
+                <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-indigo-500 to-cyan-500 text-white font-black text-2xl">
+                  {fullName.charAt(0).toUpperCase() || "U"}
                 </div>
               )}
             </div>
-            <div>
-              <h2 className="text-2xl font-bold text-slate-900 dark:text-white">{fullName}</h2>
-              <p className="text-sm text-slate-500 dark:text-slate-400">{user.email ?? "—"}</p>
-              <div className="mt-2 flex gap-2">
-                <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${isLocked ? 'bg-red-100 text-red-800' : 'bg-emerald-100 text-emerald-800'}`}>
+            <div className="space-y-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="text-2xl font-black text-slate-900 dark:text-white font-headline">{fullName}</h2>
+                <span className={`inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r ${rank.tone} px-3 py-0.5 text-xs font-black shadow-sm`}>
+                  <span className="material-symbols-outlined text-[13px]">{rank.icon}</span>
+                  {rank.label}
+                </span>
+              </div>
+              <p className="text-sm font-medium text-slate-500 dark:text-zinc-400">{user.email ?? "—"}</p>
+              <div className="pt-2 flex flex-wrap gap-2">
+                <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold border ${isLocked ? 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-500/30' : 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-500/30'}`}>
                   {isLocked ? "Đã khóa" : "Hoạt động"}
                 </span>
-                <span className="inline-flex items-center rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-semibold text-blue-800">
+                <span className="inline-flex items-center rounded-full bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-500/30 px-2.5 py-0.5 text-xs font-bold text-indigo-700 dark:text-indigo-300">
                   {roleName.replace("ROLE_", "")}
                 </span>
               </div>
@@ -143,39 +158,39 @@ export default async function AdminCustomerDetailPage({
           </div>
 
           <dl className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/50 p-4"><dt className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">ID</dt><dd className="text-sm font-semibold text-slate-900 dark:text-white">#{user.id ?? "—"}</dd></div>
-            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/50 p-4"><dt className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Username</dt><dd className="text-sm font-semibold text-slate-900 dark:text-white">{user.userName ?? "—"}</dd></div>
-            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/50 p-4"><dt className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Số điện thoại</dt><dd className="text-sm font-semibold text-slate-900 dark:text-white">{user.phoneNumber ?? "—"}</dd></div>
-            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/50 p-4"><dt className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Ngày sinh</dt><dd className="text-sm font-semibold text-slate-900 dark:text-white">{asDate(user.userDetails?.birthDate ?? null)}</dd></div>
-            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/50 p-4"><dt className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Giới tính</dt><dd className="text-sm font-semibold text-slate-900 dark:text-white">{user.userDetails?.gender ?? "—"}</dd></div>
-            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/50 p-4"><dt className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Cập nhật lúc</dt><dd className="text-sm font-semibold text-slate-900 dark:text-white">{asDate(user.updatedAt ?? null)}</dd></div>
+            <div className="rounded-2xl bg-slate-50/80 dark:bg-zinc-900/60 p-4 border border-slate-200/60 dark:border-white/5"><dt className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500 mb-1">ID Tài Khoản</dt><dd className="text-sm font-black font-mono text-indigo-600 dark:text-cyan-400">#{user.id ?? "—"}</dd></div>
+            <div className="rounded-2xl bg-slate-50/80 dark:bg-zinc-900/60 p-4 border border-slate-200/60 dark:border-white/5"><dt className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500 mb-1">Tên đăng nhập</dt><dd className="text-sm font-bold text-slate-900 dark:text-white">{user.userName ?? "—"}</dd></div>
+            <div className="rounded-2xl bg-slate-50/80 dark:bg-zinc-900/60 p-4 border border-slate-200/60 dark:border-white/5"><dt className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500 mb-1">Số điện thoại</dt><dd className="text-sm font-bold text-slate-900 dark:text-white">{user.phoneNumber ?? "—"}</dd></div>
+            <div className="rounded-2xl bg-slate-50/80 dark:bg-zinc-900/60 p-4 border border-slate-200/60 dark:border-white/5"><dt className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500 mb-1">Ngày sinh</dt><dd className="text-sm font-bold text-slate-900 dark:text-white">{asDate(user.userDetails?.birthDate ?? null)}</dd></div>
+            <div className="rounded-2xl bg-slate-50/80 dark:bg-zinc-900/60 p-4 border border-slate-200/60 dark:border-white/5"><dt className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500 mb-1">Giới tính</dt><dd className="text-sm font-bold text-slate-900 dark:text-white">{user.userDetails?.gender ?? "—"}</dd></div>
+            <div className="rounded-2xl bg-slate-50/80 dark:bg-zinc-900/60 p-4 border border-slate-200/60 dark:border-white/5"><dt className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500 mb-1">Cập nhật gần nhất</dt><dd className="text-sm font-bold text-slate-900 dark:text-white">{asDate(user.updatedAt ?? null)}</dd></div>
           </dl>
         </section>
 
-        <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 p-6 shadow-sm backdrop-blur-md">
-          <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-4">Lịch sử thay đổi hồ sơ</h3>
+        <section className="rounded-[2.2rem] border border-slate-200/80 dark:border-white/10 bg-white/85 dark:bg-zinc-950/80 p-6 sm:p-8 shadow-sm dark:shadow-2xl backdrop-blur-2xl">
+          <h3 className="text-lg font-black font-headline text-slate-900 dark:text-white mb-4">Lịch sử thay đổi hồ sơ</h3>
           {changeLogs.length === 0 ? (
-            <p className="text-sm text-slate-500 dark:text-slate-400">Chưa có lịch sử thay đổi.</p>
+            <p className="text-sm text-slate-500 dark:text-zinc-400">Chưa có lịch sử thay đổi.</p>
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+            <div className="overflow-x-auto rounded-2xl border border-slate-200/80 dark:border-white/10">
               <table className="w-full text-left text-sm">
-                <thead className="bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400">
+                <thead className="bg-slate-50/80 dark:bg-zinc-900/60 text-slate-500 dark:text-zinc-400 text-xs uppercase font-bold tracking-wider">
                   <tr>
-                    <th className="px-4 py-3 font-medium">Thời gian</th>
-                    <th className="px-4 py-3 font-medium">Trường</th>
-                    <th className="px-4 py-3 font-medium">Cũ</th>
-                    <th className="px-4 py-3 font-medium">Mới</th>
-                    <th className="px-4 py-3 font-medium">Người sửa</th>
+                    <th className="px-4 py-3">Thời gian</th>
+                    <th className="px-4 py-3">Trường</th>
+                    <th className="px-4 py-3">Cũ</th>
+                    <th className="px-4 py-3">Mới</th>
+                    <th className="px-4 py-3">Người sửa</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-900">
+                <tbody className="divide-y divide-slate-100 dark:divide-white/5 bg-white/50 dark:bg-zinc-950/40">
                   {changeLogs.map((log, idx) => (
-                    <tr key={String(log?.id ?? `log-${idx}`)}>
-                      <td className="px-4 py-3">{asDate(log?.changedAt ?? null)}</td>
-                      <td className="px-4 py-3 font-medium text-slate-900 dark:text-white">{fieldLabel(log?.changedField)}</td>
-                      <td className="px-4 py-3 text-slate-500 dark:text-slate-400">{log?.oldValue ?? "—"}</td>
-                      <td className="px-4 py-3 text-emerald-600 font-medium">{log?.newValue ?? "—"}</td>
-                      <td className="px-4 py-3 text-slate-600 dark:text-slate-400">{log?.changedBy ?? "—"}</td>
+                    <tr key={String(log?.id ?? `log-${idx}`)} className="hover:bg-slate-50/50 dark:hover:bg-zinc-900/40 transition-colors">
+                      <td className="px-4 py-3 text-slate-600 dark:text-zinc-400 font-mono text-xs">{asDate(log?.changedAt ?? null)}</td>
+                      <td className="px-4 py-3 font-bold text-slate-900 dark:text-white">{fieldLabel(log?.changedField)}</td>
+                      <td className="px-4 py-3 text-slate-500 dark:text-zinc-400">{log?.oldValue ?? "—"}</td>
+                      <td className="px-4 py-3 text-emerald-600 dark:text-emerald-400 font-bold">{log?.newValue ?? "—"}</td>
+                      <td className="px-4 py-3 text-slate-600 dark:text-zinc-400">{log?.changedBy ?? "—"}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -186,56 +201,56 @@ export default async function AdminCustomerDetailPage({
       </div>
 
       <div className="space-y-6">
-        <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 p-6 shadow-sm backdrop-blur-md">
-          <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-4">Hành động</h3>
+        <section className="rounded-[2.2rem] border border-slate-200/80 dark:border-white/10 bg-white/85 dark:bg-zinc-950/80 p-6 shadow-sm dark:shadow-2xl backdrop-blur-2xl">
+          <h3 className="text-lg font-black font-headline text-slate-900 dark:text-white mb-4">Hành động Quản trị</h3>
           <div className="space-y-4">
             {isLocked && (
               <form action={unlockAction}>
-                <ActionSubmitButton pendingText="Đang mở khóa..." className="h-10 w-full rounded-xl bg-emerald-600 px-4 text-sm font-bold text-white shadow-lg shadow-emerald-600/30 transition-all hover:bg-emerald-700 hover:shadow-emerald-600/40 active:scale-95 disabled:pointer-events-none disabled:opacity-50">
+                <ActionSubmitButton pendingText="Đang mở khóa..." className="h-11 w-full rounded-2xl bg-emerald-600 px-4 text-sm font-black text-white shadow-lg shadow-emerald-600/30 transition-all hover:bg-emerald-500 hover:shadow-emerald-600/40 active:scale-95 disabled:pointer-events-none disabled:opacity-50">
                   Mở khóa tài khoản
                 </ActionSubmitButton>
               </form>
             )}
             
-            <form action={updateRoleAction} className="space-y-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800">
-              <label htmlFor="roleName" className="block text-sm font-medium text-slate-700 dark:text-slate-300">Đổi quyền</label>
-              <select name="roleName" id="roleName" defaultValue={roleName} className="block w-full rounded-lg border-slate-300 dark:border-slate-700 text-sm focus:border-blue-500 focus:ring-blue-500 h-10 px-3 border outline-none">
-                <option value="ROLE_USER">USER</option>
-                <option value="ROLE_ADMIN">ADMIN</option>
-                <option value="ROLE_SUPER_ADMIN">SUPER_ADMIN</option>
+            <form action={updateRoleAction} className="space-y-3 p-4 rounded-2xl bg-slate-50/80 dark:bg-zinc-900/60 border border-slate-200/60 dark:border-white/5">
+              <label htmlFor="roleName" className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Cập nhật phân quyền</label>
+              <select name="roleName" id="roleName" defaultValue={roleName} className="block w-full rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white text-sm font-semibold focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 h-11 px-3 outline-none">
+                <option value="ROLE_USER">Khách hàng thông thường (USER)</option>
+                <option value="ROLE_ADMIN">Quản trị viên (ADMIN)</option>
+                <option value="ROLE_SUPER_ADMIN">Tổng quản trị (SUPER_ADMIN)</option>
               </select>
               <ActionSubmitButton pendingText="Đang cập nhật...">Cập nhật quyền</ActionSubmitButton>
             </form>
           </div>
         </section>
         
-        <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 p-6 shadow-sm backdrop-blur-md">
-          <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-4">Thống kê</h3>
+        <section className="rounded-[2.2rem] border border-slate-200/80 dark:border-white/10 bg-white/85 dark:bg-zinc-950/80 p-6 shadow-sm dark:shadow-2xl backdrop-blur-2xl">
+          <h3 className="text-lg font-black font-headline text-slate-900 dark:text-white mb-4">Chỉ số tài khoản</h3>
           
           <div className="grid grid-cols-2 gap-4 mb-6">
-            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/50 p-4 text-center border border-slate-100 dark:border-slate-800">
-              <p className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Chi Tiêu</p>
-              <p className="text-xl font-black text-slate-900 dark:text-white">
+            <div className="rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/30 p-4 text-center border border-indigo-200/50 dark:border-indigo-800/30">
+              <p className="text-[10px] font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-1">Chi Tiêu</p>
+              <p className="text-lg font-black text-slate-900 dark:text-white font-headline">
                 {computedTotalSpent.toLocaleString('vi-VN')} đ
               </p>
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">
+              <p className="text-[11px] font-semibold text-slate-500 dark:text-zinc-400 mt-1">
                 {computedCompletedOrders} đơn hoàn tất
               </p>
             </div>
-            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/50 p-4 text-center border border-slate-100 dark:border-slate-800">
-              <p className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">Đơn Hàng</p>
-              <p className="text-xl font-black text-slate-900 dark:text-white">
+            <div className="rounded-2xl bg-cyan-50/50 dark:bg-cyan-950/30 p-4 text-center border border-cyan-200/50 dark:border-cyan-800/30">
+              <p className="text-[10px] font-black uppercase tracking-widest text-cyan-600 dark:text-cyan-400 mb-1">Đơn Hàng</p>
+              <p className="text-lg font-black text-slate-900 dark:text-white font-headline">
                 {orders.length}
               </p>
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">
+              <p className="text-[11px] font-semibold text-slate-500 dark:text-zinc-400 mt-1">
                 tổng số đơn
               </p>
             </div>
           </div>
           
           <ul className="space-y-3 text-sm">
-            <li className="flex justify-between items-center"><span className="text-slate-500 dark:text-slate-400">Số thiết bị đăng nhập</span><span className="font-bold text-slate-900 dark:text-white">{devices.length}</span></li>
-            <li className="flex justify-between items-center"><span className="text-slate-500 dark:text-slate-400">Số địa chỉ đã lưu</span><span className="font-bold text-slate-900 dark:text-white">{addresses.length}</span></li>
+            <li className="flex justify-between items-center rounded-xl bg-slate-50/80 dark:bg-zinc-900/60 p-3 border border-slate-200/60 dark:border-white/5"><span className="text-slate-500 dark:text-zinc-400 font-medium">Thiết bị đã đăng nhập</span><span className="font-black text-slate-900 dark:text-white">{devices.length}</span></li>
+            <li className="flex justify-between items-center rounded-xl bg-slate-50/80 dark:bg-zinc-900/60 p-3 border border-slate-200/60 dark:border-white/5"><span className="text-slate-500 dark:text-zinc-400 font-medium">Địa chỉ giao nhận lưu trữ</span><span className="font-black text-slate-900 dark:text-white">{addresses.length}</span></li>
           </ul>
         </section>
       </div>
@@ -243,41 +258,41 @@ export default async function AdminCustomerDetailPage({
   );
 
   const ordersContent = (
-    <div key="orders" className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
-      <div className="p-6 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
-        <h3 className="text-lg font-bold text-slate-900 dark:text-white">Lịch sử mua hàng</h3>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Danh sách các đơn hàng gần đây của khách hàng.</p>
+    <div key="orders" className="rounded-[2.2rem] border border-slate-200/80 dark:border-white/10 bg-white/85 dark:bg-zinc-950/80 shadow-sm dark:shadow-2xl overflow-hidden backdrop-blur-2xl">
+      <div className="p-6 border-b border-slate-200/80 dark:border-white/10 bg-slate-50/80 dark:bg-zinc-900/60">
+        <h3 className="text-lg font-black font-headline text-slate-900 dark:text-white">Lịch sử mua hàng</h3>
+        <p className="text-sm text-slate-500 dark:text-zinc-400 mt-1">Danh sách các đơn hàng gần đây của khách hàng.</p>
       </div>
       {orders.length === 0 ? (
-        <div className="p-8 text-center text-slate-500 dark:text-slate-400">Không có đơn hàng nào.</div>
+        <div className="p-12 text-center text-slate-400 dark:text-zinc-500 font-medium">Chưa có đơn hàng nào phát sinh.</div>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm whitespace-nowrap">
-            <thead className="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
+            <thead className="bg-slate-50/50 dark:bg-zinc-900/40 text-slate-500 dark:text-zinc-400 text-xs uppercase font-bold tracking-wider border-b border-slate-200/80 dark:border-white/10">
               <tr>
-                <th className="px-6 py-4 font-medium">Mã đơn</th>
-                <th className="px-6 py-4 font-medium">Ngày đặt</th>
-                <th className="px-6 py-4 font-medium">Trạng thái</th>
-                <th className="px-6 py-4 font-medium">Tổng tiền</th>
-                <th className="px-6 py-4 font-medium"></th>
+                <th className="px-6 py-4">Mã đơn</th>
+                <th className="px-6 py-4">Ngày đặt</th>
+                <th className="px-6 py-4">Trạng thái</th>
+                <th className="px-6 py-4">Tổng tiền</th>
+                <th className="px-6 py-4"></th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+            <tbody className="divide-y divide-slate-100 dark:divide-white/5">
               {orders.map((o: any) => (
-                <tr key={o.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
-                  <td className="px-6 py-4 font-medium text-blue-600 dark:text-blue-400">
+                <tr key={o.id} className="hover:bg-slate-50/80 dark:hover:bg-zinc-900/50 transition-colors">
+                  <td className="px-6 py-4 font-mono font-bold text-indigo-600 dark:text-cyan-400">
                     <Link href={`/admin/orders/${o.id}`}>{o.orderNumber || `#${o.id}`}</Link>
                   </td>
-                  <td className="px-6 py-4 text-slate-600 dark:text-slate-400">{asDate(o.createdAt)}</td>
+                  <td className="px-6 py-4 text-slate-600 dark:text-zinc-400">{asDate(o.createdAt)}</td>
                   <td className="px-6 py-4">
-                    <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-[0.1em] shadow-sm ${orderStatusTone(o.status)} dark:bg-opacity-20 dark:border dark:border-opacity-30`}>
+                    <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-[0.1em] shadow-sm ${orderStatusTone(o.status)}`}>
                       {viAdminOrderPipelineLabel(o.status)}
                     </span>
                   </td>
-                  <td className="px-6 py-4 font-bold text-slate-900 dark:text-white">{(o.total ?? o.totalAmount ?? 0).toLocaleString('vi-VN')} đ</td>
+                  <td className="px-6 py-4 font-black font-headline text-slate-900 dark:text-white">{(o.total ?? o.totalAmount ?? 0).toLocaleString('vi-VN')} đ</td>
                   <td className="px-6 py-4 text-right">
-                    <Link href={`/admin/orders/${o.id}`} className="text-blue-600 dark:text-blue-400 hover:underline font-medium">
-                      Chi tiết
+                    <Link href={`/admin/orders/${o.id}`} className="text-xs font-bold text-indigo-600 dark:text-cyan-400 hover:underline">
+                      Chi tiết →
                     </Link>
                   </td>
                 </tr>
@@ -292,19 +307,19 @@ export default async function AdminCustomerDetailPage({
   const addressesContent = (
     <div key="addresses" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {addresses.length === 0 ? (
-        <div className="col-span-full rounded-2xl border border-slate-200 dark:border-slate-800 border-dashed p-8 text-center text-slate-500 dark:text-slate-400">
+        <div className="col-span-full rounded-[2rem] border border-dashed border-slate-200 dark:border-white/10 p-12 text-center text-slate-400 dark:text-zinc-500 font-medium">
           Chưa có địa chỉ nào được lưu.
         </div>
       ) : (
         addresses.map((addr) => (
-          <div key={addr.id} className={`rounded-2xl border p-5 transition-shadow hover:shadow-md ${addr.isDefault ? 'border-blue-500 bg-blue-50/30' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'}`}>
+          <div key={addr.id} className={`rounded-[2rem] border p-6 transition-all hover:-translate-y-1 backdrop-blur-2xl ${addr.isDefault ? 'border-cyan-500/50 bg-cyan-50/20 dark:bg-cyan-950/20 shadow-md shadow-cyan-500/5' : 'border-slate-200/80 dark:border-white/10 bg-white/85 dark:bg-zinc-950/80'}`}>
             <div className="flex items-center gap-2 mb-3">
-              <span className={`material-symbols-outlined ${addr.isDefault ? 'text-blue-500' : 'text-slate-400'}`}>
+              <span className={`material-symbols-outlined text-[20px] ${addr.isDefault ? 'text-cyan-600 dark:text-cyan-400' : 'text-slate-400'}`}>
                 {addr.isDefault ? 'home' : 'location_on'}
               </span>
-              <h4 className="font-bold text-slate-900 dark:text-white">{addr.isDefault ? 'Địa chỉ mặc định' : 'Địa chỉ phụ'}</h4>
+              <h4 className="font-bold text-slate-900 dark:text-white text-sm">{addr.isDefault ? 'Địa chỉ mặc định' : 'Địa chỉ phụ'}</h4>
             </div>
-            <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed font-medium">
               {addr.fullAddress || [addr.streetLine, addr.wardName, addr.districtName, addr.provinceName].filter(Boolean).join(", ")}
             </p>
           </div>
@@ -314,38 +329,38 @@ export default async function AdminCustomerDetailPage({
   );
 
   const devicesContent = (
-    <div key="devices" className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
-      <div className="p-6 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
-        <h3 className="text-lg font-bold text-slate-900 dark:text-white">Thiết bị đăng nhập</h3>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Các thiết bị đã từng sử dụng tài khoản này.</p>
+    <div key="devices" className="rounded-[2.2rem] border border-slate-200/80 dark:border-white/10 bg-white/85 dark:bg-zinc-950/80 shadow-sm dark:shadow-2xl overflow-hidden backdrop-blur-2xl">
+      <div className="p-6 border-b border-slate-200/80 dark:border-white/10 bg-slate-50/80 dark:bg-zinc-900/60">
+        <h3 className="text-lg font-black font-headline text-slate-900 dark:text-white">Thiết bị đăng nhập</h3>
+        <p className="text-sm text-slate-500 dark:text-zinc-400 mt-1">Các thiết bị đã từng sử dụng tài khoản này.</p>
       </div>
       {devices.length === 0 ? (
-        <div className="p-8 text-center text-slate-500 dark:text-slate-400">Chưa có thiết bị nào.</div>
+        <div className="p-12 text-center text-slate-400 dark:text-zinc-500 font-medium">Chưa có thiết bị nào.</div>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm whitespace-nowrap">
-            <thead className="bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+            <thead className="bg-slate-50/50 dark:bg-zinc-900/40 text-slate-500 dark:text-zinc-400 text-xs uppercase font-bold tracking-wider border-b border-slate-200/80 dark:border-white/10">
               <tr>
-                <th className="px-6 py-4 font-medium">Thiết bị</th>
-                <th className="px-6 py-4 font-medium">IP</th>
-                <th className="px-6 py-4 font-medium">Vị trí</th>
-                <th className="px-6 py-4 font-medium">Lần cuối truy cập</th>
-                <th className="px-6 py-4 font-medium">Trạng thái</th>
+                <th className="px-6 py-4">Thiết bị</th>
+                <th className="px-6 py-4">IP</th>
+                <th className="px-6 py-4">Vị trí</th>
+                <th className="px-6 py-4">Lần cuối truy cập</th>
+                <th className="px-6 py-4">Trạng thái</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+            <tbody className="divide-y divide-slate-100 dark:divide-white/5">
               {devices.map((device) => (
-                <tr key={device.id} className="hover:bg-slate-50 dark:bg-slate-800/50 transition-colors">
-                  <td className="px-6 py-4 font-medium text-slate-900 dark:text-white flex items-center gap-2">
+                <tr key={device.id} className="hover:bg-slate-50/80 dark:hover:bg-zinc-900/50 transition-colors">
+                  <td className="px-6 py-4 font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <span className="material-symbols-outlined text-slate-400">devices</span>
                     {device.deviceLabel || "Không rõ"}
                   </td>
-                  <td className="px-6 py-4 text-slate-600 dark:text-slate-400 font-mono">{device.lastLoginIp || "—"}</td>
-                  <td className="px-6 py-4 text-slate-600 dark:text-slate-400">{device.lastLoginLocation || "—"}</td>
-                  <td className="px-6 py-4 text-slate-600 dark:text-slate-400">{asDate(device.lastSeenAt)}</td>
+                  <td className="px-6 py-4 text-slate-600 dark:text-zinc-400 font-mono text-xs">{device.lastLoginIp || "—"}</td>
+                  <td className="px-6 py-4 text-slate-600 dark:text-zinc-400 font-medium">{device.lastLoginLocation || "—"}</td>
+                  <td className="px-6 py-4 text-slate-600 dark:text-zinc-400">{asDate(device.lastSeenAt)}</td>
                   <td className="px-6 py-4">
-                    <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold
-                      ${(device as any).isActive ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'}`}>
+                    <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold border
+                      ${(device as any).isActive ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-500/30' : 'bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400 border-slate-200 dark:border-zinc-700'}`}>
                       {(device as any).isActive ? 'Đang hoạt động' : 'Đã đăng xuất'}
                     </span>
                   </td>
@@ -359,20 +374,37 @@ export default async function AdminCustomerDetailPage({
   );
 
   return (
-    <div className="space-y-8 pb-12">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Chi tiết khách hàng</h1>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Quản lý thông tin, đơn hàng, bảo mật của khách hàng.</p>
+    <div className="space-y-8 pb-12 animate-in fade-in slide-in-from-bottom-4 duration-700">
+      {/* Flagship Header */}
+      <section className="relative overflow-hidden rounded-[2.5rem] border border-slate-200/80 dark:border-white/10 bg-white/85 dark:bg-zinc-950/80 p-6 sm:p-10 shadow-sm dark:shadow-2xl backdrop-blur-2xl transition-colors">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-indigo-500/10 dark:bg-indigo-600/20 blur-[100px]" />
+          <div className="absolute -right-20 -bottom-20 h-72 w-72 rounded-full bg-cyan-500/10 dark:bg-cyan-600/20 blur-[100px]" />
         </div>
-        <Link 
-          href="/admin/customers" 
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-white dark:bg-slate-900 px-4 py-2 text-sm font-bold text-slate-700 dark:text-slate-300 shadow-sm ring-1 ring-inset ring-slate-300 hover:bg-slate-50 dark:bg-slate-800/50 transition-all"
-        >
-          <span className="material-symbols-outlined text-lg">arrow_back</span>
-          Quay lại danh sách
-        </Link>
-      </div>
+        <div className="relative z-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200/80 dark:border-indigo-500/30 bg-indigo-50/80 dark:bg-indigo-500/10 px-3.5 py-1 text-xs font-black uppercase tracking-[0.18em] text-indigo-700 dark:text-indigo-300 shadow-sm">
+              <span className="material-symbols-outlined text-[15px]">badge</span>
+              Hồ sơ người dùng #{id}
+            </div>
+            <h1 className="mt-4 font-headline text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 dark:text-white">
+              Chi tiết khách hàng
+            </h1>
+            <p className="mt-2.5 max-w-2xl text-sm sm:text-base font-medium text-slate-500 dark:text-zinc-400 leading-relaxed">
+              Quản lý thông tin cá nhân, lịch sử đơn hàng, thiết bị đăng nhập và cấp độ phân quyền.
+            </p>
+          </div>
+          <div className="flex items-center gap-3">
+            <Link 
+              href="/admin/customers" 
+              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-zinc-900/80 px-5 py-3 text-sm font-bold text-slate-700 dark:text-white shadow-sm hover:bg-slate-50 dark:hover:bg-zinc-800 transition-all hover:scale-105"
+            >
+              <span className="material-symbols-outlined text-lg">arrow_back</span>
+              Quay lại danh sách
+            </Link>
+          </div>
+        </div>
+      </section>
 
       <CustomerDetailTabs 
         overviewContent={overviewContent}

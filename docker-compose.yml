@@ -1,11 +1,15 @@
-# Ha tang: MySQL 8 + Redis — Spring Boot chay tren host, ket noi localhost
+# ==============================================================================
+# CAU HINH DOCKER COMPOSE DU AN E-COMMERCE MICROSERVICES
+# ==============================================================================
 #
-#   docker compose up -d
-#   docker compose ps
-#   docker compose down
+# Cach 1: Chay Ha tang Database MySQL 8 & Redis (Khuyen dung cho Dev Local)
+#   - Khai thac RAM toi uu nhat: Backend chay bang Java local / batch file.
+#   - Lenh: docker compose up -d
 #
-# Root MySQL: root / root (giong application.properties)
-# Port: 3306 (mysql), 6379 (redis)
+# Cach 2: Chay Toan bo Microservices bang Docker Container
+#   - Lenh: docker compose -f docker-compose.full.yml up -d --build
+#
+# ==============================================================================
 
 services:
   mysql:
@@ -29,5 +33,19 @@ services:
     ports:
       - "6379:6379"
 
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: ecommerce-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    ports:
+      - "5672:5672"     # AMQP protocol
+      - "15672:15672"   # RabbitMQ Management Web UI
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+
 volumes:
   mysql_data:
+  rabbitmq_data:

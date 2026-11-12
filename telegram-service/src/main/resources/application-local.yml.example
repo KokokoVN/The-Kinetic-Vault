@@ -1,0 +1,6 @@
+# Copy thanh application-local.yml va dien token Telegram Bot tu @BotFather
+# (File application-local.yml da duoc .gitignore)
+telegram:
+  bot:
+    username: YourBotUsername
+    token: CHANGE_ME_TELEGRAM_BOT_TOKEN

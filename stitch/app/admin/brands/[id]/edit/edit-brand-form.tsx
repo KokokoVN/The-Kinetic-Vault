@@ -111,29 +111,29 @@ export default function EditBrandForm({ brand, gatewayOrigin }: { brand: AdminBr
       : null;
 
   return (
-    <div className="w-full space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-20">
+    <div className="w-full space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-20 text-slate-900 dark:text-zinc-100">
       {/* Header */}
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-4">
           <Link
             href={`/admin/brands/${brand.id}`}
-            className="flex h-12 w-12 items-center justify-center rounded-full bg-white/60 dark:bg-slate-800/60 shadow-sm border border-slate-200/50 dark:border-slate-700/50 backdrop-blur-xl transition-transform hover:scale-105 hover:bg-white dark:hover:bg-slate-800"
+            className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/90 dark:bg-zinc-900/80 border border-slate-200/80 dark:border-white/10 shadow-sm dark:shadow-lg backdrop-blur-xl transition-all hover:scale-105 hover:bg-slate-100 dark:hover:bg-zinc-800 hover:border-cyan-500/40 text-slate-600 dark:text-zinc-300 hover:text-cyan-600 dark:hover:text-cyan-300"
           >
-            <span className="material-symbols-outlined text-slate-550 dark:text-slate-400">arrow_back</span>
+            <span className="material-symbols-outlined">arrow_back</span>
           </Link>
           <div>
-            <h1 className="font-headline text-2xl sm:text-3xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-purple-900 to-indigo-700 dark:from-purple-400 dark:to-indigo-400">
+            <h1 className="font-headline text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white drop-shadow-sm">
               Sửa thương hiệu
             </h1>
-            <p className="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-              Cập nhật cấu hình của thương hiệu <span className="font-bold text-slate-750 dark:text-slate-300">#{brand.id}</span>.
+            <p className="mt-1 text-xs sm:text-sm text-slate-500 dark:text-zinc-400">
+              Cập nhật cấu hình của thương hiệu <span className="font-bold text-cyan-600 dark:text-cyan-300">#{brand.id}</span>.
             </p>
           </div>
         </div>
 
         <Link
           href={`/admin/brands/${brand.id}/delete`}
-          className="group flex items-center gap-2 rounded-2xl border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-500/10 px-5 py-3 text-xs sm:text-sm font-bold text-red-700 dark:text-red-400 transition-colors hover:bg-red-600 dark:hover:bg-red-500 hover:text-white dark:hover:text-white"
+          className="group flex items-center gap-2 rounded-2xl border border-rose-500/30 bg-rose-500/10 px-5 py-3 text-xs sm:text-sm font-bold text-rose-600 dark:text-rose-400 transition-all hover:bg-rose-600 hover:text-white hover:shadow-lg hover:shadow-rose-600/20"
         >
           <span className="material-symbols-outlined text-[18px]">delete_forever</span>
           Xóa thương hiệu
@@ -141,8 +141,8 @@ export default function EditBrandForm({ brand, gatewayOrigin }: { brand: AdminBr
       </div>
 
       {/* Form Card */}
-      <section className="overflow-hidden rounded-3xl border border-slate-200/50 dark:border-slate-800/50 bg-white/60 dark:bg-slate-900/60 shadow-xl shadow-purple-900/5 dark:shadow-none backdrop-blur-xl">
-        <div className="h-2 w-full bg-gradient-to-r from-purple-500 via-indigo-500 to-blue-500" />
+      <section className="overflow-hidden rounded-[2rem] border border-slate-200/80 dark:border-white/10 bg-white/85 dark:bg-zinc-950/80 shadow-sm dark:shadow-2xl backdrop-blur-2xl">
+        <div className="h-1.5 w-full bg-gradient-to-r from-cyan-500 via-indigo-500 to-rose-500" />
         <form onSubmit={handleSubmit} className="p-5 sm:p-8 space-y-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             
@@ -167,7 +167,7 @@ export default function EditBrandForm({ brand, gatewayOrigin }: { brand: AdminBr
                         placeholder="Ví dụ: Nike, Samsung..."
                         className={`w-full rounded-xl border bg-white/60 dark:bg-slate-800 px-4 py-3 text-sm outline-none transition-all backdrop-blur-md dark:text-white ${
                           nameError 
-                            ? "border-rose-350 dark:border-rose-500/50 focus:border-rose-500 focus:ring-4 focus:ring-rose-500/10" 
+                            ? "border-rose-300 dark:border-rose-500/50 focus:border-rose-500 focus:ring-4 focus:ring-rose-500/10" 
                             : "border-slate-200 dark:border-slate-700 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
                         }`}
                       />
@@ -201,7 +201,7 @@ export default function EditBrandForm({ brand, gatewayOrigin }: { brand: AdminBr
 
                   {/* Logo uploader */}
                   <div className="space-y-2">
-                    <label className="block text-xs font-bold uppercase tracking-[0.2em] text-slate-550 dark:text-slate-400">
+                    <label className="block text-xs font-bold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">
                       Logo thương hiệu
                     </label>
                     <div className="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/20 p-5 text-center transition-colors hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
@@ -266,8 +266,8 @@ export default function EditBrandForm({ brand, gatewayOrigin }: { brand: AdminBr
                       onClick={() => setPreviewTheme("dark")}
                       className={`rounded-md p-1 text-xs font-bold transition-all ${
                         previewTheme === "dark"
-                          ? "bg-slate-850 text-white shadow-sm"
-                          : "text-slate-400 hover:text-slate-350"
+                          ? "bg-slate-800 text-white shadow-sm"
+                          : "text-slate-400 hover:text-slate-300"
                       }`}
                     >
                       <span className="material-symbols-outlined text-[14px] block">dark_mode</span>
@@ -290,7 +290,7 @@ export default function EditBrandForm({ brand, gatewayOrigin }: { brand: AdminBr
                     {/* Card Header */}
                     <div className="flex items-start justify-between">
                       {filePreviewUrl ? (
-                        <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-2xl bg-white p-2 shadow-inner border border-slate-250/20">
+                        <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-2xl bg-white p-2 shadow-inner border border-slate-200/40">
                           <img src={filePreviewUrl} alt="Preview" className="h-full w-full object-contain" />
                         </div>
                       ) : (
@@ -298,7 +298,7 @@ export default function EditBrandForm({ brand, gatewayOrigin }: { brand: AdminBr
                           <span className="material-symbols-outlined text-2xl">{style.icon}</span>
                         </div>
                       )}
-                      <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[8px] font-black uppercase tracking-wider bg-blue-100 dark:bg-blue-500/10 text-blue-800 dark:text-blue-400 border border-blue-250/20`}>
+                      <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[8px] font-black uppercase tracking-wider bg-blue-100 dark:bg-blue-500/10 text-blue-800 dark:text-blue-400 border border-blue-200/40`}>
                         <span className="h-1 w-1 rounded-full bg-blue-500 animate-pulse" />
                         ID #{brand.id}
                       </span>
@@ -312,9 +312,9 @@ export default function EditBrandForm({ brand, gatewayOrigin }: { brand: AdminBr
                         {name || "Tên thương hiệu"}
                       </h3>
                       <div className="mt-2.5 space-y-1.5">
-                        <p className="text-[10px] text-slate-450 font-medium">Trạng thái: Đối tác liên kết</p>
-                        <p className={`text-xs text-slate-550 line-clamp-2 leading-relaxed ${
-                          previewTheme === "dark" ? "text-slate-400" : "text-slate-650"
+                        <p className="text-[10px] text-slate-400 font-medium">Trạng thái: Đối tác liên kết</p>
+                        <p className={`text-xs line-clamp-2 leading-relaxed ${
+                          previewTheme === "dark" ? "text-slate-400" : "text-slate-600"
                         }`}>
                           {description || "Chưa có mô tả chi tiết của thương hiệu."}
                         </p>

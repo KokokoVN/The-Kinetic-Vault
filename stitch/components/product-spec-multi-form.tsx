@@ -67,17 +67,17 @@ export function ProductSpecMultiForm({
   ]));
 
   return (
-    <form action={action} className="grid gap-3 rounded-2xl border border-outline-variant/10 bg-surface-container-low dark:bg-slate-800 p-4" noValidate>
+    <form action={action} className="grid gap-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/60 p-4" noValidate>
       <input type="hidden" name="_productId" value={productId} />
 
       {rows.map((row, idx) => (
         <div
           key={row.id}
-          className="grid gap-3 rounded-xl border border-outline-variant/10 bg-surface-container-lowest dark:bg-slate-900 p-3"
+          className="grid gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-3"
         >
           {/* Nhóm thông số */}
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-sm text-on-surface-variant">folder_open</span>
+            <span className="material-symbols-outlined text-sm text-slate-400">folder_open</span>
             <input
               name="specGroup"
               value={row.specGroup}
@@ -88,7 +88,7 @@ export function ProductSpecMultiForm({
                 setRows(next);
               }}
               placeholder="Nhóm thông số (ví dụ: CPU, Màn hình, Pin…)"
-              className="flex-1 rounded-lg border border-outline-variant/20 bg-white/70 px-3 py-2 text-sm outline-none focus:border-primary"
+              className="flex-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm text-slate-900 dark:text-white outline-none focus:border-blue-500"
             />
             <datalist id={`group-suggestions-${idx}`}>
               {suggestedGroups.map((g) => (
@@ -109,7 +109,7 @@ export function ProductSpecMultiForm({
               }}
               placeholder="Tên thông số"
               className={[
-                "rounded-lg border border-outline-variant/20 bg-white px-3 py-2 text-sm outline-none focus:border-secondary",
+                "rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm text-slate-900 dark:text-white outline-none focus:border-blue-500",
                 rowDuplicateReasons[idx] ? "ring-2 ring-rose-400" : "",
               ].join(" ")}
             />
@@ -122,7 +122,7 @@ export function ProductSpecMultiForm({
                 setRows(next);
               }}
               placeholder="Giá trị"
-              className="rounded-lg border border-outline-variant/20 bg-white px-3 py-2 text-sm outline-none focus:border-secondary"
+              className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm text-slate-900 dark:text-white outline-none focus:border-blue-500"
             />
             <input
               name="unit"
@@ -133,7 +133,7 @@ export function ProductSpecMultiForm({
                 setRows(next);
               }}
               placeholder="Đơn vị (GHz, GB, inch…)"
-              className="rounded-lg border border-outline-variant/20 bg-white px-3 py-2 text-sm outline-none focus:border-secondary"
+              className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm text-slate-900 dark:text-white outline-none focus:border-blue-500"
             />
           </div>
 
@@ -141,7 +141,7 @@ export function ProductSpecMultiForm({
             <button
               type="button"
               onClick={() => setRows((prev) => [...prev, createRow(prev.length + 1)])}
-              className="min-w-[96px] flex-1 whitespace-nowrap rounded-lg bg-surface-container dark:bg-slate-800-high px-3 py-2 text-sm font-bold text-primary transition-colors hover:bg-surface-container dark:bg-slate-800-highest"
+              className="min-w-[96px] flex-1 whitespace-nowrap rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 px-3 py-2 text-sm font-bold text-slate-700 dark:text-slate-200 transition-colors hover:bg-slate-200 dark:hover:bg-slate-700"
             >
               + Thêm dòng
             </button>
@@ -152,7 +152,7 @@ export function ProductSpecMultiForm({
                 setRows((prev) => prev.filter((_, i) => i !== idx));
               }}
               disabled={rows.length <= 1}
-              className="min-w-[96px] flex-1 whitespace-nowrap rounded-lg bg-rose-50 px-3 py-2 text-sm font-bold text-rose-700 transition-colors hover:bg-rose-100 disabled:opacity-50"
+              className="min-w-[96px] flex-1 whitespace-nowrap rounded-lg bg-rose-50 dark:bg-rose-500/15 px-3 py-2 text-sm font-bold text-rose-700 dark:text-rose-300 transition-colors hover:bg-rose-100 dark:hover:bg-rose-500/25 disabled:opacity-50"
             >
               Xóa dòng
             </button>
@@ -162,13 +162,13 @@ export function ProductSpecMultiForm({
 
       {rowDuplicateReasons.map((reason, idx) =>
         reason ? (
-          <p key={`spec-dup-${idx}`} className="text-xs font-medium text-rose-700">
+          <p key={`spec-dup-${idx}`} className="text-xs font-medium text-rose-600 dark:text-rose-400">
             Dòng {idx + 1}: Đã trùng - {reason}
           </p>
         ) : null,
       )}
 
-      <button type="submit" className="rounded-xl bg-gradient-to-r from-primary to-secondary px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-primary/20 transition-all hover:brightness-110 md:w-44">
+      <button type="submit" className="rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-blue-500/20 transition-all hover:brightness-110 md:w-44">
         Thêm thông số
       </button>
     </form>

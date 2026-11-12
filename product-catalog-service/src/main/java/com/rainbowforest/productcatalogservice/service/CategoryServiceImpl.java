@@ -12,6 +12,8 @@ import com.rainbowforest.productcatalogservice.repository.CategoryRepository;
 import com.rainbowforest.productcatalogservice.repository.ProductRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -55,6 +57,7 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
+    @CacheEvict(value = "categories", allEntries = true)
     public Category save(Category category, String actorUsername, String actorUserId) {
         if (category.getName() == null || category.getName().trim().isEmpty()) {
             throw new IllegalArgumentException("name is required");
@@ -99,6 +102,7 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
+    @CacheEvict(value = "categories", allEntries = true)
     public Category update(Long id, Category patch, String actorUsername, String actorUserId) {
         Category existing = categoryRepository.findByIdAndDeletedAtIsNull(id)
                 .orElseThrow(() -> new IllegalArgumentException("not found"));
@@ -120,6 +124,7 @@ public class CategoryServiceImpl implements CategoryService {
         } else {
             existing.setSlug(uniqueSlugExcludingId(patch.getSlug().trim(), id));
         }
+        existing.setImageUrl(patch.getImageUrl());
         String actor = (actorUsername != null && !actorUsername.trim().isEmpty())
                 ? actorUsername.trim()
                 : "system";
@@ -135,6 +140,7 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
+    @CacheEvict(value = "categories", allEntries = true)
     public Category restore(Long id, String actorUsername, String actorUserId) {
         Category cat = categoryRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("not found"));
@@ -177,6 +183,7 @@ public class CategoryServiceImpl implements CategoryService {
         m.put("categoryId", c.getId());
         m.put("name", c.getName());
         m.put("slug", c.getSlug());
+        m.put("imageUrl", c.getImageUrl());
         m.put("hidden", Boolean.TRUE.equals(c.getHidden()));
         return m;
     }
@@ -268,15 +275,21 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     @Transactional(readOnly = true)
+    @Cacheable(value = "categories", key = "#deletedFilter != null ? #deletedFilter : 'active'")
     public List<Category> findAll(String deletedFilter) {
         String f = deletedFilter == null ? "active" : deletedFilter.trim().toLowerCase(Locale.ROOT);
+        List<Category> list;
         if ("deleted".equals(f)) {
-            return categoryRepository.findAllByDeletedAtIsNotNull();
+            list = categoryRepository.findAllByDeletedAtIsNotNull();
+        } else if ("all".equals(f)) {
+            list = categoryRepository.findAll();
+        } else {
+            list = categoryRepository.findAllByDeletedAtIsNull();
         }
-        if ("all".equals(f)) {
-            return categoryRepository.findAll();
+        for (Category c : list) {
+            c.setProductCount(productRepository.countLinkedToCategory(c.getId()));
         }
-        return categoryRepository.findAllByDeletedAtIsNull();
+        return list;
     }
 
     @Override
@@ -288,7 +301,11 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     @Transactional(readOnly = true)
     public Category findById(Long id) {
-        return categoryRepository.findByIdAndDeletedAtIsNull(id).orElse(null);
+        Category c = categoryRepository.findByIdAndDeletedAtIsNull(id).orElse(null);
+        if (c != null) {
+            c.setProductCount(productRepository.countLinkedToCategory(c.getId()));
+        }
+        return c;
     }
 
     @Override
@@ -324,6 +341,7 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
+    @CacheEvict(value = "categories", allEntries = true)
     public void deleteById(Long id, boolean confirmDeleteWithProducts, String actorUsername, String actorUserId) {
         Category cat = categoryRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("not found"));

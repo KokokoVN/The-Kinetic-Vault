@@ -4,7 +4,7 @@ import { useEffect, useId, useState, useTransition } from "react";
 import { StatusToast } from "@/components/status-toast";
 
 const defaultFileClass =
-  "w-full rounded-xl border border-outline-variant/20 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2 text-sm text-blue-950 dark:text-white outline-none transition focus:border-primary/35 focus:ring-2 focus:ring-primary/25 file:mr-3 file:rounded-lg file:border-0 file:bg-primary/15 dark:file:bg-indigo-500/20 file:px-3 file:py-1.5 file:text-sm file:font-bold file:text-blue-900 dark:file:text-indigo-300";
+  "w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2 text-sm text-slate-900 dark:text-white outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/25 file:mr-3 file:rounded-lg file:border-0 file:bg-indigo-50 dark:file:bg-indigo-500/20 file:px-3 file:py-1.5 file:text-sm file:font-bold file:text-indigo-700 dark:file:text-indigo-300";
 
 type ProductMultiImageUploadPreviewProps = {
   /** Tên field multipart gửi nhiều file (cùng một input multiple). */
@@ -135,7 +135,7 @@ export function ProductMultiImageUploadPreview({
     <div className="space-y-3">
       {toast && <StatusToast tone={toast.tone} title={toast.title} message={toast.message} />}
       <div>
-        <label htmlFor={inputId} className="mb-1 block text-sm font-bold text-blue-900 dark:text-white">
+        <label htmlFor={inputId} className="mb-1 block text-sm font-bold text-slate-900 dark:text-white">
           {label}
         </label>
         <input
@@ -156,8 +156,8 @@ export function ProductMultiImageUploadPreview({
       )}
 
       {count > 0 ? (
-        <div className="rounded-xl border border-outline-variant/15 dark:border-slate-800 bg-surface-container-low/40 dark:bg-slate-900/40 p-4">
-          <p className="mb-3 text-xs font-bold uppercase tracking-wider text-blue-900/80 dark:text-slate-400">
+        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 p-4">
+          <p className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-400">
             Xem trước ({count}) — {acceptType === "videos" ? "Danh sách video" : "chọn đúng một ảnh chính"}
           </p>
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
@@ -166,7 +166,7 @@ export function ProductMultiImageUploadPreview({
                 <label className={acceptType === "videos" ? "block" : "block cursor-pointer"}>
                   <span
                     className={`relative block aspect-square overflow-hidden rounded-xl border-2 bg-slate-100 dark:bg-slate-800 shadow-sm ring-1 ring-slate-200/80 dark:ring-slate-800 transition ${
-                      acceptType !== "videos" && primaryIdx === i ? "border-primary dark:border-indigo-500 ring-2 ring-primary/35 dark:ring-indigo-500/35" : "border-transparent"
+                      acceptType !== "videos" && primaryIdx === i ? "border-indigo-600 dark:border-indigo-500 ring-2 ring-indigo-500/35" : "border-transparent"
                     }`}
                   >
                     {item.isVideo ? (
@@ -236,7 +236,7 @@ export function ProductMultiImageUploadPreview({
         <button
           type="submit"
           disabled={count === 0 || isPending}
-          className="rounded-xl border-2 border-primary/30 dark:border-indigo-500/30 bg-primary/10 dark:bg-indigo-500/10 px-5 py-2.5 text-sm font-bold text-blue-900 dark:text-indigo-400 hover:bg-primary/15 dark:hover:bg-indigo-500/20 disabled:cursor-not-allowed disabled:opacity-50"
+          className="rounded-xl border-2 border-indigo-200 dark:border-indigo-500/30 bg-indigo-50 dark:bg-indigo-500/10 px-5 py-2.5 text-sm font-bold text-indigo-700 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isPending ? "Đang tải lên..." : "Tải lên"}
         </button>

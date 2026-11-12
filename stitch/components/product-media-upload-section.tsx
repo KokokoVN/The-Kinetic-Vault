@@ -68,7 +68,7 @@ function UploadProgressOverlay({
         </div>
 
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-sm font-bold text-slate-700 dark:text-slate-350">
+          <div className="flex items-center justify-between text-sm font-bold text-slate-700 dark:text-slate-300">
             <span>Tiến trình</span>
             <span>{progress.percent}%</span>
           </div>
@@ -276,7 +276,7 @@ function UploadPanel({
     indigo: {
       border: "border-indigo-100 dark:border-indigo-900/30",
       bg: "bg-indigo-50/50 dark:bg-indigo-950/30",
-      text: "text-indigo-700 dark:text-indigo-350",
+      text: "text-indigo-700 dark:text-indigo-300",
       btn: "bg-gradient-to-r from-indigo-600 to-blue-600 shadow-indigo-500/30",
       btnHover: "hover:brightness-110",
       ring: "ring-indigo-500/20",
@@ -285,7 +285,7 @@ function UploadPanel({
     violet: {
       border: "border-violet-100 dark:border-violet-900/30",
       bg: "bg-violet-50/50 dark:bg-violet-950/30",
-      text: "text-violet-700 dark:text-violet-350",
+      text: "text-violet-700 dark:text-violet-300",
       btn: "bg-gradient-to-r from-violet-600 to-purple-600 shadow-violet-500/30",
       btnHover: "hover:brightness-110",
       ring: "ring-violet-500/20",
@@ -310,7 +310,7 @@ function UploadPanel({
           </div>
           <div>
             <p className="font-bold text-slate-800 dark:text-white text-sm">{label}</p>
-            <p className="text-xs text-slate-550 dark:text-slate-400">{hint}</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">{hint}</p>
           </div>
         </div>
 

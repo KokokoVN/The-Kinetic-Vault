@@ -6,7 +6,7 @@ echo ========================================================
 echo.
 echo [1/2] DONG GOI BACKEND (Cac service Java Spring Boot)...
 echo ========================================================
-call mvn clean package -DskipTests
+call mvn clean install -DskipTests
 if %ERRORLEVEL% neq 0 (
     echo.
     echo [Loi] Dong goi Backend that bai! Vui long kiem tra loi Maven o tren.

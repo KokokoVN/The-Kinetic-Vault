@@ -89,10 +89,10 @@ export function ImageUploadPreviewForm({ productId, action }: ImageUploadPreview
   }
 
   return (
-    <form action={action} className="grid gap-4 rounded-2xl border border-outline-variant/10 bg-surface-container-low dark:bg-slate-800 p-5">
+    <form action={action} className="grid gap-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/60 p-5">
       <input type="hidden" name="_productId" value={productId} />
       <input type="hidden" name="primaryIndex" value={String(primaryIndex)} />
-      <label className="block text-xs font-bold uppercase tracking-[0.2em] text-on-surface-variant">
+      <label className="block text-xs font-bold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">
         Tải ảnh/video từ máy (có preview)
       </label>
       <input
@@ -100,10 +100,10 @@ export function ImageUploadPreviewForm({ productId, action }: ImageUploadPreview
         type="file"
         multiple
         accept="image/*,video/*"
-        className="w-full rounded-xl border border-outline-variant/20 bg-surface-container-lowest dark:bg-slate-900 px-3 py-2 text-sm"
+        className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm text-slate-900 dark:text-white"
         onChange={handleFileChange}
       />
-      {errorMsg ? <p className="text-xs font-semibold text-rose-600">{errorMsg}</p> : null}
+      {errorMsg ? <p className="text-xs font-semibold text-rose-600 dark:text-rose-400">{errorMsg}</p> : null}
 
       {previews.length > 0 && (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -113,8 +113,8 @@ export function ImageUploadPreviewForm({ productId, action }: ImageUploadPreview
               <label
                 key={`${p.name}-${idx}`}
                 className={[
-                  "cursor-pointer overflow-hidden rounded-xl border bg-surface-container-lowest dark:bg-slate-900 transition-all",
-                  idx === primaryIndex ? "border-secondary ring-2 ring-secondary/20" : "border-outline-variant/20",
+                  "cursor-pointer overflow-hidden rounded-xl border bg-white dark:bg-slate-900 transition-all",
+                  idx === primaryIndex ? "border-blue-600 ring-2 ring-blue-500/20" : "border-slate-200 dark:border-slate-700",
                 ].join(" ")}
               >
                 <div className="relative aspect-square">
@@ -124,7 +124,7 @@ export function ImageUploadPreviewForm({ productId, action }: ImageUploadPreview
                     <img src={p.url} alt={p.name} className="h-full w-full object-cover" />
                   )}
                   {idx === primaryIndex && (
-                    <span className="absolute left-2 top-2 rounded-full bg-secondary px-2 py-1 text-[10px] font-black uppercase tracking-[0.15em] text-white">
+                    <span className="absolute left-2 top-2 rounded-full bg-blue-600 px-2 py-1 text-[10px] font-black uppercase tracking-[0.15em] text-white">
                       ẢNH CHÍNH
                     </span>
                   )}
@@ -135,9 +135,9 @@ export function ImageUploadPreviewForm({ productId, action }: ImageUploadPreview
                     name="_primaryChoice"
                     checked={idx === primaryIndex}
                     onChange={() => setPrimaryIndex(idx)}
-                    className="h-4 w-4 accent-secondary"
+                    className="h-4 w-4 accent-blue-600"
                   />
-                  <span className="truncate text-xs text-on-surface-variant">{p.name}</span>
+                  <span className="truncate text-xs text-slate-600 dark:text-slate-300">{p.name}</span>
                 </div>
               </label>
             );
@@ -148,7 +148,7 @@ export function ImageUploadPreviewForm({ productId, action }: ImageUploadPreview
       <button
         type="submit"
         disabled={files.length === 0}
-        className="rounded-xl bg-gradient-to-r from-secondary to-primary px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-primary/20 transition-all hover:brightness-110 disabled:opacity-60"
+        className="rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-blue-500/20 transition-all hover:brightness-110 disabled:opacity-60"
       >
         Upload ảnh/video
       </button>

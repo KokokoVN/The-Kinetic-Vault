@@ -24,6 +24,9 @@ export function ProductTabs({ newProducts, hotProducts, saleProducts, isLoggedIn
     currentProducts = saleProducts;
   }
 
+  const inactiveTabClass =
+    "border border-slate-200/60 dark:border-white/10 bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-white/10";
+
   return (
     <div className="w-full">
       {/* Tabs Header */}
@@ -32,8 +35,8 @@ export function ProductTabs({ newProducts, hotProducts, saleProducts, isLoggedIn
           onClick={() => setActiveTab("new")}
           className={`rounded-full px-6 py-3 font-bold transition-all ${
             activeTab === "new"
-              ? "bg-primary text-white shadow-lg"
-              : "bg-surface-container-low dark:bg-slate-800 text-on-surface-variant hover:bg-surface-container dark:bg-slate-800"
+              ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-indigo-500/25"
+              : inactiveTabClass
           }`}
         >
           Sản phẩm Mới
@@ -42,8 +45,8 @@ export function ProductTabs({ newProducts, hotProducts, saleProducts, isLoggedIn
           onClick={() => setActiveTab("hot")}
           className={`rounded-full px-6 py-3 font-bold transition-all ${
             activeTab === "hot"
-              ? "bg-secondary-container text-on-secondary-fixed shadow-lg"
-              : "bg-surface-container-low dark:bg-slate-800 text-on-surface-variant hover:bg-surface-container dark:bg-slate-800"
+              ? "bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-lg shadow-orange-500/25"
+              : inactiveTabClass
           }`}
         >
           Bán Chạy
@@ -53,8 +56,8 @@ export function ProductTabs({ newProducts, hotProducts, saleProducts, isLoggedIn
             onClick={() => setActiveTab("sale")}
             className={`rounded-full px-6 py-3 font-bold transition-all ${
               activeTab === "sale"
-                ? "bg-error text-white shadow-lg"
-                : "bg-surface-container-low dark:bg-slate-800 text-on-surface-variant hover:bg-surface-container dark:bg-slate-800"
+                ? "bg-gradient-to-r from-rose-600 to-pink-600 text-white shadow-lg shadow-rose-500/25"
+                : inactiveTabClass
             }`}
           >
             Khuyến Mãi
@@ -64,7 +67,7 @@ export function ProductTabs({ newProducts, hotProducts, saleProducts, isLoggedIn
 
       {/* Tabs Content */}
       {currentProducts.length === 0 ? (
-        <div className="py-20 text-center text-on-surface-variant">
+        <div className="py-20 text-center text-slate-500 dark:text-slate-400">
           <p className="text-lg">Hiện chưa có sản phẩm nào trong mục này.</p>
         </div>
       ) : (
@@ -85,7 +88,7 @@ export function ProductTabs({ newProducts, hotProducts, saleProducts, isLoggedIn
               footer={
                 <AddToCartButton
                   productId={String(item.id)}
-                  hasVariants={Boolean(item.hasVariantPriceRange)}
+                  hasVariants={Boolean(item.hasVariants ?? item.hasVariantPriceRange)}
                   isLoggedIn={isLoggedIn}
                 />
               }

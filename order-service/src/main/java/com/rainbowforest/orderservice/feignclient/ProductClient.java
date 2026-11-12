@@ -22,4 +22,6 @@ public interface ProductClient {
     @org.springframework.web.bind.annotation.PostMapping(value = "/products/{id}/sales")
     void incrementSalesCount(@PathVariable(value = "id") Long productId, @org.springframework.web.bind.annotation.RequestParam(value = "count", defaultValue = "1") Integer count);
 
+    @GetMapping(value = "/products/batch")
+    java.util.List<Product> getProductsBatch(@org.springframework.web.bind.annotation.RequestParam(value = "ids") java.util.List<Long> ids);
 }

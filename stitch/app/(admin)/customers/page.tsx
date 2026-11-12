@@ -54,20 +54,20 @@ function queryString(params: Record<string, string | number | null | undefined>)
 }
 
 function roleTone(roleName: string): string {
-  if (roleName === "ROLE_SUPER_ADMIN") return "bg-purple-50 text-purple-700 border-purple-200";
-  if (roleName === "ROLE_ADMIN") return "bg-rose-50 text-rose-700 border-rose-200";
-  if (roleName === "ROLE_STAFF") return "bg-amber-50 text-amber-700 border-amber-200";
-  return "bg-blue-50 text-blue-700 border-blue-200";
+  if (roleName === "ROLE_SUPER_ADMIN") return "bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border-purple-200/80 dark:border-purple-500/30";
+  if (roleName === "ROLE_ADMIN") return "bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border-rose-200/80 dark:border-rose-500/30";
+  if (roleName === "ROLE_STAFF") return "bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200/80 dark:border-amber-500/30";
+  return "bg-indigo-50 dark:bg-cyan-950/40 text-indigo-700 dark:text-cyan-300 border-indigo-200/80 dark:border-cyan-500/30";
 }
 
 function membershipTone(level: string): string {
   switch (level.toUpperCase()) {
-    case "BRONZE": return "bg-orange-50 text-orange-700 border-orange-200";
-    case "SILVER": return "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-300 dark:border-slate-700";
-    case "GOLD": return "bg-yellow-50 text-yellow-700 border-yellow-300";
-    case "PLATINUM": return "bg-teal-50 text-teal-700 border-teal-200";
-    case "DIAMOND": return "bg-indigo-50 text-indigo-700 border-indigo-200";
-    default: return "bg-gray-50 text-gray-600 border-gray-200";
+    case "BRONZE": return "bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border-amber-300/80 dark:border-amber-600/30";
+    case "SILVER": return "bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 border-slate-300 dark:border-zinc-700";
+    case "GOLD": return "bg-yellow-50 dark:bg-yellow-950/40 text-yellow-800 dark:text-yellow-300 border-yellow-400/80 dark:border-yellow-500/30";
+    case "PLATINUM": return "bg-teal-50 dark:bg-teal-950/40 text-teal-700 dark:text-teal-300 border-teal-300/80 dark:border-teal-500/30";
+    case "DIAMOND": return "bg-gradient-to-r from-indigo-50 to-cyan-50 dark:from-indigo-950/50 dark:to-cyan-950/50 text-indigo-700 dark:text-cyan-300 border-indigo-300/80 dark:border-cyan-400/40 shadow-xs";
+    default: return "bg-slate-50 dark:bg-white/[0.04] text-slate-600 dark:text-zinc-400 border-slate-200 dark:border-white/10";
   }
 }
 
@@ -199,210 +199,311 @@ export default async function AdminCustomersPage({
   const nextHref = `/admin/customers?${queryString({ q, role: filterRole, status: filterStatus, pageSize, page: Math.min(totalPages, safePage + 1) })}`;
 
   return (
-    <div className="space-y-8 pb-12">
-      <section className="relative overflow-hidden rounded-3xl border border-white/40 bg-gradient-to-br from-indigo-900 via-blue-900 to-sky-900 p-8 shadow-2xl shadow-blue-900/20 text-white">
-        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 mix-blend-overlay"></div>
-        <div className="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-blue-500/20 blur-3xl"></div>
-        <div className="absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-indigo-500/30 blur-3xl"></div>
-        
-        <div className="relative z-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+    <div className="space-y-8 pb-16 text-slate-800 dark:text-zinc-100 animate-in fade-in slide-in-from-bottom-3 duration-300">
+      {/* ==================== HERO HEADER CARD ==================== */}
+      <section className="relative overflow-hidden rounded-[2.5rem] border border-slate-200/80 dark:border-white/10 bg-white/85 dark:bg-[#0b0f19]/85 p-6 sm:p-10 shadow-sm dark:shadow-2xl backdrop-blur-2xl transition-colors">
+        {/* Ambient Glowing Orbs */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-indigo-500/15 dark:bg-cyan-500/20 blur-[100px]" />
+          <div className="absolute -right-20 -bottom-20 h-72 w-72 rounded-full bg-blue-500/15 dark:bg-indigo-600/20 blur-[100px]" />
+        </div>
+
+        <div className="relative z-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] backdrop-blur-md">
-              <span className="material-symbols-outlined text-sm">group</span>
-              Users Database
-            </p>
-            <h1 className="mt-4 font-headline text-4xl font-black tracking-tight text-white drop-shadow-sm">Quản lý khách hàng</h1>
-            <p className="mt-2 max-w-2xl text-blue-100/80">
-              Quản lý toàn bộ thông tin tài khoản, phân quyền, cấp bậc thành viên và trạng thái truy cập của người dùng trên hệ thống.
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-2 rounded-full border border-indigo-200/80 dark:border-cyan-500/30 bg-indigo-50/80 dark:bg-cyan-950/40 px-3.5 py-1 text-[11px] font-black uppercase tracking-[0.2em] text-indigo-700 dark:text-cyan-300 backdrop-blur-md shadow-xs">
+                <span className="material-symbols-outlined text-[15px] material-filled">group</span>
+                User Vault & RBAC
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 dark:border-emerald-500/30 bg-emerald-50/80 dark:bg-emerald-950/40 px-3 py-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
+                </span>
+                Xác thực tập trung
+              </span>
+            </div>
+
+            <h1 className="mt-3.5 font-headline text-3xl sm:text-5xl font-black tracking-tight text-slate-900 dark:text-white drop-shadow-xs">
+              Quản Lý Khách Hàng
+            </h1>
+            <p className="mt-2 max-w-2xl text-xs sm:text-sm text-slate-500 dark:text-zinc-400 font-medium leading-relaxed">
+              Kiểm soát thông tin hồ sơ, phân quyền truy cập quản trị, cấp bậc thành viên VIP và giám sát bảo mật tài khoản người dùng toàn sàn.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-4">
-            <div className="flex flex-col gap-1 rounded-2xl border border-white/10 bg-white/10 px-5 py-3 backdrop-blur-md">
-              <p className="text-xs font-bold uppercase tracking-wider text-blue-200">Tổng tài khoản</p>
-              <p className="font-headline text-3xl font-black">{users.length.toLocaleString("vi-VN")}</p>
+
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div className="flex items-center gap-3.5 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/70 dark:bg-white/[0.04] px-4 py-3 shadow-xs backdrop-blur-md">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-cyan-400 shadow-xs">
+                <span className="material-symbols-outlined text-[22px]">group</span>
+              </div>
+              <div>
+                <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-zinc-500">Tổng tài khoản</p>
+                <p className="font-headline text-2xl font-black text-slate-900 dark:text-white">{users.length.toLocaleString("vi-VN")}</p>
+              </div>
             </div>
-            <div className="flex flex-col gap-1 rounded-2xl border border-white/10 bg-white/10 px-5 py-3 backdrop-blur-md">
-              <p className="text-xs font-bold uppercase tracking-wider text-blue-200">Quản trị viên</p>
-              <p className="font-headline text-3xl font-black">{adminsCount.toLocaleString("vi-VN")}</p>
+
+            <div className="flex items-center gap-3.5 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/70 dark:bg-white/[0.04] px-4 py-3 shadow-xs backdrop-blur-md">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-50 dark:bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 shadow-xs">
+                <span className="material-symbols-outlined text-[22px]">shield_person</span>
+              </div>
+              <div>
+                <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-zinc-500">Ban quản trị</p>
+                <p className="font-headline text-2xl font-black text-cyan-600 dark:text-cyan-400">{(adminsCount + staffCount).toLocaleString("vi-VN")}</p>
+              </div>
             </div>
-             <div className="flex flex-col gap-1 rounded-2xl border border-rose-500/30 bg-rose-500/20 px-5 py-3 backdrop-blur-md">
-              <p className="text-xs font-bold uppercase tracking-wider text-rose-200">Bị khóa</p>
-              <p className="font-headline text-3xl font-black text-rose-100">{lockedCount.toLocaleString("vi-VN")}</p>
+
+            <div className="flex items-center gap-3.5 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/70 dark:bg-white/[0.04] px-4 py-3 shadow-xs backdrop-blur-md">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 shadow-xs">
+                <span className="material-symbols-outlined text-[22px]">lock</span>
+              </div>
+              <div>
+                <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-zinc-500">Bị tạm khóa</p>
+                <p className="font-headline text-2xl font-black text-rose-600 dark:text-rose-400">{lockedCount.toLocaleString("vi-VN")}</p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="rounded-3xl border border-outline-variant/20 bg-white dark:bg-slate-900 p-6 shadow-sm">
-        {success === "role" && (
-          <p className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 flex items-center gap-2">
-            <span className="material-symbols-outlined text-emerald-600">check_circle</span>
-            Đã cập nhật quyền người dùng thành công.
-          </p>
-        )}
-        {success === "unlock" && (
-          <p className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 flex items-center gap-2">
-            <span className="material-symbols-outlined text-emerald-600">lock_open</span>
-            Đã mở khóa tài khoản thành công.
-          </p>
-        )}
-        {error && (
-          <p className="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800 flex items-center gap-2">
-            <span className="material-symbols-outlined text-rose-600">error</span>
-            {error === "self_role" ? "Bạn không thể tự thay đổi quyền của chính mình." : `Thao tác thất bại. Vui lòng thử lại. Lỗi: ${error}`}
-          </p>
-        )}
+      {/* ==================== ACTION NOTICES ==================== */}
+      {success === "role" && (
+        <div className="rounded-2xl border border-emerald-200/80 dark:border-emerald-500/30 bg-emerald-50/80 dark:bg-emerald-950/40 px-4 py-3 text-xs sm:text-sm font-semibold text-emerald-800 dark:text-emerald-300 flex items-center gap-2.5 shadow-xs backdrop-blur-md">
+          <span className="material-symbols-outlined text-emerald-600 dark:text-emerald-400 text-lg">check_circle</span>
+          Đã cập nhật phân quyền tài khoản thành công!
+        </div>
+      )}
+      {success === "unlock" && (
+        <div className="rounded-2xl border border-emerald-200/80 dark:border-emerald-500/30 bg-emerald-50/80 dark:bg-emerald-950/40 px-4 py-3 text-xs sm:text-sm font-semibold text-emerald-800 dark:text-emerald-300 flex items-center gap-2.5 shadow-xs backdrop-blur-md">
+          <span className="material-symbols-outlined text-emerald-600 dark:text-emerald-400 text-lg">lock_open</span>
+          Đã mở khóa đăng nhập cho tài khoản thành công!
+        </div>
+      )}
+      {error && (
+        <div className="rounded-2xl border border-rose-200/80 dark:border-rose-500/30 bg-rose-50/80 dark:bg-rose-950/40 px-4 py-3 text-xs sm:text-sm font-semibold text-rose-800 dark:text-rose-300 flex items-center gap-2.5 shadow-xs backdrop-blur-md">
+          <span className="material-symbols-outlined text-rose-600 dark:text-rose-400 text-lg">error</span>
+          {error === "self_role" ? "Bạn không thể tự hạ quyền của tài khoản chính mình đang đăng nhập." : `Thao tác thất bại: ${error}`}
+        </div>
+      )}
 
+      {/* ==================== FILTER COMMAND CENTER ==================== */}
+      <section className="relative overflow-hidden rounded-[2.5rem] border border-slate-200/80 dark:border-white/10 bg-white/85 dark:bg-[#0b0f19]/85 p-6 sm:p-8 shadow-sm dark:shadow-2xl backdrop-blur-2xl">
         <SoftNavigateForm actionPath="/admin/customers" className="grid gap-4 md:grid-cols-12">
           <div className="md:col-span-5">
-            <label className="block text-xs font-bold uppercase tracking-[0.15em] text-slate-500 dark:text-slate-400 mb-2">Tìm kiếm</label>
-            <div className="relative">
-              <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+            <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 dark:text-zinc-400">
+              Tìm kiếm tài khoản
+            </label>
+            <div className="relative mt-2">
+              <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-slate-400 dark:text-zinc-500">
+                <span className="material-symbols-outlined text-[20px]">search</span>
+              </span>
               <input
                 name="q"
                 defaultValue={q}
-                placeholder="Tên, email, số điện thoại, ID..."
-                className="h-11 w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 pl-10 pr-4 text-sm font-medium text-slate-900 dark:text-white outline-none transition-all focus:border-blue-500 focus:bg-white dark:bg-slate-900 focus:ring-4 focus:ring-blue-500/10"
+                placeholder="Tên đăng nhập, email, SĐT, User ID..."
+                className="h-12 w-full rounded-2xl border border-slate-200/90 dark:border-white/10 bg-slate-50/80 dark:bg-white/[0.04] pl-11 pr-4 text-xs font-semibold text-slate-900 dark:text-white outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-indigo-500/80 focus:bg-white dark:focus:bg-[#0f1424] focus:shadow-[0_0_20px_rgba(99,102,241,0.2)]"
               />
             </div>
           </div>
           
-          <div className="md:col-span-2">
-            <label className="block text-xs font-bold uppercase tracking-[0.15em] text-slate-500 dark:text-slate-400 mb-2">Phân quyền</label>
-            <select
-              name="role"
-              defaultValue={filterRole}
-              className="h-11 w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 px-3 text-sm font-medium text-slate-900 dark:text-white outline-none transition-all focus:border-blue-500 focus:bg-white dark:bg-slate-900 focus:ring-4 focus:ring-blue-500/10"
-            >
-              <option value="ALL">Tất cả role</option>
-              <option value="ROLE_USER">Khách hàng</option>
-              <option value="ROLE_STAFF">Nhân viên</option>
-              <option value="ROLE_ADMIN">Quản trị viên</option>
-              <option value="ROLE_SUPER_ADMIN">Super Admin</option>
-            </select>
+          <div className="md:col-span-3">
+            <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 dark:text-zinc-400">
+              Phân quyền Role
+            </label>
+            <div className="group relative mt-2">
+              <select
+                name="role"
+                defaultValue={filterRole}
+                className="h-12 w-full appearance-none rounded-2xl border border-slate-200/90 dark:border-white/10 bg-slate-50/80 dark:bg-white/[0.04] px-4 pr-10 text-xs font-semibold text-slate-900 dark:text-white outline-none transition-all hover:bg-slate-100/80 dark:hover:bg-white/[0.06] focus:border-indigo-500/80 focus:bg-white dark:focus:bg-[#0f1424] focus:shadow-[0_0_20px_rgba(99,102,241,0.2)]"
+              >
+                <option value="ALL">Tất cả vai trò</option>
+                <option value="ROLE_USER">Khách hàng (USER)</option>
+                <option value="ROLE_STAFF">Nhân viên (STAFF)</option>
+                <option value="ROLE_ADMIN">Quản trị viên (ADMIN)</option>
+                <option value="ROLE_SUPER_ADMIN">Super Admin (VIP)</option>
+              </select>
+              <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-slate-400 dark:text-zinc-500 transition-transform group-hover:translate-y-0.5">
+                <span className="material-symbols-outlined text-[20px]">keyboard_arrow_down</span>
+              </span>
+            </div>
           </div>
 
           <div className="md:col-span-2">
-            <label className="block text-xs font-bold uppercase tracking-[0.15em] text-slate-500 dark:text-slate-400 mb-2">Trạng thái</label>
-            <select
-              name="status"
-              defaultValue={filterStatus}
-              className="h-11 w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 px-3 text-sm font-medium text-slate-900 dark:text-white outline-none transition-all focus:border-blue-500 focus:bg-white dark:bg-slate-900 focus:ring-4 focus:ring-blue-500/10"
-            >
-              <option value="ALL">Tất cả</option>
-              <option value="ACTIVE">Đang hoạt động</option>
-              <option value="INACTIVE">Chưa kích hoạt</option>
-              <option value="LOCKED">Bị khóa</option>
-            </select>
+            <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 dark:text-zinc-400">
+              Trạng thái
+            </label>
+            <div className="group relative mt-2">
+              <select
+                name="status"
+                defaultValue={filterStatus}
+                className="h-12 w-full appearance-none rounded-2xl border border-slate-200/90 dark:border-white/10 bg-slate-50/80 dark:bg-white/[0.04] px-4 pr-10 text-xs font-semibold text-slate-900 dark:text-white outline-none transition-all hover:bg-slate-100/80 dark:hover:bg-white/[0.06] focus:border-indigo-500/80 focus:bg-white dark:focus:bg-[#0f1424] focus:shadow-[0_0_20px_rgba(99,102,241,0.2)]"
+              >
+                <option value="ALL">Tất cả</option>
+                <option value="ACTIVE">Đang hoạt động</option>
+                <option value="LOCKED">Đang bị khóa</option>
+                <option value="INACTIVE">Chưa kích hoạt</option>
+              </select>
+              <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-slate-400 dark:text-zinc-500 transition-transform group-hover:translate-y-0.5">
+                <span className="material-symbols-outlined text-[20px]">keyboard_arrow_down</span>
+              </span>
+            </div>
           </div>
 
           <div className="md:col-span-2">
-            <label className="block text-xs font-bold uppercase tracking-[0.15em] text-slate-500 dark:text-slate-400 mb-2">Số lượng</label>
-            <select
-              name="pageSize"
-              defaultValue={String(pageSize)}
-              className="h-11 w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 px-3 text-sm font-medium text-slate-900 dark:text-white outline-none transition-all focus:border-blue-500 focus:bg-white dark:bg-slate-900 focus:ring-4 focus:ring-blue-500/10"
-            >
-              {[10, 20, 50, 100].map((n) => (
-                <option key={n} value={String(n)}>
-                  {n} dòng
-                </option>
-              ))}
-            </select>
+            <label className="block text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 dark:text-zinc-400">
+              Hiển thị
+            </label>
+            <div className="group relative mt-2">
+              <select
+                name="pageSize"
+                defaultValue={String(pageSize)}
+                className="h-12 w-full appearance-none rounded-2xl border border-slate-200/90 dark:border-white/10 bg-slate-50/80 dark:bg-white/[0.04] px-4 pr-10 text-xs font-semibold text-slate-900 dark:text-white outline-none transition-all hover:bg-slate-100/80 dark:hover:bg-white/[0.06] focus:border-indigo-500/80 focus:bg-white dark:focus:bg-[#0f1424] focus:shadow-[0_0_20px_rgba(99,102,241,0.2)]"
+              >
+                {[10, 20, 50, 100].map((sz) => (
+                  <option key={sz} value={sz}>
+                    {sz} / trang
+                  </option>
+                ))}
+              </select>
+              <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-slate-400 dark:text-zinc-500 transition-transform group-hover:translate-y-0.5">
+                <span className="material-symbols-outlined text-[20px]">keyboard_arrow_down</span>
+              </span>
+            </div>
           </div>
           
           <input type="hidden" name="page" value="1" />
-          <div className="flex items-end gap-2 md:col-span-1">
-            <button type="submit" className="h-11 w-full flex items-center justify-center rounded-xl bg-blue-600 px-4 text-sm font-bold text-white shadow-lg shadow-blue-600/30 transition-all hover:bg-blue-700 hover:shadow-blue-600/40 active:scale-95">
-              Lọc
+
+          <div className="flex items-center gap-3 md:col-span-12 mt-1">
+            <button
+              type="submit"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 px-6 text-xs font-black text-white shadow-[0_4px_18px_rgba(99,102,241,0.38)] ring-1 ring-white/30 transition-all hover:scale-[1.02] hover:shadow-[0_6px_25px_rgba(99,102,241,0.55)] active:scale-95"
+            >
+              <span className="material-symbols-outlined text-[18px]">filter_alt</span>
+              Lọc Danh Sách
             </button>
+
+            <Link
+              href="/admin/customers"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/80 dark:bg-white/[0.04] px-5 text-xs font-bold text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-all"
+            >
+              <span className="material-symbols-outlined text-[18px]">restart_alt</span>
+              Đặt lại
+            </Link>
           </div>
         </SoftNavigateForm>
       </section>
 
-      <section className="overflow-hidden rounded-3xl border border-outline-variant/20 bg-white dark:bg-slate-900 shadow-sm">
+      {/* ==================== DATA TABLE ==================== */}
+      <section className="overflow-hidden rounded-[2.5rem] border border-slate-200/80 dark:border-white/10 bg-white/90 dark:bg-[#0b0f19]/90 shadow-sm dark:shadow-2xl backdrop-blur-2xl transition-colors">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left whitespace-nowrap">
             <thead>
-              <tr className="bg-slate-50 dark:bg-slate-800/50/80 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800">
-                <th className="px-6 py-4 text-xs font-bold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Khách hàng</th>
-                <th className="px-6 py-4 text-xs font-bold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Liên hệ</th>
-                <th className="px-6 py-4 text-xs font-bold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Thành viên</th>
-                <th className="px-6 py-4 text-xs font-bold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Trạng thái</th>
-                <th className="px-6 py-4 text-xs font-bold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Chi tiêu</th>
-                <th className="px-6 py-4 text-right text-xs font-bold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Thao tác</th>
+              <tr className="border-b border-slate-100 dark:border-white/[0.06] bg-slate-50/80 dark:bg-white/[0.02]">
+                <th className="px-6 py-4 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 dark:text-zinc-500">Người dùng</th>
+                <th className="px-6 py-4 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 dark:text-zinc-500">Thông tin liên hệ</th>
+                <th className="px-6 py-4 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 dark:text-zinc-500">Hạng VIP</th>
+                <th className="px-6 py-4 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 dark:text-zinc-500">Trạng thái</th>
+                <th className="px-6 py-4 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 dark:text-zinc-500">Chi tiêu tích lũy</th>
+                <th className="px-6 py-4 text-right text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 dark:text-zinc-500">Phân quyền & Tác vụ</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-100 dark:divide-white/[0.04]">
               {pageRows.map((u: AdminUserBrief, idx) => {
                 const roleName = String(u.role?.roleName ?? "ROLE_USER").toUpperCase();
                 const locked = isLocked(u);
                 const memberLevel = u.membershipLevel ?? "NEW";
                 
                 return (
-                  <tr key={String(u.id ?? `row-${idx}`)} className="group hover:bg-slate-50 dark:bg-slate-800/50/80 transition-colors">
+                  <tr
+                    key={String(u.id ?? `row-${idx}`)}
+                    className="group hover:bg-slate-50/80 dark:hover:bg-white/[0.03] transition-colors"
+                  >
+                    {/* User profile */}
                     <td className="px-6 py-4">
-                      <div className="flex items-center gap-4">
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-100 to-indigo-100 text-blue-700 shadow-sm border border-blue-200/50">
-                          <span className="font-headline text-xl font-bold uppercase">
-                            {u.userName ? u.userName.charAt(0) : "?"}
-                          </span>
+                      <div className="flex items-center gap-3.5">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-tr from-indigo-500/20 to-cyan-500/20 text-indigo-700 dark:text-cyan-300 font-headline font-black text-sm border border-indigo-200/50 dark:border-cyan-500/30 shadow-xs">
+                          {u.userName ? u.userName.charAt(0).toUpperCase() : "?"}
                         </div>
-                        <div>
-                          <Link href={`/admin/customers/${encodeURIComponent(String(u.id ?? ""))}`} className="font-bold text-slate-900 dark:text-white hover:text-blue-600 transition-colors">
-                            {u.userName ?? "—"}
+                        <div className="flex flex-col min-w-0">
+                          <Link
+                            href={`/admin/customers/${encodeURIComponent(String(u.id ?? ""))}`}
+                            className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors inline-flex items-center gap-1.5"
+                          >
+                            <span>{u.userName ?? "—"}</span>
+                            <span className="material-symbols-outlined text-[13px] opacity-0 group-hover:opacity-100 transition-opacity">
+                              north_east
+                            </span>
                           </Link>
-                          <div className="flex items-center gap-2 mt-1">
-                             <span className="font-mono text-xs text-slate-400">#{u.id ?? "—"}</span>
-                             <span className={`inline-flex rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${roleTone(roleName)}`}>
-                               {roleName.replace("ROLE_", "")}
-                             </span>
+                          <div className="flex items-center gap-2 mt-0.5">
+                            <span className="font-mono text-[10px] text-slate-400 dark:text-zinc-500">
+                              UID #{u.id ?? "—"}
+                            </span>
+                            <span className={`inline-flex rounded-full border px-2 py-0.5 text-[9px] font-black uppercase tracking-wider ${roleTone(roleName)}`}>
+                              {roleName.replace("ROLE_", "")}
+                            </span>
                           </div>
                         </div>
                       </div>
                     </td>
-                    <td className="px-6 py-4 text-sm">
+
+                    {/* Contact */}
+                    <td className="px-6 py-4 text-xs">
                       <div className="flex flex-col gap-1">
-                        <span className="text-slate-700 dark:text-slate-300 font-medium">{u.email ?? "—"}</span>
-                        <span className="text-slate-500 dark:text-slate-400">{u.phoneNumber ?? "—"}</span>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4">
-                      <span className={`inline-flex rounded-full border px-3 py-1 text-[11px] font-bold uppercase tracking-wider shadow-sm ${membershipTone(memberLevel)}`}>
-                        {memberLevel}
-                      </span>
-                    </td>
-                    <td className="px-6 py-4">
-                      <div className="flex flex-col gap-1.5">
-                        {locked ? (
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700 border border-rose-200 w-max">
-                            <span className="material-symbols-outlined text-[14px]">lock</span>
-                            Bị khóa
-                          </span>
-                        ) : u.activated ? (
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 border border-emerald-200 w-max">
-                            <span className="material-symbols-outlined text-[14px]">check_circle</span>
-                            Kích hoạt
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-1 text-xs font-semibold text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 w-max">
-                            <span className="material-symbols-outlined text-[14px]">pending</span>
-                            Chờ kích hoạt
-                          </span>
-                        )}
-                        <span className="text-[11px] text-slate-400">
-                          Đăng nhập: {u.lastLoginAt ? formatDisplayDate(u.lastLoginAt) : "Chưa có"}
+                        <span className="text-slate-700 dark:text-zinc-300 font-semibold flex items-center gap-1.5">
+                          <span className="material-symbols-outlined text-[14px] text-slate-400">mail</span>
+                          {u.email ?? "Chưa cập nhật"}
+                        </span>
+                        <span className="text-slate-400 dark:text-zinc-500 text-[11px] flex items-center gap-1.5">
+                          <span className="material-symbols-outlined text-[14px] text-slate-400">phone</span>
+                          {u.phoneNumber ?? "Chưa cập nhật"}
                         </span>
                       </div>
                     </td>
+
+                    {/* VIP Membership */}
                     <td className="px-6 py-4">
-                      <p className="font-bold text-slate-900 dark:text-white">
+                      <span className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-[10px] font-black uppercase tracking-wider shadow-xs ${membershipTone(memberLevel)}`}>
+                        <span className="material-symbols-outlined text-[13px]">stars</span>
+                        {memberLevel}
+                      </span>
+                    </td>
+
+                    {/* Status */}
+                    <td className="px-6 py-4">
+                      <div className="flex flex-col gap-1">
+                        {locked ? (
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 dark:bg-rose-950/40 px-2.5 py-0.5 text-[10.5px] font-black text-rose-700 dark:text-rose-300 border border-rose-200/80 dark:border-rose-500/30 w-max shadow-xs">
+                            <span className="material-symbols-outlined text-[13px]">lock</span>
+                            Bị khóa
+                          </span>
+                        ) : u.activated ? (
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-0.5 text-[10.5px] font-black text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/30 w-max shadow-xs">
+                            <span className="material-symbols-outlined text-[13px]">check_circle</span>
+                            Kích hoạt
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 dark:bg-white/[0.05] px-2.5 py-0.5 text-[10.5px] font-semibold text-slate-500 dark:text-zinc-400 border border-slate-200/80 dark:border-white/10 w-max">
+                            <span className="material-symbols-outlined text-[13px]">schedule</span>
+                            Chờ kích hoạt
+                          </span>
+                        )}
+                        <span className="text-[10px] text-slate-400 dark:text-zinc-500">
+                          {u.lastLoginAt ? `Đăng nhập: ${formatDisplayDate(u.lastLoginAt)}` : "Chưa từng đăng nhập"}
+                        </span>
+                      </div>
+                    </td>
+
+                    {/* Spending */}
+                    <td className="px-6 py-4">
+                      <p className="font-headline text-xs sm:text-sm font-black text-slate-900 dark:text-white">
                         {Number(u.totalSpent ?? 0).toLocaleString("vi-VN")} ₫
                       </p>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
-                        {u.completedOrdersCount ?? 0} đơn
+                      <p className="text-[10px] text-slate-400 dark:text-zinc-500 font-medium">
+                        {u.completedOrdersCount ?? 0} đơn hoàn tất
                       </p>
                     </td>
+
+                    {/* Actions & Role Switcher */}
                     <td className="px-6 py-4">
                       <div className="flex justify-end gap-2 items-center">
                         {locked && (
@@ -413,11 +514,16 @@ export default async function AdminCustomersPage({
                             <input type="hidden" name="status" value={filterStatus} />
                             <input type="hidden" name="page" value={String(safePage)} />
                             <input type="hidden" name="pageSize" value={String(pageSize)} />
-                            <button type="submit" className="h-9 w-9 rounded-xl flex items-center justify-center bg-rose-50 text-rose-600 hover:bg-rose-100 hover:text-rose-700 transition-colors group-hover:shadow-sm" title="Mở khóa tài khoản">
-                              <span className="material-symbols-outlined text-lg">lock_open</span>
+                            <button
+                              type="submit"
+                              className="h-8 w-8 rounded-xl flex items-center justify-center bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/60 border border-rose-200/80 dark:border-rose-500/30 transition-all shadow-xs"
+                              title="Mở khóa tài khoản ngay"
+                            >
+                              <span className="material-symbols-outlined text-[16px]">lock_open</span>
                             </button>
                           </form>
                         )}
+                        
                         <form action={updateRoleAction} className="flex items-center gap-2">
                           <input type="hidden" name="userId" value={String(u.id ?? "")} />
                           <input type="hidden" name="q" value={q} />
@@ -430,19 +536,24 @@ export default async function AdminCustomersPage({
                               name="roleName"
                               defaultValue={roleName}
                               disabled={u.userName === session.username}
-                              className={`h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 px-3 pr-8 text-xs font-bold outline-none transition-all focus:border-blue-500 focus:bg-white dark:bg-slate-900 focus:ring-4 focus:ring-blue-500/10 appearance-none text-slate-600 dark:text-slate-400 ${u.userName === session.username ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
+                              className={`h-8 rounded-xl border border-slate-200/90 dark:border-white/10 bg-slate-50/90 dark:bg-white/[0.04] px-2.5 pr-7 text-[11px] font-black outline-none transition-all hover:border-indigo-400 focus:border-indigo-500 appearance-none text-slate-700 dark:text-zinc-200 shadow-xs ${
+                                u.userName === session.username ? "opacity-50 cursor-not-allowed" : "cursor-pointer"
+                              }`}
                             >
                               <option value="ROLE_USER">USER</option>
                               <option value="ROLE_STAFF">STAFF</option>
                               <option value="ROLE_ADMIN">ADMIN</option>
                               <option value="ROLE_SUPER_ADMIN">SUPER_ADMIN</option>
                             </AutoSubmitSelect>
-                            <span className={`material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-sm ${u.userName === session.username ? "text-slate-300" : "text-slate-400"}`}>expand_more</span>
+                            <span className="material-symbols-outlined absolute right-1.5 top-1/2 -translate-y-1/2 pointer-events-none text-[16px] text-slate-400">
+                              unfold_more
+                            </span>
                           </div>
                         </form>
+
                         <Link
                           href={`/admin/customers/${encodeURIComponent(String(u.id ?? ""))}`}
-                          className="h-9 rounded-xl bg-slate-900 px-4 text-xs font-bold text-white hover:bg-blue-600 shadow-sm transition-colors inline-flex items-center justify-center whitespace-nowrap"
+                          className="h-8 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 px-3.5 text-[11px] font-black text-white hover:scale-105 active:scale-95 shadow-xs transition-all inline-flex items-center justify-center whitespace-nowrap"
                         >
                           Chi tiết
                         </Link>
@@ -454,35 +565,45 @@ export default async function AdminCustomersPage({
             </tbody>
           </table>
         </div>
-        {pageRows.length === 0 ? (
-          <div className="flex flex-col items-center justify-center px-6 py-20 text-center">
-            <div className="h-24 w-24 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-4">
-              <span className="material-symbols-outlined text-4xl text-slate-300">search_off</span>
+
+        {pageRows.length === 0 && (
+          <div className="flex flex-col items-center justify-center py-16 text-center">
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100 dark:bg-white/5 text-slate-400 dark:text-zinc-500">
+              <span className="material-symbols-outlined text-3xl">search_off</span>
             </div>
-            <p className="text-lg font-bold text-slate-700 dark:text-slate-300">Không tìm thấy khách hàng nào</p>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-md">Vui lòng điều chỉnh lại bộ lọc tìm kiếm hoặc từ khóa để xem kết quả.</p>
+            <p className="mt-3 text-base font-bold text-slate-900 dark:text-white">Không tìm thấy tài khoản nào</p>
+            <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">Vui lòng điều chỉnh lại bộ lọc tìm kiếm hoặc từ khóa tra cứu.</p>
           </div>
-        ) : null}
+        )}
       </section>
 
-      <section className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-3xl border border-outline-variant/20 bg-white dark:bg-slate-900 p-4 shadow-sm">
-        <p className="text-sm font-medium text-slate-500 dark:text-slate-400 pl-2">
-          Hiển thị trang <span className="font-bold text-slate-900 dark:text-white">{safePage}</span> / <span className="font-bold text-slate-900 dark:text-white">{totalPages}</span> · Tổng <span className="font-bold text-blue-600">{total.toLocaleString("vi-VN")}</span> tài khoản
+      {/* ==================== PAGINATION BAR ==================== */}
+      <section className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/85 dark:bg-[#0b0f19]/85 p-4 shadow-xs backdrop-blur-2xl">
+        <p className="text-xs font-semibold text-slate-500 dark:text-zinc-400 pl-2">
+          Trang <span className="inline-flex h-6 min-w-[24px] items-center justify-center rounded-lg bg-indigo-500/10 dark:bg-cyan-400/10 px-2 font-black text-indigo-700 dark:text-cyan-300 border border-indigo-500/20 dark:border-cyan-400/20">{safePage}</span> / <strong className="text-slate-900 dark:text-white">{totalPages}</strong> · Tổng cộng <strong className="text-indigo-600 dark:text-cyan-400">{total.toLocaleString("vi-VN")}</strong> tài khoản
         </p>
-        <div className="flex gap-2">
+        <div className="flex items-center gap-2">
           <Link
             href={prevHref}
-            className={`flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition-colors ${safePage <= 1 ? "pointer-events-none bg-slate-50 dark:bg-slate-800/50 text-slate-300" : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:bg-slate-700 active:scale-95"}`}
+            className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border px-4 text-xs font-bold transition-all ${
+              safePage <= 1
+                ? "pointer-events-none border-slate-200/50 dark:border-white/5 bg-slate-100/50 dark:bg-white/[0.02] text-slate-400 dark:text-zinc-600 opacity-60"
+                : "border-slate-200/90 dark:border-white/10 bg-white/80 dark:bg-white/[0.05] text-slate-700 dark:text-zinc-200 hover:border-indigo-400/60 hover:bg-indigo-50/70 hover:text-indigo-600 dark:hover:border-cyan-400/50 dark:hover:bg-cyan-500/10 dark:hover:text-cyan-300 active:scale-95 shadow-xs"
+            }`}
           >
-            <span className="material-symbols-outlined text-[18px]">chevron_left</span>
+            <span className="material-symbols-outlined text-[16px]">chevron_left</span>
             Trang trước
           </Link>
           <Link
             href={nextHref}
-            className={`flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition-colors ${safePage >= totalPages ? "pointer-events-none bg-slate-50 dark:bg-slate-800/50 text-slate-300" : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:bg-slate-700 active:scale-95"}`}
+            className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border px-4 text-xs font-bold transition-all ${
+              safePage >= totalPages
+                ? "pointer-events-none border-slate-200/50 dark:border-white/5 bg-slate-100/50 dark:bg-white/[0.02] text-slate-400 dark:text-zinc-600 opacity-60"
+                : "border-slate-200/90 dark:border-white/10 bg-white/80 dark:bg-white/[0.05] text-slate-700 dark:text-zinc-200 hover:border-indigo-400/60 hover:bg-indigo-50/70 hover:text-indigo-600 dark:hover:border-cyan-400/50 dark:hover:bg-cyan-500/10 dark:hover:text-cyan-300 active:scale-95 shadow-xs"
+            }`}
           >
             Trang sau
-            <span className="material-symbols-outlined text-[18px]">chevron_right</span>
+            <span className="material-symbols-outlined text-[16px]">chevron_right</span>
           </Link>
         </div>
       </section>

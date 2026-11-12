@@ -15,7 +15,7 @@
     <description>Tư vấn khách hàng qua LLM, ngữ cảnh lấy từ product-catalog-service</description>
 
     <properties>
-        <java.version>1.8</java.version>
+        <java.version>11</java.version>
         <spring-cloud.version>Greenwich.SR1</spring-cloud.version>
     </properties>
 

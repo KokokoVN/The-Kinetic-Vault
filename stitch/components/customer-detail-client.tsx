@@ -42,8 +42,8 @@ export function CustomerDetailTabs({ overviewContent, ordersContent, addressesCo
             onClick={() => setActiveTab(tab.id)}
             className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-all whitespace-nowrap ${
               activeTab === tab.id
-                ? "bg-slate-900 text-white shadow-md shadow-slate-900/20"
-                : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 ring-1 ring-inset ring-slate-200 hover:bg-slate-50 dark:bg-slate-800/50 hover:text-slate-900 dark:text-white"
+                ? "bg-slate-900 dark:bg-blue-600 text-white shadow-md shadow-slate-900/20 dark:shadow-blue-600/20"
+                : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 ring-1 ring-inset ring-slate-200 dark:ring-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white"
             }`}
           >
             <span className="material-symbols-outlined text-[20px]">{tab.icon}</span>

@@ -102,13 +102,13 @@ export default async function DeleteBrandPage({
       </section>
 
       {/* Standardized Glassmorphic Alert Modal */}
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-955/60 dark:bg-slate-950/80 p-4 backdrop-blur-sm">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 dark:bg-slate-950/80 p-4 backdrop-blur-sm">
         <div className="w-full max-w-md overflow-hidden rounded-[2rem] border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl animate-in zoom-in-95 duration-200">
           
           <div className="h-1.5 w-full bg-gradient-to-r from-red-500 to-rose-600" />
           
           <div className="p-6 sm:p-8 text-center">
-            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-red-50 dark:bg-red-500/10 text-red-650 dark:text-red-400 ring-8 ring-red-50/50 dark:ring-red-950/20">
+            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 ring-8 ring-red-50/50 dark:ring-red-950/20">
               <span className="material-symbols-outlined text-3xl material-filled">warning</span>
             </div>
             
@@ -127,7 +127,7 @@ export default async function DeleteBrandPage({
                 Thương hiệu này đang được liên kết với <strong>{productCount}</strong> sản phẩm. Khi xóa, các sản phẩm liên kết vẫn sẽ được giữ lại nhưng thông tin thương hiệu sẽ bị bỏ trống.
               </p>
             ) : (
-              <p className="mb-6 text-xs text-slate-550 dark:text-slate-400">
+              <p className="mb-6 text-xs text-slate-500 dark:text-slate-400">
                 Thương hiệu này hiện không có sản phẩm nào liên kết, sẵn sàng để xóa an toàn.
               </p>
             )}
@@ -149,7 +149,7 @@ export default async function DeleteBrandPage({
 
             <div className="grid grid-cols-2 gap-4">
               <Link
-                className="flex items-center justify-center rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 px-4 py-3.5 text-sm font-bold text-slate-650 dark:text-slate-350 transition-colors"
+                className="flex items-center justify-center rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 px-4 py-3.5 text-sm font-bold text-slate-700 dark:text-zinc-200 transition-all shadow-xs"
                 href={cancelHref}
               >
                 Hủy bỏ
@@ -166,7 +166,7 @@ export default async function DeleteBrandPage({
             </div>
           </div>
           
-          <div className="flex items-center justify-center gap-2 bg-slate-50 dark:bg-slate-950/40 border-t border-slate-100 dark:border-slate-850 px-8 py-3.5">
+          <div className="flex items-center justify-center gap-2 bg-slate-50 dark:bg-slate-950/40 border-t border-slate-100 dark:border-slate-800 px-8 py-3.5">
             <span className="material-symbols-outlined text-[13px] text-slate-400">lock</span>
             <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">Thao tác quản trị an toàn</span>
           </div>

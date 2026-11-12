@@ -82,17 +82,19 @@ export function KineticSelect({
         }}
         className={[
           "group w-full",
-          "h-14 bg-surface-container-lowest dark:bg-slate-900 flex items-center justify-between px-5 rounded-xl",
-          open ? "outline outline-2 outline-secondary shadow-lg shadow-secondary/10" : "outline outline-2 outline-outline-variant/20",
+          "h-14 bg-white dark:bg-slate-900 border flex items-center justify-between px-5 rounded-xl",
+          open
+            ? "border-purple-500 ring-4 ring-purple-500/15 shadow-lg shadow-purple-500/10"
+            : "border-slate-200 dark:border-slate-700",
           "cursor-pointer transition-all",
-          "hover:bg-surface-bright",
+          "hover:bg-slate-50 dark:hover:bg-slate-800",
           "disabled:cursor-not-allowed disabled:opacity-60",
         ].join(" ")}
       >
-        <span className={selected ? "text-on-surface dark:text-white font-bold" : "text-on-surface-variant dark:text-slate-400 font-medium"}>
+        <span className={selected ? "text-slate-900 dark:text-white font-bold" : "text-slate-400 dark:text-slate-500 font-medium"}>
           {selected?.label ?? placeholder ?? "Chọn..."}
         </span>
-        <span className={["material-symbols-outlined text-secondary transition-transform", open ? "rotate-180" : "", "group-hover:translate-y-1"].join(" ")}>
+        <span className={["material-symbols-outlined text-purple-600 dark:text-purple-400 transition-transform", open ? "rotate-180" : "", "group-hover:translate-y-0.5"].join(" ")}>
           expand_more
         </span>
       </button>
@@ -109,13 +111,13 @@ export function KineticSelect({
       ) : null}
 
       {open ? (
-        <div className="absolute left-0 top-[82px] z-50 w-full overflow-hidden rounded-xl border border-white/40 dark:border-slate-700 bg-white/85 dark:bg-slate-800/95 shadow-2xl shadow-primary/20 backdrop-blur-[20px]">
-          <div className="p-2">
+        <div className="absolute left-0 top-[62px] z-50 w-full overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 shadow-2xl shadow-purple-500/15 backdrop-blur-xl">
+          <div className="p-2 max-h-72 overflow-y-auto">
             {grouped.map(([group, opts]) => (
               <div key={group || "__"} className="space-y-1">
                 {group ? (
                   <div className="px-4 py-2">
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">{group}</p>
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">{group}</p>
                   </div>
                 ) : null}
                 {opts.map((opt) => {
@@ -126,18 +128,18 @@ export function KineticSelect({
                       type="button"
                       className={[
                         "flex w-full items-center justify-between rounded-lg px-4 py-3 text-left transition-colors",
-                        isActive ? "bg-primary/5 border-l-2 border-primary" : "hover:bg-primary/10",
+                        isActive ? "bg-purple-50 dark:bg-purple-500/15 border-l-2 border-purple-600 dark:border-purple-400" : "hover:bg-slate-50 dark:hover:bg-slate-800",
                       ].join(" ")}
                       onClick={() => {
                         setOpen(false);
                         setSelectedValue(opt.value);
                       }}
                     >
-                      <span className={isActive ? "text-sm font-bold text-primary dark:text-fuchsia-400" : "text-sm font-semibold text-on-surface dark:text-slate-200"}>
+                      <span className={isActive ? "text-sm font-bold text-purple-700 dark:text-purple-300" : "text-sm font-semibold text-slate-800 dark:text-slate-200"}>
                         {opt.label}
                       </span>
                       {isActive ? (
-                        <span className="material-symbols-outlined text-primary text-lg" style={{ fontVariationSettings: "'FILL' 1" } as React.CSSProperties}>
+                        <span className="material-symbols-outlined text-purple-600 dark:text-purple-400 text-lg" style={{ fontVariationSettings: "'FILL' 1" } as React.CSSProperties}>
                           check
                         </span>
                       ) : null}
@@ -152,4 +154,3 @@ export function KineticSelect({
     </div>
   );
 }
-
