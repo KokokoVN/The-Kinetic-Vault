@@ -171,6 +171,7 @@ export function RegisterVerifyClient({ identity, verified }: Props) {
       setResendState("sending");
       setSubmitState("idle");
       setErrorMessage("");
+      setResendMessage("");
       const res = await fetch("/api/registration/resend-otp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -194,10 +195,10 @@ export function RegisterVerifyClient({ identity, verified }: Props) {
         }
         if (res.status === 404 || data.error === "OTP_NOT_FOUND") {
           setResendState("error");
-          setResendMessage("Phiên xác nhận đã hết hạn hoặc không tìm thấy mã. Vui lòng thực hiện Đăng ký lại để nhận mã mới.");
+          setResendMessage("Phiên xác nhận đã hết hạn hoặc không tìm thấy mã. Vui lòng bấm 'Đăng ký lại' bên dưới để nhận mã mới.");
           return;
         }
-        throw new Error(data.message || "RESEND_FAILED");
+        throw new Error(data.message || (data.error === "NETWORK" ? "Không thể kết nối đến máy chủ backend. Vui lòng thử lại sau." : "RESEND_FAILED"));
       }
 
       setResendState("sent");
@@ -210,7 +211,7 @@ export function RegisterVerifyClient({ identity, verified }: Props) {
       setResendMessage(
         err?.message && err.message !== "RESEND_FAILED"
           ? err.message
-          : "Không thể gửi lại mã OTP. Vui lòng quay lại trang Đăng ký để thử lại."
+          : "Không thể gửi lại mã OTP do phiên đã hết hạn hoặc máy chủ chưa sẵn sàng. Vui lòng bấm 'Đăng ký lại'."
       );
     }
   };
@@ -298,15 +299,15 @@ export function RegisterVerifyClient({ identity, verified }: Props) {
       )}
       {resendState === "sent" && (
         <FloatingNotice
-          key="resend-ok"
+          key={resendMessage || "resend-ok"}
           message={resendMessage || "Đã gửi mã OTP mới! Vui lòng kiểm tra hộp thư Gmail."}
           variant="success"
         />
       )}
       {resendState === "error" && (
         <FloatingNotice
-          key="resend-err"
-          message={resendMessage || "Không thể gửi lại mã OTP. Vui lòng thử lại sau."}
+          key={resendMessage || "resend-err"}
+          message={resendMessage || "Không thể gửi lại mã OTP do phiên đã hết hạn. Vui lòng bấm 'Đăng ký lại' bên dưới."}
           variant="error"
         />
       )}
