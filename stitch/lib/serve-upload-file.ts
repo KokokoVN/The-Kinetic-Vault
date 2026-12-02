@@ -25,8 +25,8 @@ export function serveUploadImage(subfolder: string, rawFilename: string): NextRe
 
     // Kiểm tra các vị trí thư mục uploads có thể có
     const possiblePaths = [
-      path.resolve(process.cwd(), "..", "uploads", subfolder, filename),
-      path.resolve(process.cwd(), "uploads", subfolder, filename),
+      path.resolve(/*turbopackIgnore: true*/ process.cwd(), "..", "uploads", subfolder, filename),
+      path.resolve(/*turbopackIgnore: true*/ process.cwd(), "uploads", subfolder, filename),
     ];
 
     let targetPath: string | null = null;

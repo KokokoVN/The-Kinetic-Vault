@@ -44,22 +44,23 @@ export default async function ForgotPasswordPage({
   const noticeVariant: "success" | "error" = sent ? "success" : "error";
 
   return (
-    <div className="relative min-h-screen w-full bg-slate-950 text-slate-100 flex items-center justify-center p-4 sm:p-6 md:p-10 overflow-hidden font-sans">
+    <div className="dark aurora-bg relative min-h-screen w-full bg-slate-950/90 text-slate-100 flex items-center justify-center p-4 sm:p-6 md:p-10 overflow-hidden font-sans">
       {noticeMessage ? <FloatingNotice message={noticeMessage} variant={noticeVariant} /> : null}
 
       {/* Background Animated Lights */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute -top-[20%] left-[20%] w-[600px] h-[600px] rounded-full bg-gradient-to-br from-cyan-600/25 to-blue-600/20 blur-[130px] animate-pulse" style={{ animationDuration: '7s' }} />
-        <div className="absolute -bottom-[20%] right-[10%] w-[650px] h-[650px] rounded-full bg-gradient-to-tr from-indigo-600/25 to-purple-600/20 blur-[140px] animate-pulse" style={{ animationDuration: '10s', animationDelay: '2s' }} />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b15_1px,transparent_1px),linear-gradient(to_bottom,#1e293b15_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
+        <div className="liquid-orb-slow absolute -top-[20%] left-[20%] w-[600px] h-[600px] rounded-full bg-gradient-to-br from-cyan-600/25 to-blue-600/20 blur-[130px]" />
+        <div className="liquid-orb-reverse absolute -bottom-[20%] right-[10%] w-[650px] h-[650px] rounded-full bg-gradient-to-tr from-indigo-600/25 to-purple-600/20 blur-[140px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
       </div>
 
       {/* Main Container Card */}
-      <div className="relative z-10 w-full max-w-[540px] rounded-[2.5rem] bg-slate-900/70 backdrop-blur-2xl border border-slate-800/80 p-8 sm:p-12 shadow-[0_30px_90px_-20px_rgba(0,0,0,0.8)] overflow-hidden">
+      <div className="relative z-10 w-full max-w-[540px] rounded-[2.5rem] liquid-glass-ultra p-8 sm:p-12 overflow-hidden">
+        <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/70 to-transparent" />
         
         {/* Header Icon */}
         <div className="mb-8 flex flex-col items-center justify-center text-center">
-          <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-tr from-cyan-500 via-blue-600 to-indigo-600 text-white shadow-xl shadow-cyan-500/20 mb-5">
+          <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-tr from-cyan-500 via-blue-600 to-indigo-600 text-white shadow-xl shadow-cyan-500/20 mb-5 ring-1 ring-white/30">
             <span className="material-symbols-outlined text-[40px] font-black">lock_reset</span>
           </div>
           <span className="text-[11px] font-extrabold uppercase tracking-[0.3em] text-cyan-400 block mb-1">Khôi Phục Mật Khẩu</span>
@@ -71,7 +72,7 @@ export default async function ForgotPasswordPage({
 
         {/* Sent Success State */}
         {sent ? (
-          <div className="rounded-2xl border border-emerald-800/60 bg-emerald-950/40 p-6 text-center space-y-4 animate-in fade-in zoom-in-95">
+          <div className="rounded-2xl liquid-glass-card p-6 text-center space-y-4 animate-in fade-in zoom-in-95">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/20 text-emerald-400">
               <span className="material-symbols-outlined text-[32px]">mark_email_read</span>
             </div>
@@ -82,7 +83,7 @@ export default async function ForgotPasswordPage({
             <div className="pt-2">
               <Link 
                 href="/login" 
-                className="inline-flex items-center gap-2 rounded-xl bg-slate-800 hover:bg-slate-700 px-5 py-2.5 text-xs font-bold text-white transition-all"
+                className="inline-flex items-center gap-2 rounded-xl liquid-glass-btn px-5 py-2.5 text-xs font-bold text-white transition-all"
               >
                 <span className="material-symbols-outlined text-[16px]">arrow_back</span>
                 Quay lại trang Đăng nhập
@@ -97,7 +98,7 @@ export default async function ForgotPasswordPage({
                 Tài Khoản Cần Khôi Phục
               </label>
               <div className="relative">
-                <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400 z-10">
                   <span className="material-symbols-outlined text-[20px]">account_circle</span>
                 </div>
                 <input
@@ -105,14 +106,14 @@ export default async function ForgotPasswordPage({
                   name="identity"
                   required
                   placeholder="Nhập Username, Email hoặc Số điện thoại"
-                  className="w-full rounded-2xl bg-slate-950/70 border border-slate-700/80 py-3.5 pl-11 pr-4 text-sm font-medium text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-4 focus:ring-cyan-500/10 transition-all"
+                  className="w-full rounded-2xl liquid-glass-input py-3.5 pl-11 pr-4 text-sm font-medium text-white placeholder-slate-500 outline-none transition-all"
                 />
               </div>
             </div>
 
             <button
               type="submit"
-              className="group relative w-full overflow-hidden rounded-2xl bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 py-4 font-black text-sm text-white shadow-xl shadow-cyan-500/25 transition-all hover:scale-[1.01] hover:shadow-cyan-500/40 active:scale-[0.99] flex items-center justify-center gap-2"
+              className="group relative w-full overflow-hidden rounded-2xl liquid-glass-btn-primary py-4 font-black text-sm text-white transition-all hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2"
             >
               <span className="uppercase tracking-wider">Gửi Email Khôi Phục</span>
               <span className="material-symbols-outlined text-[20px] transition-transform group-hover:translate-x-1">
@@ -123,7 +124,7 @@ export default async function ForgotPasswordPage({
         )}
 
         {/* Footer Redirect Link */}
-        <div className="mt-8 pt-6 border-t border-slate-800/80 text-center">
+        <div className="mt-8 pt-6 border-t border-white/10 text-center">
           <Link
             href="/login"
             className="inline-flex items-center gap-2 text-xs font-bold text-slate-400 hover:text-cyan-400 transition-colors"

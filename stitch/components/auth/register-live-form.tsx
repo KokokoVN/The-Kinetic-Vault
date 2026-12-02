@@ -154,7 +154,7 @@ export function RegisterLiveForm({ action }: Props) {
             name="username"
             type="text"
             required
-            className="w-full rounded-2xl bg-slate-950/80 border border-slate-700/80 py-3.5 pl-14 pr-4 text-sm font-semibold text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-500/10 transition-all"
+            className="w-full rounded-2xl liquid-glass-input py-3.5 pl-14 pr-4 text-sm font-semibold text-white placeholder-slate-500 outline-none transition-all"
             placeholder="nguyenvana123 (viết liền không dấu)"
             value={username}
             onChange={(e) => setUsername(e.target.value.replace(/\s+/g, ""))}
@@ -201,7 +201,7 @@ export function RegisterLiveForm({ action }: Props) {
             name="email"
             type="email"
             required
-            className="w-full rounded-2xl bg-slate-950/80 border border-slate-700/80 py-3.5 pl-14 pr-4 text-sm font-semibold text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-500/10 transition-all"
+            className="w-full rounded-2xl liquid-glass-input py-3.5 pl-14 pr-4 text-sm font-semibold text-white placeholder-slate-500 outline-none transition-all"
             placeholder="nguyenvana@gmail.com"
             value={email}
             onChange={(e) => setEmail(e.target.value.trim())}
@@ -223,7 +223,7 @@ export function RegisterLiveForm({ action }: Props) {
             name="password"
             type={showPassword ? "text" : "password"}
             required
-            className="w-full rounded-2xl bg-slate-950/80 border border-slate-700/80 py-3.5 pl-14 pr-12 text-sm font-semibold text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-500/10 transition-all"
+            className="w-full rounded-2xl liquid-glass-input py-3.5 pl-14 pr-12 text-sm font-semibold text-white placeholder-slate-500 outline-none transition-all"
             placeholder="••••••••"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -273,7 +273,7 @@ export function RegisterLiveForm({ action }: Props) {
             name="confirmPassword"
             type={showPassword ? "text" : "password"}
             required
-            className="w-full rounded-2xl bg-slate-950/80 border border-slate-700/80 py-3.5 pl-14 pr-4 text-sm font-semibold text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-500/10 transition-all"
+            className="w-full rounded-2xl liquid-glass-input py-3.5 pl-14 pr-4 text-sm font-semibold text-white placeholder-slate-500 outline-none transition-all"
             placeholder="Nhập lại mật khẩu"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
@@ -309,7 +309,7 @@ export function RegisterLiveForm({ action }: Props) {
           isValidEmailFormat === false ||
           passwordsMatch === false
         }
-        className="group relative w-full overflow-hidden rounded-2xl bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-500 py-4 font-black text-sm text-white shadow-xl shadow-indigo-600/25 transition-all hover:scale-[1.01] hover:shadow-indigo-500/40 active:scale-[0.99] disabled:opacity-50 disabled:scale-100 disabled:shadow-none mt-4 flex items-center justify-center gap-2"
+        className="group relative w-full overflow-hidden rounded-2xl liquid-glass-btn-primary py-4 font-black text-sm text-white transition-all hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 disabled:scale-100 disabled:shadow-none mt-4 flex items-center justify-center gap-2"
       >
         {isPending ? (
           <>

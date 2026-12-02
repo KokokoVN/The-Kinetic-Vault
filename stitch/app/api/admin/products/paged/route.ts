@@ -1,10 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 import { apiUrl, adminCatalogHeaders, parseJsonSafe } from "@/lib/api";
+import { getUserIdFromAccessToken } from "@/lib/auth";
+import { getAdminSession } from "@/lib/auth-server";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
   try {
+    const session = await getAdminSession();
+    const headerToken = req.headers.get("Authorization")?.replace(/^Bearer\s+/i, "").trim() || "";
+    const accessToken = headerToken || session.token || "";
+    if (!accessToken) {
+      return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });
+    }
+    const derivedUserId = getUserIdFromAccessToken(accessToken);
     const searchParams = req.nextUrl.searchParams;
     const backendUrl = apiUrl(`/catalog/admin/products/paged?${searchParams.toString()}`);
 
@@ -12,9 +21,9 @@ export async function GET(req: NextRequest) {
       method: "GET",
       cache: "no-store",
       headers: adminCatalogHeaders({
-        accessToken: req.headers.get("Authorization")?.replace("Bearer ", "") || "",
-        username: req.headers.get("X-Username") || "",
-        userId: req.headers.get("X-User-Id") || "",
+        accessToken,
+        username: req.headers.get("X-Username") || session.username || "",
+        userId: req.headers.get("X-User-Id") || (derivedUserId ? String(derivedUserId) : ""),
       }),
     });
 

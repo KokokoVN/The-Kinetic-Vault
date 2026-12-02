@@ -181,7 +181,7 @@ export function AdminHeaderSearch({
           }}
           onFocus={() => setIsOpen(true)}
           onKeyDown={handleKeyDownInput}
-          className="w-full rounded-2xl bg-slate-100/70 dark:bg-white/[0.04] hover:bg-slate-100 dark:hover:bg-white/[0.07] py-2.5 pl-10.5 pr-20 text-xs font-semibold text-slate-900 dark:text-white border border-slate-200/80 dark:border-white/10 outline-none transition-all duration-300 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:bg-white dark:focus:bg-[#0c101d] focus:border-indigo-500/60 dark:focus:border-cyan-400/60 focus:ring-4 focus:ring-indigo-500/10 dark:focus:ring-cyan-500/15 focus:shadow-[0_0_24px_rgba(99,102,241,0.22)] shadow-xs backdrop-blur-xl"
+          className="w-full rounded-2xl liquid-glass-input py-2.5 pl-10.5 pr-20 text-xs font-semibold text-slate-900 dark:text-white outline-none transition-all duration-300 placeholder:text-slate-400 dark:placeholder:text-zinc-500"
           placeholder={`Tìm kiếm trong ${title.toLowerCase()}...`}
         />
 
@@ -214,7 +214,7 @@ export function AdminHeaderSearch({
 
       {/* Dropdown Results Box */}
       {isOpen && query.trim().length > 0 && (
-        <div className="absolute left-0 right-0 top-full mt-2 max-h-[460px] overflow-y-auto rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-[#0c1017]/95 shadow-2xl shadow-slate-900/10 dark:shadow-black/60 backdrop-blur-2xl p-3 z-50 animate-in fade-in slide-in-from-top-2 duration-200 no-scrollbar">
+        <div className="absolute left-0 right-0 top-full mt-2 max-h-[460px] overflow-y-auto rounded-[2rem] liquid-glass-ultra p-3 z-50 animate-in fade-in slide-in-from-top-2 duration-200 no-scrollbar">
           {isLoading && !results && (
             <div className="flex items-center justify-center py-8 text-xs font-semibold text-slate-500 dark:text-zinc-400">
               <span className="material-symbols-outlined mr-2 animate-spin text-[18px]">progress_activity</span>

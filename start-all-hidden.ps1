@@ -1,6 +1,9 @@
 # start-all-hidden.ps1
 # Khoi dong toan bo he thong Microservices va Frontend Next.js Stitch chay ngam hoan toan
 # Khong mo bat ky cua so CMD nao tren man hinh
+param(
+    [switch]$KeepAlive
+)
 
 $root = $PSScriptRoot
 if (-not $root) { $root = (Get-Location).Path }
@@ -62,6 +65,20 @@ Write-Host "  (Hoan toan khong hien bat ky cua so CMD nao)            " -Foregro
 Write-Host "==========================================================" -ForegroundColor Cyan
 Write-Host "  Java: $javaBin" -ForegroundColor Gray
 Write-Host "  Node: $nodeBin" -ForegroundColor Gray
+
+# Giai phong cac cong ung dung cu (neu dang chay) de dam bao nap ban build moi nhat
+$appPortsToRefresh = @(80, 8761, 8900, 3000, 8810, 8811, 8812, 8813, 8814, 8815, 8816, 8817, 8818, 8820, 8821, 8826, 8092)
+$existingConns = Get-NetTCPConnection -LocalPort $appPortsToRefresh -State Listen -ErrorAction SilentlyContinue
+if ($existingConns) {
+    Write-Host "[Pre-check] Dang lam moi cac tien trinh ung dung cu..." -ForegroundColor Yellow
+    $pidsToStop = $existingConns | Select-Object -ExpandProperty OwningProcess -Unique
+    foreach ($oldPid in $pidsToStop) {
+        if ($oldPid -and $oldPid -gt 4) {
+            Stop-Process -Id $oldPid -Force -ErrorAction SilentlyContinue
+        }
+    }
+    Start-Sleep -Seconds 2
+}
 
 # 0. Kiem tra va khoi dong MySQL
 $mysqlConn = Get-NetTCPConnection -LocalPort 3306 -State Listen -ErrorAction SilentlyContinue
@@ -151,8 +168,8 @@ if ($eurekaReady) {
     Start-Sleep -Seconds 5
 }
 
-# 3. Khoi dong 11 Backend Microservices can thiet (Port 8810 - 8821)
-Write-Host "[3/5] Dang khoi dong 11 Backend Microservices can thiet (Port 8810 - 8821)..." -ForegroundColor Yellow
+# 3. Khoi dong 13 Backend Microservices day du (Port 8810 - 8826, 8092)
+Write-Host "[3/5] Dang khoi dong 13 Backend Microservices day du..." -ForegroundColor Yellow
 $services = @(
     @{ Name = "product-catalog-service"; Jar = "product-catalog-service\target\product-catalog-service-0.0.1-SNAPSHOT.jar"; Port = 8810 },
     @{ Name = "user-service"; Jar = "user-service\target\user-service-0.0.1-SNAPSHOT.jar"; Port = 8811 },
@@ -164,13 +181,24 @@ $services = @(
     @{ Name = "review-service"; Jar = "review-service\target\review-service-0.0.1-SNAPSHOT.jar"; Port = 8818 },
     @{ Name = "notification-service"; Jar = "notification-service\target\notification-service-0.0.1-SNAPSHOT.jar"; Port = 8815 },
     @{ Name = "activity-log-service"; Jar = "activity-log-service\target\activity-log-service-0.0.1-SNAPSHOT.jar"; Port = 8817 },
-    @{ Name = "product-recommendation-service"; Jar = "product-recommendation-service\target\product-recommendation-service-0.0.1-SNAPSHOT.jar"; Port = 8812 }
+    @{ Name = "product-recommendation-service"; Jar = "product-recommendation-service\target\product-recommendation-service-0.0.1-SNAPSHOT.jar"; Port = 8812 },
+    @{ Name = "ai-chatbot-service"; Jar = "ai-chatbot-service\target\ai-chatbot-service-0.0.1-SNAPSHOT.jar"; Port = 8826 },
+    @{ Name = "telegram-service"; Jar = "telegram-service\target\telegram-service-0.0.1-SNAPSHOT.jar"; Port = 8092 }
 )
 
+$rabbitRunning = [bool](Get-NetTCPConnection -LocalPort 5672 -State Listen -ErrorAction SilentlyContinue)
 foreach ($s in $services) {
     $logPath = Join-Path $logsDir "$($s.Name).log"
     $errPath = Join-Path $logsDir "$($s.Name).err.log"
-    $pidNum = Start-HiddenApp -FilePath $javaBin -ArgumentList "-XX:TieredStopAtLevel=1 -Xms32m -Xmx220m -jar $($s.Jar)" -CurrentDirectory $root -LogFile $logPath -ErrFile $errPath
+    $extraArgs = ""
+    if (-not $rabbitRunning) {
+        if ($s.Name -eq "notification-service") {
+            $extraArgs = " --spring.rabbitmq.listener.simple.auto-startup=false"
+        } elseif ($s.Name -eq "order-service") {
+            $extraArgs = " --app.rabbitmq.enabled=false"
+        }
+    }
+    $pidNum = Start-HiddenApp -FilePath $javaBin -ArgumentList "-XX:TieredStopAtLevel=1 -Xms32m -Xmx220m -jar $($s.Jar)$extraArgs" -CurrentDirectory $root -LogFile $logPath -ErrFile $errPath
     Write-Host "  -> Da bat $($s.Name) (Port $($s.Port), PID $pidNum)" -ForegroundColor Gray
     Start-Sleep -Seconds 2
 }
@@ -211,30 +239,37 @@ Write-Host "  - Thu muc Logs:  $logsDir                               " -Foregro
 Write-Host "==========================================================" -ForegroundColor Green
 Write-Host "Dang kiem tra tinh trang cac cong..." -ForegroundColor Cyan
 
-$checkPorts = @(80, 3306, 6379, 5672, 8761, 8900, 3000, 8810, 8811, 8812, 8813, 8814, 8815, 8816, 8817, 8818, 8820, 8821)
+$checkPorts = @(80, 3306, 6379, 5672, 8761, 8900, 3000, 8810, 8811, 8812, 8813, 8814, 8815, 8816, 8817, 8818, 8820, 8821, 8826, 8092)
+$requiredPorts = @(80, 3306, 6379, 8761, 8900, 3000, 8810, 8811, 8812, 8813, 8814, 8815, 8816, 8817, 8818, 8820, 8821, 8826, 8092)
 $statusFile = Join-Path $logsDir "system-status.txt"
 
-Write-Host "Dang cho cac dich vu khoi tao cong (15 giay)..." -ForegroundColor Cyan
-Start-Sleep -Seconds 15
-
+Write-Host "Dang cho tat ca cac dich vu khoi tao cong hoan tat..." -ForegroundColor Cyan
 $activePorts = @()
-foreach ($p in $checkPorts) {
-    try {
-        $conn = Get-NetTCPConnection -LocalPort $p -State Listen -ErrorAction SilentlyContinue
-        if ($conn) {
-            $activePorts += $p
-        }
-    } catch {}
+for ($attempt = 1; $attempt -le 20; $attempt++) {
+    Start-Sleep -Seconds 5
+    $activePorts = @()
+    foreach ($p in $checkPorts) {
+        try {
+            $conn = Get-NetTCPConnection -LocalPort $p -State Listen -ErrorAction SilentlyContinue
+            if ($conn) {
+                $activePorts += $p
+            }
+        } catch {}
+    }
+    $statusText = "[$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')] Active Ports ($($activePorts.Count)/$($checkPorts.Count)): $($activePorts -join ', ')"
+    Set-Content -Path $statusFile -Value $statusText -Encoding UTF8
+
+    $missingRequired = $requiredPorts | Where-Object { $activePorts -notcontains $_ }
+    if (-not $missingRequired) {
+        break
+    }
 }
 
 if ($activePorts.Count -gt 0) {
-    Write-Host "  -> Cac cong da san sang: $($activePorts -join ', ')" -ForegroundColor Green
+    Write-Host "  -> Cac cong da san sang ($($activePorts.Count)/$($checkPorts.Count)): $($activePorts -join ', ')" -ForegroundColor Green
 } else {
     Write-Host "  -> Cac tien trinh dang tiep tuc boot ngam (chi tiet xem tai thu muc logs/)." -ForegroundColor Gray
 }
-
-$statusText = "[$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')] He thong hoat dong binh thuong. Active Ports: $($activePorts -join ', ')"
-Set-Content -Path $statusFile -Value $statusText -Encoding UTF8
 
 Write-Host "==========================================================" -ForegroundColor Green
 Write-Host "  HE THONG DA DUOC KHOI DONG THANH CONG!                  " -ForegroundColor Green
@@ -247,3 +282,19 @@ try {
 
 Write-Host "He thong da hoan tat khoi dong chay ngam." -ForegroundColor Green
 Write-Host "Ban co the kiem tra he thong bat ky luc nao bang file 'Kiem-Tra-He-Thong.bat'." -ForegroundColor Gray
+
+if ($KeepAlive) {
+    Write-Host "[KeepAlive] Duy tri phien chay ngam cho toan bo dich vu..." -ForegroundColor Cyan
+    while ($true) {
+        Start-Sleep -Seconds 30
+        $livePorts = @()
+        foreach ($p in $checkPorts) {
+            try {
+                if (Get-NetTCPConnection -LocalPort $p -State Listen -ErrorAction SilentlyContinue) {
+                    $livePorts += $p
+                }
+            } catch {}
+        }
+        Set-Content -Path $statusFile -Value "[$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')] Active Ports ($($livePorts.Count)/$($checkPorts.Count)): $($livePorts -join ', ')" -Encoding UTF8
+    }
+}

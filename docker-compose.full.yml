@@ -43,19 +43,6 @@ services:
       - "8761:8761"
     restart: unless-stopped
 
-  user-service:
-    build:
-      context: .
-      args:
-        JAR_FILE: user-service/target/user-service-0.0.1-SNAPSHOT.jar
-    container_name: user-service
-    ports:
-      - "8811:8811"
-    depends_on:
-      - mysql
-      - eureka-server
-    restart: unless-stopped
-
   product-catalog-service:
     build:
       context: .
@@ -64,9 +51,176 @@ services:
     container_name: product-catalog-service
     ports:
       - "8810:8810"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/product_catalog?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=Asia/Ho_Chi_Minh&characterEncoding=utf8&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_PASSWORD: root
+      SPRING_REDIS_HOST: redis
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "false"
+      EUREKA_INSTANCE_HOSTNAME: product-catalog-service
     depends_on:
       - mysql
       - redis
+      - eureka-server
+    restart: unless-stopped
+
+  user-service:
+    build:
+      context: .
+      args:
+        JAR_FILE: user-service/target/user-service-0.0.1-SNAPSHOT.jar
+    container_name: user-service
+    ports:
+      - "8811:8811"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/users?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=Asia/Ho_Chi_Minh&characterEncoding=utf8&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_PASSWORD: root
+      APP_NOTIFICATION_SEND_URL: http://notification-service:8815/send
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "false"
+      EUREKA_INSTANCE_HOSTNAME: user-service
+    depends_on:
+      - mysql
+      - eureka-server
+    restart: unless-stopped
+
+  product-recommendation-service:
+    build:
+      context: .
+      args:
+        JAR_FILE: product-recommendation-service/target/product-recommendation-service-0.0.1-SNAPSHOT.jar
+    container_name: product-recommendation-service
+    ports:
+      - "8812:8812"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/product_recommendations?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=Asia/Ho_Chi_Minh&characterEncoding=utf8&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_PASSWORD: root
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "false"
+      EUREKA_INSTANCE_HOSTNAME: product-recommendation-service
+    depends_on:
+      - mysql
+      - eureka-server
+    restart: unless-stopped
+
+  order-service:
+    build:
+      context: .
+      args:
+        JAR_FILE: order-service/target/order-service-0.0.1-SNAPSHOT.jar
+    container_name: order-service
+    ports:
+      - "8813:8813"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/orders?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=Asia/Ho_Chi_Minh&characterEncoding=utf8&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_PASSWORD: root
+      RABBITMQ_HOST: rabbitmq
+      INVENTORY_SERVICE_URL: http://inventory-service:8820
+      SALE_SERVICE_URL: http://sale-service:8816
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "false"
+      EUREKA_INSTANCE_HOSTNAME: order-service
+    depends_on:
+      - mysql
+      - rabbitmq
+      - eureka-server
+    restart: unless-stopped
+
+  payment-service:
+    build:
+      context: .
+      args:
+        JAR_FILE: payment-service/target/payment-service-0.0.1-SNAPSHOT.jar
+    container_name: payment-service
+    ports:
+      - "8814:8814"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/payments?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=Asia/Ho_Chi_Minh&characterEncoding=utf8&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_PASSWORD: root
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "false"
+      EUREKA_INSTANCE_HOSTNAME: payment-service
+    depends_on:
+      - mysql
+      - eureka-server
+    restart: unless-stopped
+
+  notification-service:
+    build:
+      context: .
+      args:
+        JAR_FILE: notification-service/target/notification-service-0.0.1-SNAPSHOT.jar
+    container_name: notification-service
+    ports:
+      - "8815:8815"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/notifications?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=Asia/Ho_Chi_Minh&characterEncoding=utf8&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_PASSWORD: root
+      RABBITMQ_HOST: rabbitmq
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "false"
+      EUREKA_INSTANCE_HOSTNAME: notification-service
+    depends_on:
+      - mysql
+      - rabbitmq
+      - eureka-server
+    restart: unless-stopped
+
+  sale-service:
+    build:
+      context: .
+      args:
+        JAR_FILE: sale-service/target/sale-service-0.0.1-SNAPSHOT.jar
+    container_name: sale-service
+    ports:
+      - "8816:8816"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/sale?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=Asia/Ho_Chi_Minh&characterEncoding=utf8&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_PASSWORD: root
+      INVENTORY_SERVICE_URL: http://inventory-service:8820
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "false"
+      EUREKA_INSTANCE_HOSTNAME: sale-service
+    depends_on:
+      - mysql
+      - eureka-server
+    restart: unless-stopped
+
+  activity-log-service:
+    build:
+      context: .
+      args:
+        JAR_FILE: activity-log-service/target/activity-log-service-0.0.1-SNAPSHOT.jar
+    container_name: activity-log-service
+    ports:
+      - "8817:8817"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/activity_log?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=Asia/Ho_Chi_Minh&characterEncoding=utf8&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_PASSWORD: root
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "false"
+      EUREKA_INSTANCE_HOSTNAME: activity-log-service
+    depends_on:
+      - mysql
+      - eureka-server
+    restart: unless-stopped
+
+  review-service:
+    build:
+      context: .
+      args:
+        JAR_FILE: review-service/target/review-service-0.0.1-SNAPSHOT.jar
+    container_name: review-service
+    ports:
+      - "8818:8818"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/review_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=Asia/Ho_Chi_Minh&characterEncoding=utf8&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_PASSWORD: root
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "false"
+      EUREKA_INSTANCE_HOSTNAME: review-service
+    depends_on:
+      - mysql
       - eureka-server
     restart: unless-stopped
 
@@ -78,6 +232,70 @@ services:
     container_name: inventory-service
     ports:
       - "8820:8820"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/inventory?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=Asia/Ho_Chi_Minh&characterEncoding=utf8&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_PASSWORD: root
+      SPRING_REDIS_HOST: redis
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "false"
+      EUREKA_INSTANCE_HOSTNAME: inventory-service
+    depends_on:
+      - mysql
+      - redis
+      - eureka-server
+    restart: unless-stopped
+
+  cart-service:
+    build:
+      context: .
+      args:
+        JAR_FILE: cart-service/target/cart-service-0.0.1-SNAPSHOT.jar
+    container_name: cart-service
+    ports:
+      - "8821:8821"
+    environment:
+      SPRING_REDIS_HOST: redis
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "false"
+      EUREKA_INSTANCE_HOSTNAME: cart-service
+    depends_on:
+      - redis
+      - eureka-server
+    restart: unless-stopped
+
+  ai-chatbot-service:
+    build:
+      context: .
+      args:
+        JAR_FILE: ai-chatbot-service/target/ai-chatbot-service-0.0.1-SNAPSHOT.jar
+    container_name: ai-chatbot-service
+    ports:
+      - "8826:8826"
+    environment:
+      PRODUCT_CATALOG_SERVICE_URL: http://product-catalog-service:8810
+      SALE_SERVICE_URL: http://sale-service:8816
+      CART_SERVICE_URL: http://cart-service:8821
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "false"
+      EUREKA_INSTANCE_HOSTNAME: ai-chatbot-service
+    depends_on:
+      - eureka-server
+    restart: unless-stopped
+
+  telegram-service:
+    build:
+      context: .
+      args:
+        JAR_FILE: telegram-service/target/telegram-service-0.0.1-SNAPSHOT.jar
+    container_name: telegram-service
+    ports:
+      - "8092:8092"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/rainbowforest_telegram?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=Asia/Ho_Chi_Minh&characterEncoding=utf8&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_PASSWORD: root
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "false"
+      EUREKA_INSTANCE_HOSTNAME: telegram-service
     depends_on:
       - mysql
       - eureka-server
@@ -91,6 +309,11 @@ services:
     container_name: api-gateway
     ports:
       - "8900:8900"
+    environment:
+      SPRING_REDIS_HOST: redis
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+      EUREKA_INSTANCE_PREFER_IP_ADDRESS: "false"
+      EUREKA_INSTANCE_HOSTNAME: api-gateway
     depends_on:
       - eureka-server
       - user-service

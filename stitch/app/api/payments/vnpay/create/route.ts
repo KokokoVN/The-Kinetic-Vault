@@ -1,7 +1,8 @@
 import crypto from "crypto";
 import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
 import { getResolvedApiRoot } from "@/app/api/cart/_shared";
+import { buildInternalServiceHeaders } from "@/lib/internal-service-headers";
+import { safeRelativeRedirectPath, verifyOrderForPayment } from "@/lib/payment-order-verify";
 
 type CreateVnpayRequest = {
   amountVnd: number;
@@ -44,17 +45,17 @@ function hmacSha512Hex(secret: string, data: string): string {
 export async function POST(req: Request) {
   try {
     const body = (await req.json().catch(() => null)) as CreateVnpayRequest | null;
-    const amountVnd = Number(body?.amountVnd ?? 0);
     const orderIdRaw = Number(body?.orderId ?? 0);
     const orderId = Number.isFinite(orderIdRaw) && orderIdRaw > 0 ? Math.floor(orderIdRaw) : null;
     if (!orderId) {
       return NextResponse.json({ error: "BAD_REQUEST", message: "Thiếu orderId cho giao dịch VNPAY." }, { status: 400 });
     }
-    const orderNumber = String(body?.orderNumber ?? "").trim();
-
-    if (!Number.isFinite(amountVnd) || amountVnd <= 0) {
-      return NextResponse.json({ error: "BAD_REQUEST", message: "amountVnd không hợp lệ." }, { status: 400 });
+    const verified = await verifyOrderForPayment(orderId);
+    if (!verified.ok) {
+      return verified.response;
     }
+    const amountVnd = verified.amountVnd;
+    const orderNumber = verified.orderNumber || String(body?.orderNumber ?? "").trim();
 
     const nodeVnpayBase = (process.env.VNP_NODEJS_URL ?? "").trim().replace(/\/+$/, "");
     const tmnCode = (process.env.VNP_TMN_CODE ?? "").trim();
@@ -75,7 +76,7 @@ export async function POST(req: Request) {
     const scheme = req.headers.get("x-forwarded-proto") ?? (String(origin).startsWith("https") ? "https" : "http");
     const host = req.headers.get("x-forwarded-host") ?? (new URL(String(origin))).host;
 
-    const returnPath = (body?.returnPath ?? "/checkout/success").trim() || "/checkout/success";
+    const returnPath = safeRelativeRedirectPath(body?.returnPath, "/checkout/success");
     const returnUrl = `${scheme}://${host}/api/payments/vnpay/return?next=${encodeURIComponent(returnPath)}`;
 
     const now = new Date();
@@ -151,15 +152,10 @@ export async function POST(req: Request) {
     }
 
     // Store pending transaction reference so return handler can validate it belongs to current user session.
-    const jar = await cookies();
-    const accessToken = jar.get("accessToken")?.value?.trim();
-    const headers: Record<string, string> = { 
+    const headers: Record<string, string> = buildInternalServiceHeaders({
       "Content-Type": "application/json",
-      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-    };
-    if (accessToken) {
-      headers["Authorization"] = `Bearer ${accessToken}`;
-    }
+      Authorization: `Bearer ${verified.accessToken}`,
+    });
 
     const paymentBase = (process.env.PAYMENT_SERVICE_URL ?? "http://127.0.0.1:8814").trim().replace(/\/+$/, "");
     const apiRoot = getResolvedApiRoot();
@@ -239,8 +235,6 @@ export async function POST(req: Request) {
         maxAge: 15 * 60,
       });
     }
-    // keep access token cookie untouched
-    void jar;
     return res;
   } catch (e) {
     const message = e instanceof Error ? e.message : "Unknown error";

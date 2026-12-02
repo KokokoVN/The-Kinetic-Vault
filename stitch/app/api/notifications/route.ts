@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { getUserIdFromAccessToken } from "@/lib/auth";
 import { getResolvedApiRoot } from "@/app/api/cart/_shared";
+import { buildInternalServiceHeaders } from "@/lib/internal-service-headers";
 
 type NotificationRow = {
   id?: number;
@@ -47,7 +48,7 @@ export async function GET() {
     const lookupRes = await fetch(`${base}/lookup?email=${encodeURIComponent(email)}`, {
       method: "GET",
       cache: "no-store",
-      headers: { Authorization: `Bearer ${accessToken}` },
+      headers: buildInternalServiceHeaders({ Authorization: `Bearer ${accessToken}` }),
     });
     if (!lookupRes.ok) {
       if (lookupRes.status === 404) return NextResponse.json({ notifications: [] }, { status: 200 });

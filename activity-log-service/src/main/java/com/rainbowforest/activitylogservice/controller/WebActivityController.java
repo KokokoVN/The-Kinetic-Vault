@@ -29,6 +29,9 @@ public class WebActivityController {
 
     private final WebActivityService webActivityService;
 
+    @org.springframework.beans.factory.annotation.Value("${internal.service.secret:}")
+    private String expectedInternalSecret;
+
     public WebActivityController(WebActivityService webActivityService) {
         this.webActivityService = webActivityService;
     }
@@ -158,12 +161,16 @@ public class WebActivityController {
      */
     private boolean hasAdminOrInternalAccess(HttpServletRequest req) {
         String role = req.getHeader("X-User-Role");
-        if ("ADMIN".equalsIgnoreCase(role)) {
+        if (role != null && role.toUpperCase().contains("ADMIN")) {
             return true;
         }
-        // Internal calls (gateway tới internal service) có X-Internal-Secret.
+        // Internal calls (gateway tới internal service) có X-Internal-Secret khớp cấu hình.
         String secret = req.getHeader("X-Internal-Secret");
-        if (secret != null && !secret.trim().isEmpty()) {
+        if (expectedInternalSecret != null && !expectedInternalSecret.trim().isEmpty()
+                && secret != null
+                && java.security.MessageDigest.isEqual(
+                        expectedInternalSecret.getBytes(java.nio.charset.StandardCharsets.UTF_8),
+                        secret.getBytes(java.nio.charset.StandardCharsets.UTF_8))) {
             return true;
         }
         log.warn("Unauthorized activity log access from {}",

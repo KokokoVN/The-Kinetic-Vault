@@ -28,8 +28,23 @@ public class OrderJwtAuthenticationFilter extends OncePerRequestFilter {
     private final OrderJwtProperties properties;
     private final AntPathMatcher pathMatcher = new AntPathMatcher();
 
+    @org.springframework.beans.factory.annotation.Value("${internal.service.secret:}")
+    private String internalSecret;
+
     public OrderJwtAuthenticationFilter(OrderJwtProperties properties) {
         this.properties = properties;
+    }
+
+    private String resolveEffectiveSigningKey(String rawSecret) {
+        byte[] keyBytes = rawSecret.getBytes(StandardCharsets.UTF_8);
+        if (keyBytes.length < 64) {
+            try {
+                keyBytes = java.security.MessageDigest.getInstance("SHA-512").digest(keyBytes);
+            } catch (java.security.NoSuchAlgorithmException e) {
+                throw new IllegalStateException("SHA-512 not available", e);
+            }
+        }
+        return new String(keyBytes, StandardCharsets.UTF_8);
     }
 
     @Override
@@ -41,6 +56,16 @@ public class OrderJwtAuthenticationFilter extends OncePerRequestFilter {
             return true;
         }
         String path = normalizedPath(request);
+        if (path.startsWith("/internal/")) {
+            return true;
+        }
+        String reqInternalSecret = request.getHeader("X-Internal-Secret");
+        if (StringUtils.hasText(internalSecret) && StringUtils.hasText(reqInternalSecret)
+                && java.security.MessageDigest.isEqual(
+                        internalSecret.getBytes(StandardCharsets.UTF_8),
+                        reqInternalSecret.getBytes(StandardCharsets.UTF_8))) {
+            return true;
+        }
         for (String pattern : properties.publicPathPatterns()) {
             if (pathMatcher.match(pattern.trim(), path)) {
                 return true;
@@ -72,7 +97,10 @@ public class OrderJwtAuthenticationFilter extends OncePerRequestFilter {
 
         final Claims claims;
         try {
-            claims = Jwts.parser().setSigningKey(properties.getSecret()).parseClaimsJws(token).getBody();
+            claims = Jwts.parser()
+                    .setSigningKey(resolveEffectiveSigningKey(properties.getSecret()))
+                    .parseClaimsJws(token)
+                    .getBody();
         } catch (Exception e) {
             writeJson(response, HttpServletResponse.SC_UNAUTHORIZED, "Token không hợp lệ hoặc đã hết hạn");
             return;

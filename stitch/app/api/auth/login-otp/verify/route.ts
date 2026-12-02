@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import { verifyLoginOtp } from "@/lib/api";
+import { verifyLoginOtpDetailed } from "@/lib/api";
 
 export async function POST(req: Request) {
   try {
@@ -9,21 +9,37 @@ export async function POST(req: Request) {
     const otp = String(body.otp ?? "").trim();
     const deviceFingerprint = String(body.deviceFingerprint ?? "").trim();
     if (!identity || !otp || !deviceFingerprint) {
-      return NextResponse.json({ error: "MISSING_PARAMS", message: "Thiếu thông tin xác thực OTP." }, { status: 400 });
+      return NextResponse.json({ ok: false, error: "MISSING_PARAMS", message: "Thiếu thông tin xác thực OTP." }, { status: 400 });
     }
 
-    const res = await verifyLoginOtp({ identity, otp, deviceFingerprint });
-    if (!res?.accessToken || !res?.refreshToken) {
-      return NextResponse.json({ error: "INVALID_OTP", message: "OTP không hợp lệ hoặc đã hết hạn." }, { status: 400 });
+    const result = await verifyLoginOtpDetailed({ identity, otp, deviceFingerprint });
+    if (!result.ok) {
+      return NextResponse.json(
+        { ok: false, error: result.error ?? "INVALID_OTP", message: result.message },
+        { status: result.status || 400 },
+      );
     }
 
+    const res = result.data;
     const jar = await cookies();
-    jar.set("accessToken", res.accessToken, { httpOnly: true, path: "/" });
-    jar.set("refreshToken", res.refreshToken, { httpOnly: true, path: "/" });
+    jar.set("accessToken", res.accessToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+      maxAge: 7 * 24 * 60 * 60,
+    });
+    jar.set("refreshToken", res.refreshToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+      maxAge: 30 * 24 * 60 * 60,
+    });
 
     return NextResponse.json({ ok: true, userId: res.userId, username: res.username, role: res.role });
   } catch (e) {
     const message = e instanceof Error ? e.message : "OTP_VERIFY_FAILED";
-    return NextResponse.json({ error: "OTP_VERIFY_FAILED", message }, { status: 500 });
+    return NextResponse.json({ ok: false, error: "OTP_VERIFY_FAILED", message }, { status: 500 });
   }
 }

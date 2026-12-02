@@ -32,7 +32,10 @@ public class IdempotencyZuulFilter extends ZuulFilter {
     private static final int MAX_CACHE_SIZE = 5000;
     private static final int MAX_KEY_LENGTH = 256;
 
-    private static class CacheEntry {
+    public static final String CTX_CACHE_KEY = "idempotency.cacheKey";
+    public static final String CTX_CACHE_ENTRY = "idempotency.cacheEntry";
+
+    public static class CacheEntry {
         final long createdAt = System.currentTimeMillis();
         final long ttlMs;
         volatile boolean inProgress = true;
@@ -45,6 +48,12 @@ public class IdempotencyZuulFilter extends ZuulFilter {
 
         boolean isExpired() {
             return System.currentTimeMillis() - createdAt > ttlMs;
+        }
+
+        public void markCompleted(int statusCode, String responseBody) {
+            this.statusCode = statusCode;
+            this.responseBody = responseBody != null ? responseBody : "";
+            this.inProgress = false;
         }
     }
 
@@ -113,11 +122,19 @@ public class IdempotencyZuulFilter extends ZuulFilter {
 
         String uri = req.getRequestURI();
         long ttlMs = uri != null && uri.contains("/cart") ? 60_000L : 15 * 60_000L;
+        String cacheKey = req.getMethod().toUpperCase() + ":" + uri + ":" + idempotencyKey;
 
         CacheEntry newEntry = new CacheEntry(ttlMs);
-        CacheEntry existing = idempotencyCache.putIfAbsent(idempotencyKey, newEntry);
+        CacheEntry existing;
+        synchronized (idempotencyCache) {
+            existing = idempotencyCache.get(cacheKey);
+            if (existing == null || existing.isExpired()) {
+                idempotencyCache.put(cacheKey, newEntry);
+                existing = null;
+            }
+        }
 
-        if (existing != null && !existing.isExpired()) {
+        if (existing != null) {
             if (existing.inProgress) {
                 log.warn("Phát hiện đúp giao dịch đang xử lý với Idempotency-Key: {}", idempotencyKey);
                 ctx.setSendZuulResponse(false);
@@ -139,8 +156,22 @@ public class IdempotencyZuulFilter extends ZuulFilter {
             }
         }
 
+        ctx.set(CTX_CACHE_KEY, cacheKey);
+        ctx.set(CTX_CACHE_ENTRY, newEntry);
         ctx.addZuulRequestHeader("Idempotency-Key", idempotencyKey);
         return null;
+    }
+
+    public void removeEntry(String key, CacheEntry expected) {
+        if (key == null) {
+            return;
+        }
+        synchronized (idempotencyCache) {
+            CacheEntry current = idempotencyCache.get(key);
+            if (current == expected) {
+                idempotencyCache.remove(key);
+            }
+        }
     }
 
     private void maybeCleanup() {

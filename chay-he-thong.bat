@@ -72,6 +72,8 @@ start "Review Service" cmd /k "title Review Service && "%JAVA_CMD%" -XX:TieredSt
 start "Notification Service" cmd /k "title Notification Service && "%JAVA_CMD%" -XX:TieredStopAtLevel=1 -Xms32m -Xmx220m -jar notification-service\target\notification-service-0.0.1-SNAPSHOT.jar"
 start "Activity Log Service" cmd /k "title Activity Log Service && "%JAVA_CMD%" -XX:TieredStopAtLevel=1 -Xms32m -Xmx220m -jar activity-log-service\target\activity-log-service-0.0.1-SNAPSHOT.jar"
 start "Product Recommendation Service" cmd /k "title Product Recommendation Service && "%JAVA_CMD%" -XX:TieredStopAtLevel=1 -Xms32m -Xmx220m -jar product-recommendation-service\target\product-recommendation-service-0.0.1-SNAPSHOT.jar"
+start "AI Chatbot Service" cmd /k "title AI Chatbot Service && "%JAVA_CMD%" -XX:TieredStopAtLevel=1 -Xms32m -Xmx220m -jar ai-chatbot-service\target\ai-chatbot-service-0.0.1-SNAPSHOT.jar"
+start "Telegram Service" cmd /k "title Telegram Service && "%JAVA_CMD%" -XX:TieredStopAtLevel=1 -Xms32m -Xmx220m -jar telegram-service\target\telegram-service-0.0.1-SNAPSHOT.jar"
 
 echo Dang cho cac Microservices dang ky vao Eureka (12 giay)...
 ping 127.0.0.1 -n 13 >nul 2>&1

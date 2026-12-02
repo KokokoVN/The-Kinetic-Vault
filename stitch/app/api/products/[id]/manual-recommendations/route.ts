@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { getResolvedApiRoot } from "@/app/api/cart/_shared";
+import { adminCatalogHeaders } from "@/lib/api";
+import { getAdminSession } from "@/lib/auth-server";
 
 /**
  * GET /api/products/[id]/manual-recommendations
@@ -43,6 +45,14 @@ export async function POST(
   req: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
+  const session = await getAdminSession();
+  if (!session.token) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  if (!session.canMutateCatalog) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
+
   const { id } = await params;
   const pid = String(id ?? "").trim();
   if (!pid || isNaN(Number(pid))) {
@@ -62,7 +72,10 @@ export async function POST(
       `${base}/review/products/${encodeURIComponent(pid)}/manual-recommendations`,
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...adminCatalogHeaders({ accessToken: session.token, username: session.username }),
+        },
         body: JSON.stringify(body),
         cache: "no-store",
       },
@@ -86,6 +99,14 @@ export async function DELETE(
   req: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
+  const session = await getAdminSession();
+  if (!session.token) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  if (!session.canMutateCatalog) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
+
   const { id } = await params;
   const pid = String(id ?? "").trim();
   if (!pid || isNaN(Number(pid))) {
@@ -104,7 +125,11 @@ export async function DELETE(
   try {
     const upstream = await fetch(
       `${base}/review/products/${encodeURIComponent(pid)}/manual-recommendations/${encodeURIComponent(rowId)}${qs}`,
-      { method: "DELETE", cache: "no-store" },
+      {
+        method: "DELETE",
+        cache: "no-store",
+        headers: adminCatalogHeaders({ accessToken: session.token, username: session.username }),
+      },
     );
     return new NextResponse(null, { status: upstream.status });
   } catch {

@@ -46,9 +46,11 @@ import org.telegram.telegrambots.meta.api.objects.commands.BotCommand;
 import org.telegram.telegrambots.meta.api.objects.commands.scope.BotCommandScopeDefault;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import javax.annotation.PostConstruct;
 
 @Component
+@ConditionalOnProperty(name = "telegram.bot.enabled", havingValue = "true", matchIfMissing = true)
 public class AdminTelegramBot extends TelegramLongPollingBot {
     private static final Logger log = LoggerFactory.getLogger(AdminTelegramBot.class);
 

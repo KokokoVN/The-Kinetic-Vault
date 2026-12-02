@@ -23,7 +23,7 @@ public class OpenApiConfig {
                                 .name("RainbowForest Dev Team")
                                 .email("dev@rainbowforest.com")))
                 .servers(List.of(
-                        new Server().url("http://localhost:8870").description("Local Development"),
+                        new Server().url("http://localhost:8816").description("Local Development"),
                         new Server().url("http://localhost:8900/api/sales").description("Via API Gateway")
                 ));
     }

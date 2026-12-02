@@ -50,6 +50,9 @@ export default async function AdminLoginPage({
         return { error: detailMsg };
       }
       if (message.startsWith("LOGIN_400")) return { error: "Yêu cầu đăng nhập không hợp lệ." };
+      if (message === "LOGIN_428:LOGIN_2FA_REQUIRED") {
+        redirect("/login/2fa-pending?from=admin");
+      }
       if (message.startsWith("LOGIN_428")) {
         redirect("/login/device-approval/pending?from=admin");
       }
@@ -101,13 +104,11 @@ export default async function AdminLoginPage({
   }
 
   return (
-    <div className="flex min-h-screen w-full bg-[#07090e] overflow-hidden text-zinc-100 relative">
+    <div className="aurora-bg flex min-h-screen w-full overflow-hidden text-zinc-100 relative dark">
       {/* Background ambient glowing gradient orbs */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -left-40 h-[650px] w-[650px] rounded-full bg-gradient-to-tr from-rose-600/20 via-red-600/10 to-transparent blur-[150px]" />
-        <div className="absolute top-1/3 -right-40 h-[700px] w-[700px] rounded-full bg-gradient-to-bl from-red-600/15 via-indigo-600/10 to-rose-500/15 blur-[160px]" />
-        <div className="absolute -bottom-40 left-1/3 h-[550px] w-[550px] rounded-full bg-rose-600/10 blur-[140px]" />
-        <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-[0.03] bg-repeat" style={{ backgroundSize: '40px' }} />
+        <div className="liquid-orb-slow absolute -top-40 -left-40 h-[650px] w-[650px] rounded-full bg-gradient-to-tr from-rose-600/25 via-indigo-600/18 to-transparent blur-[150px]" />
+        <div className="liquid-orb-reverse absolute top-1/3 -right-40 h-[700px] w-[700px] rounded-full bg-gradient-to-bl from-cyan-500/20 via-indigo-600/15 to-rose-500/20 blur-[160px]" />
       </div>
 
       {noticeMessage ? <FloatingNotice message={noticeMessage} variant={noticeVariant} /> : null}
@@ -138,13 +139,14 @@ export default async function AdminLoginPage({
             <p className="text-sm text-zinc-400 font-medium">Chỉ dành cho quản trị viên và nhân sự được cấp quyền.</p>
           </div>
 
-          {/* Form Container Card - Cyber Obsidian Dark Glass */}
-          <div className="animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100 fill-mode-both border border-white/10 bg-zinc-950/85 backdrop-blur-2xl p-8 rounded-[2.5rem] shadow-2xl shadow-rose-950/40 text-zinc-100">
+          {/* Form Container Card - Liquid Glass Ultra Obsidian */}
+          <div className="liquid-glass-ultra relative overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100 fill-mode-both !border-white/20 p-8 rounded-[2.5rem] text-zinc-100">
+            <div className="pointer-events-none absolute inset-x-10 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/75 to-transparent" />
             <LoginLiveForm action={loginAction} submitLabel="Đăng Nhập Quản Trị" rememberContext="admin" />
           </div>
 
           <div className="mt-8 text-center animate-in fade-in duration-700 delay-200 fill-mode-both">
-            <Link href="/login" className="inline-flex items-center justify-center gap-2 rounded-2xl bg-zinc-900/80 border border-white/10 w-full py-4 text-xs font-bold text-zinc-300 transition-all hover:bg-zinc-800 hover:text-white hover:border-white/20 shadow-lg backdrop-blur-md">
+            <Link href="/login" className="liquid-glass-btn inline-flex items-center justify-center gap-2 rounded-2xl w-full py-4 text-xs font-bold text-zinc-200 hover:text-white">
               <span className="material-symbols-outlined text-[18px]">person</span>
               Quay về Trang Đăng nhập Khách hàng
             </Link>

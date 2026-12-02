@@ -1245,11 +1245,26 @@ export async function requestPasswordlessOtp(identity: string, deviceFingerprint
   return parseJsonSafe<{ message: string }>(res);
 }
 
-export async function verifyLoginOtp(input: { identity: string; otp: string; deviceFingerprint: string }): Promise<LoginResponse | null> {
+export type LoginOtpVerifyResult =
+  | { ok: true; data: LoginResponse }
+  | { ok: false; status: number; error?: string; message: string };
+
+export async function verifyLoginOtpDetailed(input: {
+  identity: string;
+  otp: string;
+  deviceFingerprint: string;
+}): Promise<LoginOtpVerifyResult> {
   const identity = input.identity.trim();
   const otp = input.otp.trim();
   const deviceFingerprint = input.deviceFingerprint.trim();
-  if (!identity || !otp || !deviceFingerprint) return null;
+  if (!identity || !otp || !deviceFingerprint) {
+    return {
+      ok: false,
+      status: 400,
+      error: "MISSING_PARAMS",
+      message: "Thiếu thông tin để xác thực OTP đăng nhập.",
+    };
+  }
   try {
     const res = await fetch(apiUrl("/accounts/auth/login-otp/verify"), {
       method: "POST",
@@ -1259,18 +1274,52 @@ export async function verifyLoginOtp(input: { identity: string; otp: string; dev
     });
     if (!res.ok) {
       const err = await parseJsonSafe<{ error?: string; message?: string }>(res);
-      throw new Error(`LOGIN_OTP_${res.status}${err?.error ? `:${err.error}` : ""}${err?.message ? `:${err.message}` : ""}`);
+      return {
+        ok: false,
+        status: res.status,
+        error: err?.error,
+        message: err?.message || "OTP đăng nhập không hợp lệ hoặc đã hết hạn.",
+      };
     }
-    return parseJsonSafe<LoginResponse>(res);
+    const data = await parseJsonSafe<LoginResponse>(res);
+    if (!data?.accessToken || !data?.refreshToken) {
+      return {
+        ok: false,
+        status: 502,
+        error: "INVALID_RESPONSE",
+        message: "Phản hồi xác thực OTP từ máy chủ không hợp lệ.",
+      };
+    }
+    return { ok: true, data };
   } catch {
-    return null;
+    return {
+      ok: false,
+      status: 503,
+      error: "NETWORK_ERROR",
+      message: "Không thể kết nối tới máy chủ xác thực. Vui lòng thử lại.",
+    };
   }
 }
 
-export async function resendLoginOtp(input: { identity: string; deviceFingerprint: string }): Promise<boolean> {
+export async function verifyLoginOtp(input: { identity: string; otp: string; deviceFingerprint: string }): Promise<LoginResponse | null> {
+  const result = await verifyLoginOtpDetailed(input);
+  return result.ok ? result.data : null;
+}
+
+export async function resendLoginOtpDetailed(input: {
+  identity: string;
+  deviceFingerprint: string;
+}): Promise<{ ok: boolean; status: number; error?: string; message: string }> {
   const identity = input.identity.trim();
   const deviceFingerprint = input.deviceFingerprint.trim();
-  if (!identity || !deviceFingerprint) return false;
+  if (!identity || !deviceFingerprint) {
+    return {
+      ok: false,
+      status: 400,
+      error: "MISSING_PARAMS",
+      message: "Thiếu thông tin để gửi lại OTP đăng nhập.",
+    };
+  }
   try {
     const res = await fetch(apiUrl("/accounts/auth/login-otp/resend"), {
       method: "POST",
@@ -1280,12 +1329,27 @@ export async function resendLoginOtp(input: { identity: string; deviceFingerprin
     });
     if (!res.ok) {
       const err = await parseJsonSafe<{ error?: string; message?: string }>(res);
-      throw new Error(`LOGIN_OTP_RESEND_${res.status}${err?.error ? `:${err.error}` : ""}${err?.message ? `:${err.message}` : ""}`);
+      return {
+        ok: false,
+        status: res.status,
+        error: err?.error,
+        message: err?.message || "Không thể gửi lại mã OTP lúc này.",
+      };
     }
-    return true;
+    return { ok: true, status: res.status, message: "Đã gửi lại mã OTP mới vào hộp thư." };
   } catch {
-    return false;
+    return {
+      ok: false,
+      status: 503,
+      error: "NETWORK_ERROR",
+      message: "Không thể kết nối tới máy chủ để gửi lại OTP.",
+    };
   }
+}
+
+export async function resendLoginOtp(input: { identity: string; deviceFingerprint: string }): Promise<boolean> {
+  const result = await resendLoginOtpDetailed(input);
+  return result.ok;
 }
 
 export async function requestForgotPassword(identity: string): Promise<void> {
@@ -3437,18 +3501,25 @@ export async function updateStoreContact(
 }
 
 export async function approveDeviceByToken(token: string, approved: boolean): Promise<{ success: boolean; message?: string }> {
+  if (!approved) {
+    return { success: false, message: "Yêu cầu đăng nhập đã bị từ chối" };
+  }
   try {
-    const res = await fetch(apiUrl(`/user/api/auth/device-approval`), {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ token, approved }),
-      cache: "no-store",
-    });
+    const res = await fetch(
+      apiUrl(`/accounts/auth/device-approval/verify?token=${encodeURIComponent(token)}`),
+      {
+        method: "GET",
+        cache: "no-store",
+      }
+    );
+    const data = await parseJsonSafe<{ verified?: boolean; message?: string }>(res);
     if (!res.ok) {
-      return { success: false, message: "Xác thực thiết bị thất bại" };
+      return { success: false, message: data?.message ?? "Xác thực thiết bị thất bại" };
     }
-    const data = await parseJsonSafe<any>(res);
-    return data ?? { success: true };
+    return {
+      success: data?.verified !== false,
+      message: data?.message,
+    };
   } catch {
     return { success: false, message: "Không thể kết nối đến máy chủ xác thực" };
   }
@@ -3486,7 +3557,7 @@ export type TrackedShipment = {
 export async function lookupShipmentByMvd(mvd: string, phoneLast4: string): Promise<TrackedShipment | null> {
   try {
     const res = await fetch(
-      apiUrl(`/order/api/orders/track?mvd=${encodeURIComponent(mvd)}&phoneLast4=${encodeURIComponent(phoneLast4)}`),
+      apiUrl(`/shop/orders/check?mvd=${encodeURIComponent(mvd)}&phoneLast4=${encodeURIComponent(phoneLast4)}`),
       {
         cache: "no-store",
       }

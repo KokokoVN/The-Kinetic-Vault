@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getResolvedApiRoot } from "@/app/api/cart/_shared";
 import { convertObjToQueryStr, getRequiredEnv, hmacSha256Hex, sortObjDataByKey } from "@/app/api/payments/payos/_shared";
+import { buildInternalServiceHeaders } from "@/lib/internal-service-headers";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -49,11 +50,20 @@ export async function POST(req: Request) {
 
     const paymentBase = (process.env.PAYMENT_SERVICE_URL ?? "http://localhost:8814").trim().replace(/\/+$/, "");
     const apiRoot = getResolvedApiRoot();
+    const internalHeaders = buildInternalServiceHeaders();
     const actionPath = isPaid ? `/${paymentId}/complete?transactionRef=${encodeURIComponent(String((body.data as any).reference ?? ""))}` : `/${paymentId}/fail`;
     try {
-      const direct = await fetch(`${paymentBase}${actionPath}`, { method: "POST", cache: "no-store" });
+      const direct = await fetch(`${paymentBase}${actionPath}`, {
+        method: "POST",
+        cache: "no-store",
+        headers: internalHeaders,
+      });
       if (!direct.ok) {
-        await fetch(`${apiRoot}/payments${actionPath}`, { method: "POST", cache: "no-store" });
+        await fetch(`${apiRoot}/payments${actionPath}`, {
+          method: "POST",
+          cache: "no-store",
+          headers: internalHeaders,
+        });
       }
     } catch {
       // ignore

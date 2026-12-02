@@ -44,28 +44,42 @@ public class AuthController {
         this.activityLogPublisher = activityLogPublisher;
     }
 
+    private static final java.util.concurrent.ExecutorService AUTH_LOG_EXECUTOR =
+            java.util.concurrent.Executors.newFixedThreadPool(2, r -> {
+                Thread t = new Thread(r, "auth-activity-log");
+                t.setDaemon(true);
+                return t;
+            });
+
     private void sendAuthActivityLog(String action, User user, String path, String detailMsg) {
         if (activityLogPublisher == null) return;
-        try {
-            Map<String, Object> detail = new HashMap<>();
-            detail.put("resourceType", "UserAuth");
-            detail.put("message", detailMsg);
-            if (user != null) {
-                detail.put("userId", user.getId());
-                detail.put("userName", user.getUserName());
-                detail.put("email", user.getEmail());
-            }
-            activityLogPublisher.publish(
-                    "user-service",
-                    action,
-                    "UserAuth",
-                    user != null ? String.valueOf(user.getId()) : "0",
-                    "POST",
-                    path,
-                    detail,
-                    user != null ? user.getUserName() : "user",
-                    user != null ? String.valueOf(user.getId()) : null);
-        } catch (Exception ignored) {}
+        final Long userId = user != null ? user.getId() : null;
+        final String userName = user != null && user.getUserName() != null ? user.getUserName() : "user";
+        final String email = user != null ? user.getEmail() : null;
+        final String resourceId = userId != null ? String.valueOf(userId) : "0";
+        final String actorUserId = userId != null ? String.valueOf(userId) : null;
+        AUTH_LOG_EXECUTOR.submit(() -> {
+            try {
+                Map<String, Object> detail = new HashMap<>();
+                detail.put("resourceType", "UserAuth");
+                detail.put("message", detailMsg);
+                if (userId != null) {
+                    detail.put("userId", userId);
+                    detail.put("userName", userName);
+                    detail.put("email", email);
+                }
+                activityLogPublisher.publish(
+                        "user-service",
+                        action,
+                        "UserAuth",
+                        resourceId,
+                        "POST",
+                        path,
+                        detail,
+                        userName,
+                        actorUserId);
+            } catch (Exception ignored) {}
+        });
     }
 
     @PostMapping("/login")
@@ -224,24 +238,28 @@ public class AuthController {
     }
 
     @PostMapping("/login-2fa/verify")
-    public ResponseEntity<?> verifyLogin2fa(@RequestBody Map<String, String> payload) {
+    public ResponseEntity<?> verifyLogin2fa(@RequestBody Map<String, String> payload, HttpServletRequest httpRequest) {
         String identity = payload != null && payload.get("identity") != null ? payload.get("identity").trim() : "";
         String code = payload != null && payload.get("code") != null ? payload.get("code").trim() : "";
+        String deviceFingerprint = payload != null && payload.get("deviceFingerprint") != null ? payload.get("deviceFingerprint").trim() : "";
         if (identity.isEmpty() || code.isEmpty()) {
             Map<String, String> bad = new HashMap<>();
             bad.put("error", "MISSING_PARAMS");
             bad.put("message", "Thiếu thông tin xác thực 2FA.");
             return new ResponseEntity<>(bad, HttpStatus.BAD_REQUEST);
         }
-        User user = userRepository.findByEmail(identity);
-        if (user == null) {
-            user = userRepository.findByUserName(identity);
-        }
-        if (user == null || user.getTotpSecret() == null) {
+        User user = userService.getUserByUsernameOrEmail(identity);
+        if (user == null || !user.isActivated() || !Boolean.TRUE.equals(user.getIs2faEnabled()) || user.getTotpSecret() == null) {
             Map<String, String> bad = new HashMap<>();
             bad.put("error", "INVALID_2FA");
             bad.put("message", "Tài khoản không tồn tại hoặc chưa bật 2FA.");
             return new ResponseEntity<>(bad, HttpStatus.BAD_REQUEST);
+        }
+        if (user.getLockoutEndTime() != null && user.getLockoutEndTime().isAfter(LocalDateTime.now())) {
+            Map<String, String> locked = new HashMap<>();
+            locked.put("error", "ACCOUNT_LOCKED");
+            locked.put("message", "Tài khoản đang bị khóa, vui lòng thử lại sau.");
+            return new ResponseEntity<>(locked, HttpStatus.LOCKED);
         }
 
         boolean isValid = twoFactorAuthService.isOtpValid(user.getTotpSecret(), code);
@@ -251,6 +269,7 @@ public class AuthController {
             bad.put("message", "Mã xác thực không hợp lệ.");
             return new ResponseEntity<>(bad, HttpStatus.BAD_REQUEST);
         }
+        userService.complete2faLogin(user, deviceFingerprint, extractClientIp(httpRequest));
         sendAuthActivityLog("USER_LOGIN_SUCCESS", user, "/auth/login-2fa/verify", "2FA Verified Login");
         return ResponseEntity.ok(buildAuthResponse(user));
     }

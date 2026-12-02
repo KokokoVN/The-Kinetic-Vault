@@ -28,8 +28,13 @@ eureka:
 
 telegram:
   bot:
+    enabled: ${TELEGRAM_BOT_ENABLED:true}
     username: ${TELEGRAM_BOT_USERNAME:tkvadminbot}
     token: ${TELEGRAM_BOT_TOKEN:}
+
+internal:
+  service:
+    secret: ${INTERNAL_SERVICE_SECRET:TQjHHfANqChwqKF4nQ0im06mCAhbscepCwvzYUMz/b5CmXiUULFl2NZxOx8HZcfK}
 
 feign:
   client:

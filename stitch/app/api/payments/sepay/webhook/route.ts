@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getResolvedApiRoot } from "@/app/api/cart/_shared";
+import { buildInternalServiceHeaders } from "@/lib/internal-service-headers";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -80,15 +81,24 @@ export async function POST(req: Request) {
 
   const paymentBase = (process.env.PAYMENT_SERVICE_URL ?? "http://localhost:8814").trim().replace(/\/+$/, "");
   const apiRoot = getResolvedApiRoot();
+  const internalHeaders = buildInternalServiceHeaders();
 
   try {
     // Load payment to validate amount and avoid duplicate completes.
     let payment: any = null;
-    const direct = await fetch(`${paymentBase}/${paymentId}`, { method: "GET", cache: "no-store" });
+    const direct = await fetch(`${paymentBase}/${paymentId}`, {
+      method: "GET",
+      cache: "no-store",
+      headers: internalHeaders,
+    });
     if (direct.ok) {
       payment = await direct.json().catch(() => null);
     } else {
-      const gw = await fetch(`${apiRoot}/payments/${paymentId}`, { method: "GET", cache: "no-store" });
+      const gw = await fetch(`${apiRoot}/payments/${paymentId}`, {
+        method: "GET",
+        cache: "no-store",
+        headers: internalHeaders,
+      });
       if (gw.ok) payment = await gw.json().catch(() => null);
     }
 
@@ -108,9 +118,17 @@ export async function POST(req: Request) {
     const transactionRef = reference || (transactionId ? `SEPAY-${transactionId}` : "");
     const actionPath = `/${paymentId}/complete${transactionRef ? `?transactionRef=${encodeURIComponent(transactionRef)}` : ""}`;
 
-    const done = await fetch(`${paymentBase}${actionPath}`, { method: "POST", cache: "no-store" });
+    const done = await fetch(`${paymentBase}${actionPath}`, {
+      method: "POST",
+      cache: "no-store",
+      headers: internalHeaders,
+    });
     if (!done.ok) {
-      await fetch(`${apiRoot}/payments${actionPath}`, { method: "POST", cache: "no-store" });
+      await fetch(`${apiRoot}/payments${actionPath}`, {
+        method: "POST",
+        cache: "no-store",
+        headers: internalHeaders,
+      });
     }
   } catch {
     // Always respond fast to SePay to avoid retries storm.

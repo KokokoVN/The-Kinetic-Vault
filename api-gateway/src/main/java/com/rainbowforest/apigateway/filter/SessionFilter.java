@@ -36,12 +36,26 @@ public class SessionFilter extends ZuulFilter {
     public Object run() throws ZuulException {
         try {
             RequestContext ctx = RequestContext.getCurrentContext();
-            HttpSession httpSession = ctx.getRequest().getSession();
-            if (sessionRepository != null) {
-                sessionRepository.findById(httpSession.getId());
+            String existingCookie = ctx.getRequest().getHeader("Cookie");
+            HttpSession httpSession = ctx.getRequest().getSession(false);
+            if (httpSession != null) {
+                if (sessionRepository != null) {
+                    sessionRepository.findById(httpSession.getId());
+                }
+                String sessionCookie = "SESSION=" + httpSession.getId();
+                if (existingCookie != null && !existingCookie.trim().isEmpty()) {
+                    if (!existingCookie.contains("SESSION=")) {
+                        ctx.addZuulRequestHeader("Cookie", existingCookie + "; " + sessionCookie);
+                    } else {
+                        ctx.addZuulRequestHeader("Cookie", existingCookie);
+                    }
+                } else {
+                    ctx.addZuulRequestHeader("Cookie", sessionCookie);
+                }
+                logger.debug("Session id: {}", httpSession.getId());
+            } else if (existingCookie != null && !existingCookie.trim().isEmpty()) {
+                ctx.addZuulRequestHeader("Cookie", existingCookie);
             }
-            ctx.addZuulRequestHeader("Cookie", httpSession.getId());
-            logger.debug("Session id: {}", httpSession.getId());
         } catch (Exception e) {
             // Redis tat / khong ket noi duoc: khong lam sap ca gateway (500 GENERAL)
             logger.warn("SessionFilter bo qua (Redis/session): {}", e.toString());

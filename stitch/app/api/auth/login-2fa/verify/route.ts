@@ -23,7 +23,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ ok: false, ...data }, { status: res.status });
     }
 
-    const { accessToken } = data;
+    const { accessToken, refreshToken, userId, username, role } = data;
     if (accessToken) {
       const cookieStore = await cookies();
       cookieStore.set({
@@ -35,7 +35,24 @@ export async function POST(req: Request) {
         path: "/",
         maxAge: 7 * 24 * 60 * 60, // 7 days
       });
-      return NextResponse.json({ ok: true, message: "Login successful" });
+      if (refreshToken) {
+        cookieStore.set({
+          name: "refreshToken",
+          value: String(refreshToken),
+          httpOnly: true,
+          secure: process.env.NODE_ENV === "production",
+          sameSite: "lax",
+          path: "/",
+          maxAge: 30 * 24 * 60 * 60, // 30 days
+        });
+      }
+      return NextResponse.json({
+        ok: true,
+        userId,
+        username,
+        role,
+        message: "Login successful",
+      });
     }
 
     return NextResponse.json({ ok: false, message: "Invalid response from server" }, { status: 500 });

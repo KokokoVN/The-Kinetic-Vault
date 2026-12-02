@@ -210,7 +210,8 @@ export default async function UserOrdersPage({
 
         <div className="relative z-10 mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">
           {/* ==================== FLAGSHIP HERO HEADER CARD ==================== */}
-          <section className="relative overflow-hidden rounded-[2.5rem] border border-slate-200/80 dark:border-white/10 bg-white/85 dark:bg-zinc-950/80 p-6 sm:p-10 shadow-sm dark:shadow-2xl backdrop-blur-2xl transition-colors mb-10">
+          <section className="relative overflow-hidden rounded-[2.5rem] liquid-glass-ultra p-6 sm:p-10 transition-colors mb-10">
+            <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/95 dark:via-cyan-300/60 to-transparent" />
             {/* Ambient Glowing Orbs */}
             <div className="pointer-events-none absolute inset-0 overflow-hidden">
               <div className="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-blue-500/10 dark:bg-cyan-600/20 blur-[100px]" />
@@ -219,7 +220,7 @@ export default async function UserOrdersPage({
 
             <div className="relative z-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
               <div>
-                <p className="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 dark:border-cyan-500/30 bg-indigo-50/80 dark:bg-cyan-500/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-indigo-600 dark:text-cyan-400 backdrop-blur-md">
+                <p className="inline-flex items-center gap-2 rounded-full liquid-glass-pill px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-indigo-600 dark:text-cyan-400">
                   <span className="material-symbols-outlined text-[14px]">receipt_long</span>
                   Order History &amp; Tracking
                 </p>
@@ -233,7 +234,7 @@ export default async function UserOrdersPage({
 
               {/* Quick Order Stats Pills */}
               <div className="flex flex-wrap items-center gap-3 shrink-0">
-                <div className="flex items-center gap-3 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 px-4 py-3 shadow-sm backdrop-blur-md">
+                <div className="flex items-center gap-3 rounded-2xl liquid-glass-card px-4 py-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
                     <span className="material-symbols-outlined text-[20px]">shopping_bag</span>
                   </div>
@@ -243,7 +244,7 @@ export default async function UserOrdersPage({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 px-4 py-3 shadow-sm backdrop-blur-md">
+                <div className="flex items-center gap-3 rounded-2xl liquid-glass-card px-4 py-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-50 dark:bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">
                     <span className="material-symbols-outlined text-[20px]">local_shipping</span>
                   </div>
@@ -255,7 +256,7 @@ export default async function UserOrdersPage({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 px-4 py-3 shadow-sm backdrop-blur-md">
+                <div className="flex items-center gap-3 rounded-2xl liquid-glass-card px-4 py-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
                     <span className="material-symbols-outlined text-[20px]">task_alt</span>
                   </div>

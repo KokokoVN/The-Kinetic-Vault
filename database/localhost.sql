@@ -1417,10 +1417,11 @@ CREATE TABLE `categories` (
   `updated_by` varchar(128) DEFAULT NULL,
   `updated_by_user_id` varchar(64) DEFAULT NULL,
   `is_hidden` bit(1) NOT NULL,
+  `image_url` varchar(1024) DEFAULT NULL,
   `name` varchar(120) DEFAULT NULL,
   `slug` varchar(160) DEFAULT NULL,
   `parent_id` bigint DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Đang đổ dữ liệu cho bảng `categories`

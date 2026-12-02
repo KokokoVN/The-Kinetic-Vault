@@ -74,14 +74,16 @@ export function ProductCard({
   const [imgLoaded, setImgLoaded] = useState(false);
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-[2rem] sm:rounded-[2.25rem] bg-white/90 dark:bg-zinc-950/80 border border-slate-200/80 dark:border-white/10 shadow-sm dark:shadow-xl backdrop-blur-xl transition-all duration-400 hover:-translate-y-2 hover:shadow-2xl hover:shadow-indigo-500/15 dark:hover:shadow-cyan-500/10 hover:border-indigo-500/40 dark:hover:border-cyan-400/40">
-      
+    <article className="liquid-glass-card group relative flex h-full flex-col overflow-hidden rounded-[2rem] sm:rounded-[2.25rem] hover:-translate-y-2">
+      {/* Top Specular Liquid Rim */}
+      <div className="pointer-events-none absolute inset-x-6 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/95 dark:via-white/45 to-transparent z-20" />
+
       {/* Ambient Radial Hover Sheen */}
-      <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-gradient-to-br from-indigo-500/10 to-cyan-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-3xl z-0" />
+      <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-gradient-to-br from-sky-400/20 to-indigo-500/15 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-3xl z-0" />
 
       <Link href={href} className="flex h-full flex-col outline-none relative z-10">
         {/* ── Image Section ─────────────────────────────────── */}
-        <div className="relative overflow-hidden m-2 sm:m-2.5 rounded-[1.5rem] sm:rounded-[1.75rem] bg-slate-100/90 dark:bg-zinc-900/70 aspect-[4/4.8]">
+        <div className="relative overflow-hidden m-2 sm:m-2.5 rounded-[1.5rem] sm:rounded-[1.75rem] bg-white/55 dark:bg-white/[0.04] ring-1 ring-white/75 dark:ring-white/10 shadow-inner aspect-[4/4.8]">
           {/* Ambient blurred backdrop of the product image */}
           <img
             src={imgSrc}
@@ -144,8 +146,8 @@ export function ProductCard({
           )}
 
           {/* Quick View Button overlay on hover */}
-          <div className="hidden sm:flex absolute inset-0 z-20 items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
-            <span className="translate-y-3 group-hover:translate-y-0 inline-flex items-center gap-1.5 rounded-full bg-white/95 dark:bg-zinc-900/95 px-4 py-2 text-[11px] font-black uppercase tracking-wider text-slate-900 dark:text-white shadow-2xl backdrop-blur-md border border-slate-200/80 dark:border-white/10 transition-all hover:scale-105 hover:bg-white">
+          <div className="pointer-events-none hidden sm:flex absolute inset-0 z-20 items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
+            <span className="liquid-glass-pill translate-y-3 group-hover:translate-y-0 inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[11px] font-black uppercase tracking-wider text-slate-900 dark:text-white transition-all hover:scale-105">
               <span className="material-symbols-outlined text-sm">visibility</span>
               Xem chi tiết
             </span>

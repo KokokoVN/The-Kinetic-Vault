@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.RequestHeader;
 
 @FeignClient(
         name = "cart-service",
-        url = "${cart.service.url:http://localhost:8811}"
+        url = "${cart.service.url:http://localhost:8821}"
 )
 public interface CartClient {
     @GetMapping("/cart/items")

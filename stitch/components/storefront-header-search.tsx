@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -57,11 +58,16 @@ type SearchResultPayload = {
 
 export function StorefrontHeaderSearch() {
   const router = useRouter();
+  const [mounted, setMounted] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [results, setResults] = useState<SearchResultPayload | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Global Ctrl+K / Cmd+K listener
   useEffect(() => {
@@ -148,20 +154,21 @@ export function StorefrontHeaderSearch() {
         onClick={() => setIsOpen(true)}
         aria-label="Tìm kiếm toàn trang (Ctrl+K)"
         title="Tìm kiếm toàn trang (Ctrl+K)"
-        className="group relative flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-slate-200/70 dark:border-white/10 bg-white/70 dark:bg-white/[0.04] text-slate-700 dark:text-zinc-300 shadow-xs backdrop-blur-xl transition-all duration-200 hover:border-indigo-500/50 hover:bg-indigo-500/10 hover:text-indigo-600 dark:hover:text-cyan-300 hover:shadow-[0_0_15px_rgba(99,102,241,0.25)] hover:scale-105 active:scale-95"
+        className="group relative flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl liquid-glass-btn text-slate-700 dark:text-zinc-300 transition-all duration-200 hover:text-indigo-600 dark:hover:text-cyan-300 hover:scale-105 active:scale-95"
       >
         <span className="material-symbols-outlined text-[19px] transition-transform duration-200 group-hover:scale-110">
           search
         </span>
       </button>
 
-      {/* Spotlight Search Modal */}
-      {isOpen && (
+      {/* Spotlight Search Modal (Portaled to escape Header backdrop-filter containing block) */}
+      {mounted && isOpen && createPortal(
         <div className="fixed inset-0 z-[150] flex items-start justify-center p-4 sm:p-6 md:p-16 bg-slate-950/60 backdrop-blur-md animate-in fade-in duration-200">
           {/* Backdrop Click */}
           <div className="fixed inset-0 -z-10" onClick={() => setIsOpen(false)} />
 
-          <div className="w-full max-w-2xl overflow-hidden rounded-[2.5rem] border border-slate-200/80 dark:border-white/15 bg-white/95 dark:bg-zinc-950/95 shadow-2xl backdrop-blur-2xl transition-all">
+          <div className="relative w-full max-w-2xl overflow-hidden rounded-[2.5rem] liquid-glass-ultra transition-all">
+            <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/90 dark:via-cyan-300/60 to-transparent" />
             {/* Search Input Bar */}
             <form
               onSubmit={handleSearchSubmit}
@@ -436,7 +443,8 @@ export function StorefrontHeaderSearch() {
               </span>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );

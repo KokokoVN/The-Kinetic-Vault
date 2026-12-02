@@ -1,3 +1,5 @@
+import { buildInternalServiceHeaders } from "@/lib/internal-service-headers";
+
 export type NotificationMessage = {
   id: number;
   channel?: string | null;
@@ -27,7 +29,7 @@ export async function sendNotification(input: SendNotificationInput): Promise<No
   try {
     const res = await fetch(`${getNotificationBase()}/send`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: buildInternalServiceHeaders({ "Content-Type": "application/json" }),
       cache: "no-store",
       body: JSON.stringify(input),
     });
@@ -42,7 +44,10 @@ export async function listNotificationsByEmail(email: string): Promise<Notificat
   const q = email.trim();
   if (!q) return [];
   try {
-    const res = await fetch(`${getNotificationBase()}/lookup?email=${encodeURIComponent(q)}`, { cache: "no-store" });
+    const res = await fetch(`${getNotificationBase()}/lookup?email=${encodeURIComponent(q)}`, {
+      cache: "no-store",
+      headers: buildInternalServiceHeaders(),
+    });
     if (!res.ok) return [];
     const data = (await res.json()) as NotificationMessage[];
     return Array.isArray(data) ? data : [];
@@ -64,7 +69,7 @@ export async function markNotificationRead(id: number): Promise<NotificationMess
   try {
     const res = await fetch(`${getNotificationBase()}/${encodeURIComponent(String(id))}/read`, {
       method: "PATCH",
-      headers: { "Content-Type": "application/json" },
+      headers: buildInternalServiceHeaders({ "Content-Type": "application/json" }),
       cache: "no-store",
     });
     if (!res.ok) return null;
@@ -77,7 +82,10 @@ export async function markNotificationRead(id: number): Promise<NotificationMess
 export async function getNotificationById(id: number): Promise<NotificationMessage | null> {
   if (!Number.isFinite(id) || id <= 0) return null;
   try {
-    const res = await fetch(`${getNotificationBase()}/${encodeURIComponent(String(Math.floor(id)))}`, { cache: "no-store" });
+    const res = await fetch(`${getNotificationBase()}/${encodeURIComponent(String(Math.floor(id)))}`, {
+      cache: "no-store",
+      headers: buildInternalServiceHeaders(),
+    });
     if (!res.ok) return null;
     return (await res.json()) as NotificationMessage;
   } catch {

@@ -76,8 +76,8 @@ public class ActivityLoggingZuulFilter extends ZuulFilter {
         }
         body.setIpAddress(clientIp(req));
         body.setUserAgent(trimHeader(req.getHeader("User-Agent"), 500));
-        String userId = req.getHeader("X-User-Id");
-        String username = req.getHeader("X-Username");
+        String userId = getZuulOrRequestHeader(ctx, req, "X-User-Id");
+        String username = getZuulOrRequestHeader(ctx, req, "X-Username");
         body.setActorUserId(trimHeader(userId, 64));
         body.setActorUsername(trimHeader(username, 128));
         body.setPerformedBy(username != null ? username : userId);
@@ -90,6 +90,21 @@ public class ActivityLoggingZuulFilter extends ZuulFilter {
             }
         });
         return null;
+    }
+
+    private static String getZuulOrRequestHeader(RequestContext ctx, HttpServletRequest req, String name) {
+        if (ctx != null && ctx.getZuulRequestHeaders() != null) {
+            for (java.util.Map.Entry<String, String> entry : ctx.getZuulRequestHeaders().entrySet()) {
+                if (name.equalsIgnoreCase(entry.getKey())) {
+                    String val = entry.getValue();
+                    if (val != null && !val.trim().isEmpty()) {
+                        return val.trim();
+                    }
+                }
+            }
+        }
+        String raw = req != null ? req.getHeader(name) : null;
+        return (raw != null && !raw.trim().isEmpty()) ? raw.trim() : null;
     }
 
     private static String trimHeader(String v, int max) {

@@ -36,7 +36,9 @@ echo HUONG DAN:
 echo 1. Cho mot lat, man hinh se hien thi ra nhieu dong chu.
 echo 2. Ban tim dong chu bat dau bang: "https://..." va ket thuc bang ".trycloudflare.com"
 echo 3. Do chinh la DUONG LINK BACKEND cua ban tren Internet!
-echo 4. Copy duong link do vao bien moi truong NEXT_PUBLIC_API_URL tren Vercel.
+echo 4. Copy duong link do vao bien moi truong tren Vercel / stitch/.env.local:
+echo    - API_SERVER_ORIGIN=https://xxxx.trycloudflare.com
+echo    - NEXT_PUBLIC_API_BASE_URL=https://xxxx.trycloudflare.com/api
 echo ===================================================
 echo.
 echo [3/3] Dang ket noi vao mang luoi Cloudflare...

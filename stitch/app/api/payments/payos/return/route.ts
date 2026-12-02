@@ -2,13 +2,15 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { getResolvedApiRoot } from "@/app/api/cart/_shared";
 import { getRequiredEnv } from "@/app/api/payments/payos/_shared";
+import { buildInternalServiceHeaders } from "@/lib/internal-service-headers";
+import { safeRelativeRedirectPath } from "@/lib/payment-order-verify";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET(req: Request) {
   const url = new URL(req.url);
-  const next = (url.searchParams.get("next") ?? "/checkout/success").trim() || "/checkout/success";
+  const next = safeRelativeRedirectPath(url.searchParams.get("next"), "/checkout/success");
 
   const jar = await cookies();
   const paymentIdRaw = Number(jar.get("payosPaymentId")?.value ?? 0);
@@ -40,10 +42,19 @@ export async function GET(req: Request) {
         ok = status === "PAID" || status === "SUCCESS" || status === "COMPLETED";
         const transactionRef = String(json?.data?.paymentLinkId ?? json?.data?.id ?? "").trim();
         if (ok) {
+          const internalHeaders = buildInternalServiceHeaders();
           const actionPath = `/${paymentId}/complete?transactionRef=${encodeURIComponent(transactionRef)}`;
-          const direct = await fetch(`${paymentBase}${actionPath}`, { method: "POST", cache: "no-store" });
+          const direct = await fetch(`${paymentBase}${actionPath}`, {
+            method: "POST",
+            cache: "no-store",
+            headers: internalHeaders,
+          });
           if (!direct.ok) {
-            await fetch(`${apiRoot}/payments${actionPath}`, { method: "POST", cache: "no-store" });
+            await fetch(`${apiRoot}/payments${actionPath}`, {
+              method: "POST",
+              cache: "no-store",
+              headers: internalHeaders,
+            });
           }
         }
       }

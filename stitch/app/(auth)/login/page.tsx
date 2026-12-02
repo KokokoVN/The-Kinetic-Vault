@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { login, verifyLoginOtp } from "@/lib/api";
+import { login, verifyLoginOtpDetailed } from "@/lib/api";
 import { cookies } from "next/headers";
 import { redirect, unstable_rethrow } from "next/navigation";
 import { LoginLiveForm } from "@/components/auth/login-live-form";
@@ -34,10 +34,11 @@ export default async function LoginPage({
     try {
       let res;
       if (otp) {
-        res = await verifyLoginOtp({ identity: username, otp, deviceFingerprint });
-        if (!res) {
-          throw new Error("LOGIN_401");
+        const otpRes = await verifyLoginOtpDetailed({ identity: username, otp, deviceFingerprint });
+        if (!otpRes.ok) {
+          return { error: otpRes.message || "Mã OTP không hợp lệ hoặc đã hết hạn." };
         }
+        res = otpRes.data;
       } else {
         res = await login(username, password, deviceFingerprint || undefined);
       }
@@ -89,21 +90,21 @@ export default async function LoginPage({
   else if (reset) noticeMessage = "Đặt lại mật khẩu thành công. Bạn có thể đăng nhập với mật khẩu mới.";
 
   return (
-    <div className="relative min-h-screen w-full bg-slate-950 text-slate-100 flex items-center justify-center p-4 sm:p-6 md:p-10 overflow-hidden font-sans">
+    <div className="aurora-bg relative min-h-screen w-full text-slate-100 flex items-center justify-center p-4 sm:p-6 md:p-10 overflow-hidden font-sans dark">
       {noticeMessage ? <FloatingNotice message={noticeMessage} variant={noticeVariant} /> : null}
 
-      {/* Dynamic Animated Background Mesh */}
+      {/* Dynamic Animated Liquid Prismatic Mesh */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute -top-[30%] -left-[10%] w-[700px] h-[700px] rounded-full bg-gradient-to-br from-blue-600/30 to-indigo-600/20 blur-[130px] animate-pulse" style={{ animationDuration: '8s' }} />
-        <div className="absolute bottom-[10%] -right-[15%] w-[650px] h-[650px] rounded-full bg-gradient-to-tr from-cyan-600/25 to-blue-600/20 blur-[140px] animate-pulse" style={{ animationDuration: '11s', animationDelay: '1s' }} />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b15_1px,transparent_1px),linear-gradient(to_bottom,#1e293b15_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
+        <div className="liquid-orb-slow absolute -top-[25%] -left-[10%] w-[720px] h-[720px] rounded-full bg-gradient-to-br from-blue-500/35 via-indigo-500/25 to-cyan-400/20 blur-[135px]" />
+        <div className="liquid-orb-reverse absolute bottom-[5%] -right-[15%] w-[680px] h-[680px] rounded-full bg-gradient-to-tr from-cyan-500/30 via-sky-500/20 to-violet-500/25 blur-[140px]" />
       </div>
 
-      {/* Main Container Card - 100% Unified with Register Page */}
-      <div className="relative z-10 w-full max-w-[1100px] grid grid-cols-1 lg:grid-cols-12 rounded-[2.5rem] bg-slate-900/60 backdrop-blur-2xl border border-slate-800/80 shadow-[0_30px_90px_-20px_rgba(0,0,0,0.8)] overflow-hidden">
-        
+      {/* Main Spatial Liquid Glass Ultra Container Card */}
+      <div className="liquid-glass-ultra relative z-10 w-full max-w-[1100px] grid grid-cols-1 lg:grid-cols-12 rounded-[2.75rem] !border-white/20 overflow-hidden">
+        <div className="pointer-events-none absolute inset-x-12 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/75 to-transparent z-30" />
+
         {/* Left Side: Brand & Benefits Showcase */}
-        <div className="lg:col-span-5 relative hidden lg:flex flex-col justify-between p-12 bg-gradient-to-br from-blue-950/80 via-slate-900/90 to-indigo-950/80 border-r border-slate-800/60 overflow-hidden">
+        <div className="lg:col-span-5 relative hidden lg:flex flex-col justify-between p-12 bg-gradient-to-br from-blue-950/55 via-slate-950/45 to-indigo-950/55 border-r border-white/15 overflow-hidden">
           <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_30%_20%,rgba(59,130,246,0.15),transparent_50%)] pointer-events-none" />
           
           {/* Brand Header */}
@@ -136,39 +137,39 @@ export default async function LoginPage({
 
             {/* Feature Cards */}
             <div className="pt-2 space-y-3">
-              <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-800/40 border border-slate-700/50 backdrop-blur-md">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/20 text-cyan-300">
+              <div className="liquid-glass-card flex items-center gap-3 p-3.5 rounded-2xl">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/20 text-cyan-300 border border-cyan-400/25 relative z-10">
                   <span className="material-symbols-outlined text-[20px]">shield_lock</span>
                 </div>
-                <div>
+                <div className="relative z-10">
                   <h4 className="text-xs font-bold text-white">Xác Thực 2 Lớp (2FA)</h4>
-                  <p className="text-[11px] text-slate-400">Mã hóa JWT & Fingerprint bảo vệ dữ liệu</p>
+                  <p className="text-[11px] text-slate-300/90">Mã hóa JWT & Fingerprint bảo vệ dữ liệu</p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-800/40 border border-slate-700/50 backdrop-blur-md">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-500/20 text-indigo-300">
+              <div className="liquid-glass-card flex items-center gap-3 p-3.5 rounded-2xl">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-500/20 text-indigo-300 border border-indigo-400/25 relative z-10">
                   <span className="material-symbols-outlined text-[20px]">local_shipping</span>
                 </div>
-                <div>
+                <div className="relative z-10">
                   <h4 className="text-xs font-bold text-white">Theo Dõi Đơn Hàng Realtime</h4>
-                  <p className="text-[11px] text-slate-400">Cập nhật tức thì lộ trình vận chuyển</p>
+                  <p className="text-[11px] text-slate-300/90">Cập nhật tức thì lộ trình vận chuyển</p>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Footer Note */}
-          <div className="relative z-10 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+          <div className="relative z-10 pt-4 border-t border-white/15 flex items-center justify-between text-xs text-slate-300/80">
             <span>© 2026 The Kinetic Vault</span>
             <span className="flex items-center gap-1 text-emerald-400 font-semibold">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" /> Gateway Online
+              <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" /> Gateway Online
             </span>
           </div>
         </div>
 
         {/* Right Side: Form Container */}
-        <div className="lg:col-span-7 p-6 sm:p-10 md:p-12 flex flex-col justify-center bg-slate-900/80 backdrop-blur-xl">
+        <div className="lg:col-span-7 p-6 sm:p-10 md:p-12 flex flex-col justify-center bg-slate-950/35">
           {/* Mobile Header Logo */}
           <div className="lg:hidden mb-8 flex items-center justify-between border-b border-slate-800 pb-5">
             <Link href="/" className="flex items-center gap-3">
@@ -204,7 +205,7 @@ export default async function LoginPage({
             
             <Link 
               href="/admin/login" 
-              className="inline-flex items-center gap-2 font-bold text-slate-300 hover:text-white bg-slate-950/60 hover:bg-slate-900 px-4 py-2 rounded-xl border border-slate-800/80 transition-all text-xs"
+              className="inline-flex items-center gap-2 font-bold text-slate-200 hover:text-white liquid-glass-btn px-4 py-2 rounded-xl transition-all text-xs"
             >
               <span className="material-symbols-outlined text-[16px] text-blue-400">admin_panel_settings</span>
               Dành cho Quản Trị Viên

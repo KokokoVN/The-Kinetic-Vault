@@ -23,16 +23,17 @@ export default async function RegisterVerifyPage({
   }
 
   return (
-    <div className="relative min-h-screen w-full bg-slate-950 text-slate-100 flex items-center justify-center p-4 sm:p-6 md:p-10 overflow-hidden font-sans">
+    <div className="dark aurora-bg relative min-h-screen w-full bg-slate-950/90 text-slate-100 flex items-center justify-center p-4 sm:p-6 md:p-10 overflow-hidden font-sans">
       {/* Background Animated Lights */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute -top-[20%] left-[20%] w-[650px] h-[650px] rounded-full bg-gradient-to-br from-blue-600/25 to-cyan-500/20 blur-[130px] animate-pulse" style={{ animationDuration: '7s' }} />
-        <div className="absolute -bottom-[20%] right-[10%] w-[600px] h-[600px] rounded-full bg-gradient-to-tr from-indigo-600/25 to-purple-600/20 blur-[140px] animate-pulse" style={{ animationDuration: '10s', animationDelay: '2s' }} />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b15_1px,transparent_1px),linear-gradient(to_bottom,#1e293b15_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
+        <div className="liquid-orb-slow absolute -top-[20%] left-[20%] w-[650px] h-[650px] rounded-full bg-gradient-to-br from-blue-600/25 to-cyan-500/20 blur-[130px]" />
+        <div className="liquid-orb-reverse absolute -bottom-[20%] right-[10%] w-[600px] h-[600px] rounded-full bg-gradient-to-tr from-indigo-600/25 to-purple-600/20 blur-[140px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
       </div>
 
       {/* Main Container Card */}
-      <div className="relative z-10 w-full max-w-[620px] rounded-[2.5rem] bg-slate-900/70 backdrop-blur-2xl border border-slate-800/80 p-8 sm:p-12 shadow-[0_30px_90px_-20px_rgba(0,0,0,0.8)] overflow-hidden">
+      <div className="relative z-10 w-full max-w-[620px] rounded-[2.5rem] liquid-glass-ultra p-8 sm:p-12 overflow-hidden">
+        <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/70 to-transparent" />
         
         {/* Header Icon */}
         <div className="mb-6 flex flex-col items-center justify-center text-center">

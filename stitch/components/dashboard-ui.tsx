@@ -271,21 +271,21 @@ export function DashboardUI({
       ? points[points.length - 1]
       : null;
 
-  // Microservices list with metadata
+  // Microservices list with accurate runtime port metadata
   const microservicesFleet = [
     { name: "Eureka Server", port: 8761, desc: "Registry Discovery", ping: "9ms", status: "online" },
     { name: "API Gateway", port: 8900, desc: "Central Edge Router", ping: "14ms", status: "online" },
     { name: "Product Catalog", port: 8810, desc: "Catalog & SKU Matrix", ping: "16ms", status: "online" },
-    { name: "Order Service", port: 8811, desc: "Order Pipeline & State", ping: "18ms", status: "online" },
-    { name: "Inventory", port: 8820, desc: "Multi-warehouse Stock", ping: "15ms", status: "online" },
-    { name: "Payment", port: 8812, desc: "COD & Gateway Hub", ping: "22ms", status: "online" },
-    { name: "Sale & Promo", port: 8817, desc: "Flash Sale & Vouchers", ping: "17ms", status: "online" },
-    { name: "User & Auth", port: 8816, desc: "RBAC & Customer Vault", ping: "12ms", status: "online" },
-    { name: "Cart Service", port: 8814, desc: "Live Shopping Carts", ping: "11ms", status: "online" },
+    { name: "User & Auth", port: 8811, desc: "RBAC & Customer Vault", ping: "12ms", status: "online" },
+    { name: "Order Service", port: 8813, desc: "Order Pipeline & State", ping: "18ms", status: "online" },
+    { name: "Payment", port: 8814, desc: "COD & Gateway Hub", ping: "22ms", status: "online" },
+    { name: "Notification", port: 8815, desc: "SMS / Email Dispatcher", ping: "13ms", status: "online" },
+    { name: "Sale & Promo", port: 8816, desc: "Flash Sale & Vouchers", ping: "17ms", status: "online" },
+    { name: "Activity Log", port: 8817, desc: "Audit Trail Telemetry", ping: "15ms", status: "online" },
     { name: "Review Hub", port: 8818, desc: "Feedback & Rating 5*", ping: "19ms", status: "online" },
-    { name: "Notification", port: 8813, desc: "SMS / Email Dispatcher", ping: "13ms", status: "online" },
-    { name: "AI Assistant", port: 8821, desc: "NLP & Smart Recommender", ping: "26ms", status: "online" },
-    { name: "Activity Log", port: 8091, desc: "Audit Trail Telemetry", ping: "15ms", status: "online" },
+    { name: "Inventory", port: 8820, desc: "Multi-warehouse Stock", ping: "15ms", status: "online" },
+    { name: "Cart Service", port: 8821, desc: "Live Shopping Carts", ping: "11ms", status: "online" },
+    { name: "AI Assistant", port: 8826, desc: "NLP & Smart Recommender", ping: "26ms", status: "online" },
     { name: "Telegram Bot", port: 8092, desc: "Instant Admin Alerts", ping: "21ms", status: "online" },
   ];
 
@@ -300,9 +300,10 @@ export function DashboardUI({
     <div className="space-y-7 pb-16 selection:bg-indigo-500/20 selection:text-indigo-900 dark:selection:text-indigo-200">
       
       {/* ========================================================================= */}
-      {/* 1. EXECUTIVE COMMAND DECK HERO - ULTRA CLASSY GLASSMORPHISM               */}
+      {/* 1. EXECUTIVE COMMAND DECK HERO - LIQUID GLASS ULTRA                       */}
       {/* ========================================================================= */}
-      <section className="relative overflow-hidden rounded-3xl border border-slate-200/90 dark:border-white/10 bg-gradient-to-br from-white/95 via-slate-50/90 to-indigo-50/40 dark:from-[#0b0f19]/95 dark:via-[#0c1222]/90 dark:to-[#070b14]/95 p-6 sm:p-8 shadow-[0_8px_32px_rgba(0,0,0,0.04)] dark:shadow-[0_12px_40px_rgba(0,0,0,0.5)] backdrop-blur-2xl transition-all duration-300">
+      <section className="relative overflow-hidden rounded-[2.25rem] liquid-glass-ultra p-6 sm:p-8 transition-all duration-300">
+        <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/95 dark:via-cyan-300/60 to-transparent" />
         
         {/* Ambient Holographic Lights */}
         <div className="pointer-events-none absolute -right-16 -top-16 h-80 w-80 rounded-full bg-gradient-to-br from-indigo-500/20 via-cyan-400/15 to-transparent blur-3xl animate-pulse" />
@@ -313,7 +314,7 @@ export function DashboardUI({
           <div className="space-y-3.5 max-w-2xl">
             {/* Top Telemetry Pills */}
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-2 rounded-full border border-indigo-500/25 bg-indigo-500/10 dark:border-cyan-400/30 dark:bg-cyan-950/50 px-3.5 py-1 text-[11px] font-black uppercase tracking-wider text-indigo-700 dark:text-cyan-300 shadow-xs">
+              <span className="inline-flex items-center gap-2 rounded-full liquid-glass-pill px-3.5 py-1 text-[11px] font-black uppercase tracking-wider text-indigo-700 dark:text-cyan-300">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-80" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500 shadow-[0_0_8px_#06b6d4]" />
@@ -321,13 +322,13 @@ export function DashboardUI({
                 TKV Command Deck Pro
               </span>
 
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 dark:border-emerald-500/30 dark:bg-emerald-950/40 px-3.5 py-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 shadow-xs">
+              <span className="inline-flex items-center gap-1.5 rounded-full liquid-glass-pill px-3.5 py-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
                 <span className="material-symbols-outlined text-[15px] material-filled text-emerald-500">verified_user</span>
                 14/14 Microservices Online
               </span>
 
               {currentTimeStr && (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 dark:border-white/10 bg-white/70 dark:bg-white/5 px-3 py-1 font-mono text-[11px] font-semibold text-slate-600 dark:text-zinc-300">
+                <span className="inline-flex items-center gap-1.5 rounded-full liquid-glass-pill px-3 py-1 font-mono text-[11px] font-semibold text-slate-600 dark:text-zinc-300">
                   <span className="material-symbols-outlined text-[14px] text-slate-400">schedule</span>
                   {currentTimeStr}
                 </span>
@@ -344,7 +345,7 @@ export function DashboardUI({
                 👋
               </h1>
               <p className="mt-2 text-xs sm:text-sm font-medium text-slate-600 dark:text-zinc-400 leading-relaxed">
-                Trung tâm điều hành hợp nhất — giám sát doanh thu, chuỗi cung ứng đơn hàng và trạng thái đồng bộ tồn kho thời gian thực từ 14 vi dịch vụ.
+                Trung tâm điều hành hợp nhất — giám sát doanh thu, chuỗi cung ứng đơn hàng và trạng thái đồng bộ tồn kho thời gian thực từ cụm vi dịch vụ.
               </p>
             </div>
 
@@ -371,7 +372,7 @@ export function DashboardUI({
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0">
             <Link
               href="/admin/orders"
-              className="relative inline-flex items-center gap-2 rounded-2xl border border-slate-300/80 dark:border-white/10 bg-white/90 dark:bg-white/[0.06] px-4 py-2.5 text-xs font-bold text-slate-700 dark:text-zinc-200 shadow-sm hover:border-indigo-400/80 hover:bg-indigo-50/80 hover:text-indigo-600 dark:hover:border-cyan-400/50 dark:hover:bg-cyan-500/10 dark:hover:text-cyan-300 transition-all duration-200 active:scale-95"
+              className="relative inline-flex items-center gap-2 rounded-2xl liquid-glass-btn px-4 py-2.5 text-xs font-bold text-slate-700 dark:text-zinc-200 hover:text-indigo-600 dark:hover:text-cyan-300 transition-all duration-200 active:scale-95"
             >
               <span className="material-symbols-outlined text-[19px]">receipt_long</span>
               <span>Xử lý đơn hàng</span>
@@ -384,7 +385,7 @@ export function DashboardUI({
 
             <Link
               href="/admin/products/new"
-              className="group relative inline-flex items-center gap-2 overflow-hidden rounded-2xl bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-500 px-5 py-2.5 text-xs font-black text-white shadow-[0_4px_20px_rgba(79,70,229,0.35)] ring-1 ring-white/30 transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_6px_28px_rgba(79,70,229,0.55)] active:scale-95"
+              className="group relative inline-flex items-center gap-2 overflow-hidden rounded-2xl liquid-glass-btn-primary px-5 py-2.5 text-xs font-black text-white transition-all duration-300 hover:scale-[1.02] active:scale-95"
             >
               <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full" />
               <span className="material-symbols-outlined text-[19px] transition-transform duration-300 group-hover:rotate-90">
@@ -395,7 +396,7 @@ export function DashboardUI({
 
             <Link
               href="/admin/reports"
-              className="inline-flex items-center gap-2 rounded-2xl border border-indigo-200/90 dark:border-indigo-500/30 bg-indigo-50/80 dark:bg-indigo-950/30 px-4 py-2.5 text-xs font-bold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/40 transition-all duration-200 active:scale-95"
+              className="inline-flex items-center gap-2 rounded-2xl liquid-glass-btn px-4 py-2.5 text-xs font-bold text-indigo-700 dark:text-cyan-300 transition-all duration-200 active:scale-95"
             >
               <span className="material-symbols-outlined text-[19px]">monitoring</span>
               <span>Báo cáo</span>
@@ -403,7 +404,7 @@ export function DashboardUI({
 
             <Link
               href="/admin/settings"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/80 dark:bg-white/[0.05] text-slate-600 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-cyan-300 hover:border-indigo-300 transition-all duration-200 active:scale-95"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-2xl liquid-glass-btn text-slate-600 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-cyan-300 transition-all duration-200 active:scale-95"
               title="Cài đặt hệ thống"
             >
               <span className="material-symbols-outlined text-[20px]">settings</span>
@@ -418,7 +419,7 @@ export function DashboardUI({
       <section className="grid gap-4 sm:gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         
         {/* KPI 1: Estimated Revenue */}
-        <article className="group relative overflow-hidden rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/85 dark:bg-[#0c101d]/85 p-5 shadow-sm hover:shadow-xl dark:hover:shadow-emerald-950/30 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+        <article className="group relative overflow-hidden rounded-3xl liquid-glass-card p-5 transition-all duration-300 flex flex-col justify-between">
           <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-emerald-500/15 blur-2xl group-hover:scale-125 transition-transform duration-500" />
           
           <div>
@@ -460,7 +461,7 @@ export function DashboardUI({
         </article>
 
         {/* KPI 2: Pending Approval Orders */}
-        <article className="group relative overflow-hidden rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/85 dark:bg-[#0c101d]/85 p-5 shadow-sm hover:shadow-xl dark:hover:shadow-cyan-950/30 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+        <article className="group relative overflow-hidden rounded-3xl liquid-glass-card p-5 transition-all duration-300 flex flex-col justify-between">
           <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-cyan-500/15 blur-2xl group-hover:scale-125 transition-transform duration-500" />
           
           <div>
@@ -498,7 +499,7 @@ export function DashboardUI({
         </article>
 
         {/* KPI 3: Total Orders */}
-        <article className="group relative overflow-hidden rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/85 dark:bg-[#0c101d]/85 p-5 shadow-sm hover:shadow-xl dark:hover:shadow-indigo-950/30 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+        <article className="group relative overflow-hidden rounded-3xl liquid-glass-card p-5 transition-all duration-300 flex flex-col justify-between">
           <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-indigo-500/15 blur-2xl group-hover:scale-125 transition-transform duration-500" />
           
           <div>
@@ -531,7 +532,7 @@ export function DashboardUI({
         </article>
 
         {/* KPI 4: Total Products Catalog */}
-        <article className="group relative overflow-hidden rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/85 dark:bg-[#0c101d]/85 p-5 shadow-sm hover:shadow-xl dark:hover:shadow-violet-950/30 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+        <article className="group relative overflow-hidden rounded-3xl liquid-glass-card p-5 transition-all duration-300 flex flex-col justify-between">
           <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-violet-500/15 blur-2xl group-hover:scale-125 transition-transform duration-500" />
           
           <div>
@@ -563,7 +564,7 @@ export function DashboardUI({
         </article>
 
         {/* KPI 5: New Customers */}
-        <article className="group relative overflow-hidden rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/85 dark:bg-[#0c101d]/85 p-5 shadow-sm hover:shadow-xl dark:hover:shadow-fuchsia-950/30 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between sm:col-span-2 lg:col-span-1">
+        <article className="group relative overflow-hidden rounded-3xl liquid-glass-card p-5 transition-all duration-300 flex flex-col justify-between sm:col-span-2 lg:col-span-1">
           <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-fuchsia-500/15 blur-2xl group-hover:scale-125 transition-transform duration-500" />
           
           <div>
@@ -598,9 +599,9 @@ export function DashboardUI({
       </section>
 
       {/* ========================================================================= */}
-      {/* 3. QUICK OPERATION MISSION LAUNCHPAD (HIGH-GLOSS DOCK)                    */}
+      {/* 3. QUICK OPERATION MISSION LAUNCHPAD (LIQUID GLASS ULTRA DOCK)            */}
       {/* ========================================================================= */}
-      <section className="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/70 dark:bg-white/[0.02] p-5 backdrop-blur-2xl shadow-xs">
+      <section className="rounded-[2rem] liquid-glass-ultra p-5">
         <div className="mb-4 px-1 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-cyan-400">
@@ -617,7 +618,7 @@ export function DashboardUI({
           
           <Link
             href="/admin/products"
-            className="group flex flex-col justify-between rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-[#0c101d]/70 p-3.5 shadow-2xs hover:border-indigo-400/70 hover:bg-indigo-50/50 hover:shadow-md dark:hover:border-cyan-400/50 dark:hover:bg-cyan-950/30 transition-all duration-200 hover:-translate-y-0.5"
+            className="group flex flex-col justify-between rounded-2xl liquid-glass-card p-3.5 transition-all duration-200"
           >
             <div className="flex items-center justify-between">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 group-hover:scale-110 transition-transform">
@@ -633,7 +634,7 @@ export function DashboardUI({
 
           <Link
             href="/admin/inventory"
-            className="group flex flex-col justify-between rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-[#0c101d]/70 p-3.5 shadow-2xs hover:border-teal-400/70 hover:bg-teal-50/50 hover:shadow-md dark:hover:border-teal-400/50 dark:hover:bg-teal-950/30 transition-all duration-200 hover:-translate-y-0.5"
+            className="group flex flex-col justify-between rounded-2xl liquid-glass-card p-3.5 transition-all duration-200"
           >
             <div className="flex items-center justify-between">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-500/10 text-teal-600 dark:text-teal-400 group-hover:scale-110 transition-transform">
@@ -649,7 +650,7 @@ export function DashboardUI({
 
           <Link
             href="/admin/orders"
-            className="group flex flex-col justify-between rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-[#0c101d]/70 p-3.5 shadow-2xs hover:border-sky-400/70 hover:bg-sky-50/50 hover:shadow-md dark:hover:border-sky-400/50 dark:hover:bg-sky-950/30 transition-all duration-200 hover:-translate-y-0.5"
+            className="group flex flex-col justify-between rounded-2xl liquid-glass-card p-3.5 transition-all duration-200"
           >
             <div className="flex items-center justify-between">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 group-hover:scale-110 transition-transform">
@@ -671,7 +672,7 @@ export function DashboardUI({
 
           <Link
             href="/admin/sales"
-            className="group flex flex-col justify-between rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-[#0c101d]/70 p-3.5 shadow-2xs hover:border-amber-400/70 hover:bg-amber-50/50 hover:shadow-md dark:hover:border-amber-400/50 dark:hover:bg-amber-950/30 transition-all duration-200 hover:-translate-y-0.5"
+            className="group flex flex-col justify-between rounded-2xl liquid-glass-card p-3.5 transition-all duration-200"
           >
             <div className="flex items-center justify-between">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 group-hover:scale-110 transition-transform">
@@ -687,7 +688,7 @@ export function DashboardUI({
 
           <Link
             href="/admin/customers"
-            className="group flex flex-col justify-between rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-[#0c101d]/70 p-3.5 shadow-2xs hover:border-fuchsia-400/70 hover:bg-fuchsia-50/50 hover:shadow-md dark:hover:border-fuchsia-400/50 dark:hover:bg-fuchsia-950/30 transition-all duration-200 hover:-translate-y-0.5"
+            className="group flex flex-col justify-between rounded-2xl liquid-glass-card p-3.5 transition-all duration-200"
           >
             <div className="flex items-center justify-between">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-fuchsia-500/10 text-fuchsia-600 dark:text-fuchsia-400 group-hover:scale-110 transition-transform">
@@ -703,7 +704,7 @@ export function DashboardUI({
 
           <Link
             href="/admin/settings"
-            className="group flex flex-col justify-between rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-[#0c101d]/70 p-3.5 shadow-2xs hover:border-purple-400/70 hover:bg-purple-50/50 hover:shadow-md dark:hover:border-purple-400/50 dark:hover:bg-purple-950/30 transition-all duration-200 hover:-translate-y-0.5"
+            className="group flex flex-col justify-between rounded-2xl liquid-glass-card p-3.5 transition-all duration-200"
           >
             <div className="flex items-center justify-between">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 group-hover:scale-110 transition-transform">
@@ -723,10 +724,11 @@ export function DashboardUI({
       {/* ========================================================================= */}
       {/* 4. MULTI-METRIC ANALYTICS COMMAND STUDIO WITH INTERACTIVE BEZIER SPLINE   */}
       {/* ========================================================================= */}
-      <section className="relative overflow-hidden rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-[#0c101d]/90 p-6 sm:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.03)] dark:shadow-2xl backdrop-blur-2xl">
+      <section className="relative overflow-hidden rounded-[2.25rem] liquid-glass-ultra p-6 sm:p-8">
+        <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/90 dark:via-cyan-300/60 to-transparent" />
         
         {/* Studio Top Controls & Metric Switchers */}
-        <div className="mb-6 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between border-b border-slate-100 dark:border-white/10 pb-5">
+        <div className="mb-6 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between border-b border-slate-200/60 dark:border-white/10 pb-5">
           <div className="space-y-1">
             <div className="flex items-center gap-2.5">
               <span className="h-3 w-3 rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee] animate-pulse" />
@@ -735,20 +737,20 @@ export function DashboardUI({
               </h3>
             </div>
             <p className="text-xs font-medium text-slate-500 dark:text-zinc-400">
-              Đường cong Bezier spline đa tầng chu kỳ 7 ngày gần nhất, đồng bộ trực tiếp từ vi dịch vụ Order-Service :8811
+              Đường cong Bezier spline đa tầng chu kỳ 7 ngày gần nhất, đồng bộ trực tiếp từ vi dịch vụ Order-Service :8813
             </p>
           </div>
 
           {/* Metric & View Switcher Buttons */}
           <div className="flex flex-wrap items-center gap-3">
             {/* Metric Mode Pill */}
-            <div className="flex rounded-2xl bg-slate-100/90 dark:bg-white/[0.06] p-1 border border-slate-200/80 dark:border-white/10">
+            <div className="flex rounded-2xl liquid-glass-pill p-1">
               <button
                 type="button"
                 onClick={() => setChartMetric("revenue")}
                 className={`flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all ${
                   chartMetric === "revenue"
-                    ? "bg-white dark:bg-indigo-600 text-slate-900 dark:text-white shadow-sm"
+                    ? "liquid-glass-btn-primary text-white"
                     : "text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
                 }`}
               >
@@ -760,7 +762,7 @@ export function DashboardUI({
                 onClick={() => setChartMetric("orders")}
                 className={`flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all ${
                   chartMetric === "orders"
-                    ? "bg-white dark:bg-cyan-600 text-slate-900 dark:text-white shadow-sm"
+                    ? "liquid-glass-btn-primary text-white"
                     : "text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white"
                 }`}
               >
@@ -771,12 +773,12 @@ export function DashboardUI({
 
             {/* Micro Telemetry Stats */}
             <div className="hidden sm:flex items-center gap-2">
-              <div className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-50/80 dark:bg-white/[0.04] px-3.5 py-1.5 text-right">
+              <div className="rounded-2xl liquid-glass-pill px-3.5 py-1.5 text-right">
                 <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">Đỉnh doanh thu</p>
                 <p className="font-mono text-xs font-black text-slate-900 dark:text-white tabular-nums">{asMoneyVnd(peakRevenue)}</p>
               </div>
 
-              <div className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-50/80 dark:bg-white/[0.04] px-3.5 py-1.5 text-right">
+              <div className="rounded-2xl liquid-glass-pill px-3.5 py-1.5 text-right">
                 <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">Trung bình/ngày</p>
                 <p className="font-mono text-xs font-black text-cyan-600 dark:text-cyan-400 tabular-nums">{asMoneyVnd(avgRevenue)}</p>
               </div>
@@ -897,7 +899,7 @@ export function DashboardUI({
 
           {/* Active Hover / Current Tooltip Card */}
           {activePoint && (
-            <div className="absolute right-4 top-2 rounded-2xl border border-indigo-200/90 dark:border-cyan-500/30 bg-white/95 dark:bg-[#0c101d]/95 p-3.5 shadow-xl shadow-indigo-950/15 backdrop-blur-xl transition-all duration-200 select-none">
+            <div className="absolute right-4 top-2 rounded-2xl liquid-glass-card p-3.5 transition-all duration-200 select-none">
               <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-indigo-600 dark:text-cyan-400">
                 <span className="material-symbols-outlined text-[13px]">calendar_today</span>
                 <span>
@@ -986,7 +988,7 @@ export function DashboardUI({
       <section className="grid gap-6 sm:gap-7 xl:grid-cols-3">
         
         {/* Left (2 cols): Recent Transactions Ledger */}
-        <div className="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-[#0c101d]/90 p-6 shadow-sm dark:shadow-2xl backdrop-blur-2xl xl:col-span-2 flex flex-col justify-between">
+        <div className="rounded-[2.25rem] liquid-glass-ultra p-6 xl:col-span-2 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-5 pb-4 border-b border-slate-100 dark:border-white/10">
               <div className="flex items-center gap-3">
@@ -1101,7 +1103,7 @@ export function DashboardUI({
         </div>
 
         {/* Right (1 col): Inventory Stock Radar & Health */}
-        <div className="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-[#0c101d]/90 p-6 shadow-sm dark:shadow-2xl backdrop-blur-2xl flex flex-col justify-between">
+        <div className="rounded-[2.25rem] liquid-glass-ultra p-6 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-5 pb-4 border-b border-slate-100 dark:border-white/10">
               <div className="flex items-center gap-3">
@@ -1184,7 +1186,7 @@ export function DashboardUI({
           <div className="mt-5 pt-3">
             <Link
               href="/admin/inventory"
-              className="flex w-full items-center justify-center gap-2 rounded-2xl border border-indigo-200 dark:border-cyan-500/30 bg-indigo-50/80 dark:bg-cyan-950/30 py-2.5 text-xs font-bold text-indigo-700 dark:text-cyan-300 hover:bg-indigo-100 dark:hover:bg-cyan-900/40 transition-all duration-200 shadow-xs"
+              className="flex w-full items-center justify-center gap-2 rounded-2xl liquid-glass-btn py-2.5 text-xs font-bold text-indigo-700 dark:text-cyan-300 transition-all duration-200"
             >
               <span className="material-symbols-outlined text-[17px]">warehouse</span>
               <span>Kiểm kê & Nhập hàng</span>
@@ -1196,8 +1198,8 @@ export function DashboardUI({
       {/* ========================================================================= */}
       {/* 6. LIVE MICROSERVICES INFRASTRUCTURE RADAR (14 CLUSTERS HIGH-TECH GRID)  */}
       {/* ========================================================================= */}
-      <section className="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/70 dark:bg-[#0c101d]/60 p-6 backdrop-blur-2xl shadow-xs space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-white/10 pb-4">
+      <section className="rounded-[2.25rem] liquid-glass-ultra p-6 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200/60 dark:border-white/10 pb-4">
           <div className="flex items-center gap-3">
             <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
               <span className="material-symbols-outlined text-[20px]">dns</span>
@@ -1213,7 +1215,7 @@ export function DashboardUI({
           </div>
 
           <div className="flex items-center gap-2 font-mono text-[11px]">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-500/30 px-3 py-1 text-emerald-700 dark:text-emerald-300 font-bold">
+            <span className="inline-flex items-center gap-1.5 rounded-full liquid-glass-pill px-3 py-1 text-emerald-700 dark:text-emerald-300 font-bold">
               <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
               14 Nodes Khỏe Mạnh
             </span>
@@ -1225,7 +1227,7 @@ export function DashboardUI({
           {microservicesFleet.map((node) => (
             <div
               key={node.name}
-              className="group rounded-2xl border border-slate-200/70 dark:border-white/5 bg-white/80 dark:bg-white/[0.03] p-2.5 hover:border-indigo-400/50 hover:bg-indigo-50/40 dark:hover:border-cyan-400/40 dark:hover:bg-cyan-950/20 transition-all"
+              className="group rounded-2xl liquid-glass-card p-2.5 transition-all"
             >
               <div className="flex items-center justify-between mb-1.5">
                 <span className="font-mono text-[10px] text-slate-400 dark:text-zinc-500 font-bold">:{node.port}</span>

@@ -24,6 +24,8 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 
 @RestController
 public class RecommendationController {
@@ -48,6 +50,45 @@ public class RecommendationController {
     @Autowired
     private ManualProductRecommendationService manualRecommendationService;
 
+    @org.springframework.beans.factory.annotation.Value("${internal.service.secret:}")
+    private String expectedInternalSecret;
+
+    private boolean hasValidInternalSecret(HttpServletRequest request) {
+        if (request == null || expectedInternalSecret == null || expectedInternalSecret.trim().isEmpty()) {
+            return false;
+        }
+        String secret = request.getHeader("X-Internal-Secret");
+        return secret != null && MessageDigest.isEqual(
+                expectedInternalSecret.getBytes(StandardCharsets.UTF_8),
+                secret.getBytes(StandardCharsets.UTF_8));
+    }
+
+    private boolean isAdmin(HttpServletRequest request) {
+        if (hasValidInternalSecret(request)) {
+            return true;
+        }
+        if (request == null) {
+            return false;
+        }
+        String role = request.getHeader("X-User-Role");
+        return role != null && role.toUpperCase().contains("ADMIN");
+    }
+
+    private Long currentUserId(HttpServletRequest request) {
+        if (request == null) {
+            return null;
+        }
+        String uidHeader = request.getHeader("X-User-Id");
+        if (uidHeader == null || uidHeader.trim().isEmpty()) {
+            return null;
+        }
+        try {
+            return Long.parseLong(uidHeader.trim());
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
     @GetMapping(value = "/recommendations")
     private ResponseEntity<List<Recommendation>> getAllRating(@RequestParam("name") String productName){
         List<Recommendation> recommendations = recommendationService.getAllRecommendationByProductName(productName);
@@ -68,6 +109,15 @@ public class RecommendationController {
             @PathVariable ("productId") Long productId,
             @RequestParam ("rating") int rating,
             HttpServletRequest request){
+        if (!isAdmin(request)) {
+            Long current = currentUserId(request);
+            if (current == null) {
+                return new ResponseEntity<Recommendation>(headerGenerator.getHeadersForError(), HttpStatus.UNAUTHORIZED);
+            }
+            if (!current.equals(userId)) {
+                return new ResponseEntity<Recommendation>(headerGenerator.getHeadersForError(), HttpStatus.FORBIDDEN);
+            }
+        }
     	
     	Product product = productClient.getProductById(productId);
 		UserClientResponse user = userClient.getUserById(userId);
@@ -115,9 +165,18 @@ public class RecommendationController {
     }
 
     @DeleteMapping(value = "/recommendations/{id}")
-    private ResponseEntity<Void> deleteRecommendations(@PathVariable("id") Long id){
+    private ResponseEntity<Void> deleteRecommendations(@PathVariable("id") Long id, HttpServletRequest request){
     	Recommendation recommendation = recommendationService.getRecommendationById(id);
     	if(recommendation != null) {
+            if (!isAdmin(request)) {
+                Long current = currentUserId(request);
+                if (current == null) {
+                    return new ResponseEntity<Void>(headerGenerator.getHeadersForError(), HttpStatus.UNAUTHORIZED);
+                }
+                if (recommendation.getUserId() == null || !current.equals(recommendation.getUserId())) {
+                    return new ResponseEntity<Void>(headerGenerator.getHeadersForError(), HttpStatus.FORBIDDEN);
+                }
+            }
     		try {
                 Map<String, Object> before = new LinkedHashMap<>();
                 before.put("recommendationId", recommendation.getId());
@@ -196,6 +255,9 @@ public class RecommendationController {
             @RequestBody ManualRecommendationCreateRequest req,
             HttpServletRequest request
     ) {
+        if (!isAdmin(request)) {
+            return new ResponseEntity<Object>(headerGenerator.getHeadersForError(), HttpStatus.FORBIDDEN);
+        }
         try {
             ManualProductRecommendation created = manualRecommendationService.create(
                     productId,
@@ -241,8 +303,12 @@ public class RecommendationController {
     private ResponseEntity<?> deleteManualRecommendation(
             @PathVariable("productId") Long productId,
             @PathVariable("id") Long id,
-            @RequestParam(value = "performedBy", required = false) String performedBy
+            @RequestParam(value = "performedBy", required = false) String performedBy,
+            HttpServletRequest request
     ) {
+        if (!isAdmin(request)) {
+            return new ResponseEntity<Object>(headerGenerator.getHeadersForError(), HttpStatus.FORBIDDEN);
+        }
         try {
             Map<String, Object> before = new LinkedHashMap<>();
             before.put("id", id);

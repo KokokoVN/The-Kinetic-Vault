@@ -35,6 +35,7 @@ public interface UserService {
     User approveLoginDevice(String token);
     User verifyLoginOtp(String identity, String otp, String deviceFingerprint);
     String resendLoginOtp(String identity, String deviceFingerprint);
+    void complete2faLogin(User user, String deviceFingerprint, String ipAddress);
     void markLoginDeviceSeen(User user, String deviceFingerprint, String deviceLabel, String ipAddress, String location, String timeZone, String locale);
     void requestPasswordReset(String identity);
     boolean resetPassword(String token, String newPassword);

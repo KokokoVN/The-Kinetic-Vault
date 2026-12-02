@@ -390,7 +390,10 @@ public class OrderController {
     }
 
     @PostMapping(value = "/admin/orders/sync-user-stats")
-    public ResponseEntity<String> syncUserStats() {
+    public ResponseEntity<String> syncUserStats(HttpServletRequest request) {
+        if (!isAdmin(request) && !hasValidInternalSecret(request)) {
+            return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+        }
         try {
             List<Order> deliveredOrders = orderService.listOrders(null, "DELIVERED", null, null, null, null);
             Map<Long, java.math.BigDecimal> userTotalMap = new java.util.HashMap<>();
@@ -426,16 +429,17 @@ public class OrderController {
             @Valid @RequestBody ManualOrderCreateRequest req,
             HttpServletRequest request
     ) {
-        // Chỉ admin mới có thể tạo đơn hàng thủ công.
-        if (!isAdmin(request)) {
-            log.warn("Non-admin tried to create manual order: headerRole={}", request.getHeader("X-User-Role"));
-            return new ResponseEntity<>(headerGenerator.getHeadersForError(), HttpStatus.FORBIDDEN);
-        }
         if (req == null || req.getUserId() == null || req.getItems() == null || req.getItems().isEmpty()) {
             return new ResponseEntity<Order>(
                     headerGenerator.getHeadersForError(),
                     HttpStatus.BAD_REQUEST
             );
+        }
+        // Cho phép Admin hoặc chính chủ sở hữu tài khoản đặt đơn hàng cho chính mình.
+        if (!isOwnerOrAdmin(request, req.getUserId()) && !hasValidInternalSecret(request)) {
+            log.warn("Unauthorized attempt to create order for user {}: callerUid={}, headerRole={}",
+                    req.getUserId(), currentUserId(request), request.getHeader("X-User-Role"));
+            return new ResponseEntity<>(headerGenerator.getHeadersForError(), HttpStatus.FORBIDDEN);
         }
         UserClientResponse user = userClient.getUserById(req.getUserId());
         if (user == null) {
@@ -558,6 +562,9 @@ public class OrderController {
                 || req.getBuyNowItem().getQuantity() <= 0) {
             return new ResponseEntity<OrderCheckoutCodResponse>(headerGenerator.getHeadersForError(), HttpStatus.BAD_REQUEST);
         }
+        if (!isOwnerOrAdmin(request, req.getUserId()) && !hasValidInternalSecret(request)) {
+            return new ResponseEntity<OrderCheckoutCodResponse>(headerGenerator.getHeadersForError(), HttpStatus.FORBIDDEN);
+        }
         UserClientResponse user = userClient.getUserById(req.getUserId());
         if (user == null) {
             return new ResponseEntity<OrderCheckoutCodResponse>(headerGenerator.getHeadersForError(), HttpStatus.NOT_FOUND);
@@ -617,6 +624,9 @@ public class OrderController {
         if (req == null || req.getUserId() == null || req.getSelectedCartItems() == null || req.getSelectedCartItems().isEmpty()) {
             return new ResponseEntity<OrderCheckoutCodResponse>(headerGenerator.getHeadersForError(), HttpStatus.BAD_REQUEST);
         }
+        if (!isOwnerOrAdmin(request, req.getUserId()) && !hasValidInternalSecret(request)) {
+            return new ResponseEntity<OrderCheckoutCodResponse>(headerGenerator.getHeadersForError(), HttpStatus.FORBIDDEN);
+        }
         UserClientResponse user = userClient.getUserById(req.getUserId());
         if (user == null) {
             return new ResponseEntity<OrderCheckoutCodResponse>(headerGenerator.getHeadersForError(), HttpStatus.NOT_FOUND);
@@ -672,8 +682,8 @@ public class OrderController {
             @Valid @RequestBody OrderStatusUpdateRequest req,
             HttpServletRequest request
     ) {
-        // Cập nhật trạng thái chỉ dành cho admin.
-        if (!isAdmin(request)) {
+        // Cập nhật trạng thái chỉ dành cho admin hoặc internal service (ví dụ telegram-service).
+        if (!isAdmin(request) && !hasValidInternalSecret(request)) {
             log.warn("Non-admin tried to update order {} status", id);
             return new ResponseEntity<>(headerGenerator.getHeadersForError(), HttpStatus.FORBIDDEN);
         }
@@ -1464,6 +1474,14 @@ public class OrderController {
             log.error("Lỗi khi xuất hóa đơn PDF cho order {}: ", id, e);
             return new ResponseEntity<byte[]>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
+    }
+
+    private boolean hasValidInternalSecret(HttpServletRequest request) {
+        if (request == null || expectedInternalSecret == null || expectedInternalSecret.isEmpty()) {
+            return false;
+        }
+        String internalSecret = request.getHeader("X-Internal-Secret");
+        return internalSecret != null && constantTimeEquals(internalSecret, expectedInternalSecret);
     }
 
     /**

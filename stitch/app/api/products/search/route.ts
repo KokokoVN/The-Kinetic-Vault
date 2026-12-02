@@ -13,14 +13,44 @@ export async function GET(req: NextRequest) {
     const page = Math.max(1, parseInt(searchParams.get("page") || "1", 10) || 1);
     const size = Math.min(50, Math.max(1, parseInt(searchParams.get("size") || "12", 10) || 12));
 
+    const hasCategoryFilter = Boolean(category && category.toLowerCase() !== "all");
     const [searchRes, activeSalePrograms, categories] = await Promise.all([
-      searchProductsForUi({ q, status, page, size }),
+      searchProductsForUi({ q, status, page: hasCategoryFilter ? 1 : page, size: hasCategoryFilter ? 50 : size }),
       listActivePrograms().catch(() => []),
       listPublicCategories().catch(() => []),
     ]);
 
+    const filteredRaw = hasCategoryFilter
+      ? (() => {
+          const catLower = category!.toLowerCase();
+          const matchedCat = categories.find(
+            (c) =>
+              String(c.id) === category ||
+              c.slug?.trim().toLowerCase() === catLower ||
+              c.name?.trim().toLowerCase() === catLower
+          );
+          return searchRes.items.filter((p) => {
+            if (matchedCat && (p.categoryId === matchedCat.id || p.categoryIds?.includes(matchedCat.id))) {
+              return true;
+            }
+            return (
+              p.category?.trim().toLowerCase() === catLower ||
+              p.categoryNames?.some((cn) => cn.trim().toLowerCase() === catLower)
+            );
+          });
+        })()
+      : searchRes.items;
+
+    const pagedRaw = hasCategoryFilter
+      ? filteredRaw.slice((page - 1) * size, page * size)
+      : filteredRaw;
+    const totalItems = hasCategoryFilter ? filteredRaw.length : searchRes.totalItems;
+    const totalPages = hasCategoryFilter
+      ? Math.max(1, Math.ceil(totalItems / size))
+      : searchRes.totalPages;
+
     // Attach active sale program promotions if applicable
-    const items = searchRes.items.map((p) => {
+    const items = pagedRaw.map((p) => {
       let salePrice = p.minPrice ?? p.rawPrice ?? 0;
       let originalPriceValue = salePrice;
       let saleBadge: string | null = null;
@@ -69,10 +99,10 @@ export async function GET(req: NextRequest) {
 
     return NextResponse.json({
       items,
-      page: searchRes.page,
-      size: searchRes.size,
-      totalItems: searchRes.totalItems,
-      totalPages: searchRes.totalPages,
+      page: hasCategoryFilter ? page : searchRes.page,
+      size: hasCategoryFilter ? size : searchRes.size,
+      totalItems,
+      totalPages,
     });
   } catch (err: any) {
     console.error("Lỗi API search products:", err);

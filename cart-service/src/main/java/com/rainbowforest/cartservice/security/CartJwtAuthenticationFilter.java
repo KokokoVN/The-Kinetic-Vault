@@ -98,8 +98,13 @@ public class CartJwtAuthenticationFilter extends OncePerRequestFilter {
     }
 
     private Map<String, Object> parseAndValidateJwt(String token, String secret) throws Exception {
+        byte[] keyBytes = secret.getBytes(StandardCharsets.UTF_8);
+        if (keyBytes.length < 64) {
+            keyBytes = MessageDigest.getInstance("SHA-512").digest(keyBytes);
+        }
+        String effectiveKey = new String(keyBytes, StandardCharsets.UTF_8);
         Claims claims = Jwts.parser()
-                .setSigningKey(secret)
+                .setSigningKey(effectiveKey)
                 .parseClaimsJws(token)
                 .getBody();
         return objectMapper.convertValue(claims, new TypeReference<Map<String, Object>>() {});

@@ -15,17 +15,18 @@ export default async function TwoFactorPendingPage({
   const fromAdmin = String(sp?.from ?? "").trim().toLowerCase() === "admin";
 
   return (
-    <div className="relative min-h-screen w-full bg-[#07090e] text-zinc-100 flex items-center justify-center p-4 sm:p-6 lg:p-10 overflow-x-hidden">
+    <div className="dark aurora-bg relative min-h-screen w-full bg-[#060913]/90 text-zinc-100 flex items-center justify-center p-4 sm:p-6 lg:p-10 overflow-x-hidden">
       {/* Background ambient glowing gradient orbs */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -left-40 h-[600px] w-[600px] rounded-full bg-gradient-to-tr from-cyan-500/20 via-indigo-600/10 to-amber-500/15 blur-[140px]" />
-        <div className="absolute top-1/3 -right-40 h-[650px] w-[650px] rounded-full bg-gradient-to-bl from-indigo-500/20 via-purple-600/10 to-emerald-500/15 blur-[150px]" />
+        <div className="liquid-orb-slow absolute -top-40 -left-40 h-[600px] w-[600px] rounded-full bg-gradient-to-tr from-cyan-500/20 via-indigo-600/15 to-amber-500/15 blur-[140px]" />
+        <div className="liquid-orb-reverse absolute top-1/3 -right-40 h-[650px] w-[650px] rounded-full bg-gradient-to-bl from-indigo-500/20 via-purple-600/15 to-emerald-500/15 blur-[150px]" />
         <div className="absolute -bottom-40 left-1/3 h-[500px] w-[500px] rounded-full bg-cyan-600/10 blur-[130px]" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff06_1px,transparent_1px),linear-gradient(to_bottom,#ffffff06_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
       </div>
 
       {/* Unified Luxury Container */}
-      <div className="relative z-10 w-full max-w-[1100px] rounded-3xl border border-white/10 bg-zinc-950/80 p-6 sm:p-10 backdrop-blur-2xl shadow-2xl shadow-cyan-950/40">
+      <div className="relative z-10 w-full max-w-[1100px] rounded-[2.5rem] liquid-glass-ultra p-6 sm:p-10 overflow-hidden">
+        <div className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/70 to-transparent" />
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
           {/* Left Panel: Cyber Security Brand Showcase */}
@@ -114,7 +115,7 @@ export default async function TwoFactorPendingPage({
             <div className="pt-4 border-t border-white/10">
               <Link
                 href={fromAdmin ? "/admin/login" : "/login"}
-                className="group flex w-full items-center justify-center space-x-2 rounded-xl border border-white/10 bg-white/5 px-4 py-3.5 text-sm font-bold text-zinc-300 transition-all hover:bg-white/10 hover:text-white hover:border-white/20 shadow-md"
+                className="group flex w-full items-center justify-center space-x-2 rounded-2xl liquid-glass-btn px-4 py-3.5 text-sm font-bold text-zinc-200 transition-all hover:text-white"
               >
                 <span className="material-symbols-outlined text-lg transition-transform group-hover:-translate-x-1">arrow_back</span>
                 <span>Quay lại trang đăng nhập</span>

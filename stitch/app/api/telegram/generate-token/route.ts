@@ -8,6 +8,9 @@ export async function POST() {
     if (!session.token) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
+    if (!session.canMutateCatalog) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
 
     const res = await fetch(apiUrl("/telegram/generate-token"), {
       method: "POST",

@@ -402,7 +402,7 @@ export function CartPageClient() {
 
             {/* Select All Bar */}
             {!loading && items.length > 0 && (
-              <div className="mb-6 flex items-center justify-between rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#0c1017]/80 p-4 backdrop-blur-xl shadow-sm">
+              <div className="mb-6 flex items-center justify-between rounded-2xl liquid-glass-card p-4">
                 <label className="group flex items-center gap-3 cursor-pointer select-none">
                   <div className="relative flex items-center justify-center">
                     <input
@@ -494,12 +494,12 @@ export function CartPageClient() {
                     <div
                       key={`cart-row-${idx}-${rowKey(it)}`}
                       className={[
-                        "group relative flex flex-col sm:flex-row gap-4 sm:gap-6 rounded-[2rem] p-4 sm:p-6 transition-all duration-300 border backdrop-blur-2xl",
+                        "group relative flex flex-col sm:flex-row gap-4 sm:gap-6 rounded-[2rem] p-4 sm:p-6 transition-all duration-300",
                         unavailable 
-                          ? "bg-slate-100/50 dark:bg-white/[0.01] border-slate-200 dark:border-white/5 opacity-50 grayscale" 
+                          ? "bg-slate-100/50 dark:bg-white/[0.01] border border-slate-200 dark:border-white/5 opacity-50 grayscale" 
                           : checked
-                            ? "bg-white dark:bg-[#0c1017]/90 border-indigo-500/50 dark:border-indigo-500/40 shadow-xl shadow-indigo-500/5 ring-1 ring-indigo-500/20"
-                            : "bg-white/80 dark:bg-[#0c1017]/70 border-slate-200/80 dark:border-white/[0.08] shadow-sm hover:border-indigo-300 dark:hover:border-white/20 hover:bg-white dark:hover:bg-[#0c1017]/85 hover:shadow-md",
+                            ? "liquid-glass-ultra ring-2 ring-indigo-500/40 dark:ring-cyan-400/40"
+                            : "liquid-glass-card",
                       ].join(" ")}
                     >
                       {/* Left: Checkbox & Product Image */}
@@ -683,7 +683,8 @@ export function CartPageClient() {
 
           {/* Right — Sticky Order Summary Sidebar */}
           <aside className="mt-8 lg:mt-0 w-full flex-shrink-0 lg:w-[380px] xl:w-[420px]">
-            <div className="sticky top-24 rounded-[2.5rem] border border-slate-200/80 dark:border-white/[0.08] bg-white/95 dark:bg-[#0c1017]/85 p-6 sm:p-8 backdrop-blur-2xl shadow-xl dark:shadow-2xl relative overflow-hidden">
+            <div className="sticky top-24 rounded-[2.5rem] liquid-glass-ultra p-6 sm:p-8 relative overflow-hidden">
+              <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/95 dark:via-cyan-300/60 to-transparent" />
               {/* Decorative ambient aura */}
               <div className="pointer-events-none absolute -top-8 -right-8 h-36 w-36 bg-gradient-to-br from-indigo-500/20 to-purple-500/10 blur-3xl rounded-full" />
               
@@ -740,7 +741,7 @@ export function CartPageClient() {
                     type="button"
                     disabled={!canProceedCheckout}
                     onClick={proceedToCheckout}
-                    className="group relative w-full overflow-hidden rounded-2xl bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-500 px-6 py-4 text-xs font-black uppercase tracking-widest text-white shadow-xl shadow-indigo-500/25 transition-all hover:scale-[1.02] active:scale-95 disabled:pointer-events-none disabled:opacity-40"
+                    className="group relative w-full overflow-hidden rounded-2xl liquid-glass-btn-primary px-6 py-4 text-xs font-black uppercase tracking-widest text-white transition-all hover:scale-[1.02] active:scale-95 disabled:pointer-events-none disabled:opacity-40"
                   >
                     <div className="absolute inset-0 bg-white/20 translate-y-full transition-transform group-hover:translate-y-0" />
                     <span className="relative flex items-center justify-center gap-2">
@@ -754,7 +755,7 @@ export function CartPageClient() {
                       type="button"
                       onClick={() => void clearCart()}
                       disabled={loading || busyKey != null}
-                      className="w-full rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 py-3 text-xs font-bold uppercase tracking-widest text-slate-600 dark:text-slate-400 transition-colors hover:bg-rose-50 dark:hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-200 dark:hover:border-rose-500/30 disabled:opacity-40"
+                      className="w-full rounded-2xl liquid-glass-btn py-3 text-xs font-bold uppercase tracking-widest text-slate-600 dark:text-slate-400 transition-colors hover:bg-rose-50/80 dark:hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-200 dark:hover:border-rose-500/30 disabled:opacity-40"
                     >
                       Xóa tất cả sản phẩm
                     </button>

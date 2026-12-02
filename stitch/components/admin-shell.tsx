@@ -100,8 +100,8 @@ function NavItem({
       onClick={onClick}
       className={`group relative flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-xs transition-all duration-200 select-none ${
         active
-          ? "bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 text-white font-bold shadow-[0_4px_18px_rgba(99,102,241,0.38)] ring-1 ring-white/30 translate-x-1"
-          : "text-slate-600 dark:text-zinc-400 font-semibold hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-white/[0.06] hover:translate-x-1"
+          ? "liquid-glass-btn-primary text-white font-bold translate-x-1"
+          : "text-slate-600 dark:text-zinc-400 font-semibold hover:text-slate-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-white/[0.07] hover:shadow-xs hover:translate-x-1"
       }`}
     >
       {/* Icon with micro-glow on active / hover */}
@@ -234,16 +234,17 @@ export function AdminShell({
   const title = pageTitleFromPath(pathname);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#07090e] text-slate-800 dark:text-zinc-100 selection:bg-blue-500/20 transition-colors duration-300">
+    <div className="min-h-screen bg-transparent text-slate-800 dark:text-zinc-100 selection:bg-blue-500/20 transition-colors duration-300">
       
-      {/* ==================== DESKTOP SIDEBAR ==================== */}
-      <aside className="fixed left-0 top-0 z-40 hidden h-screen w-[280px] flex-col bg-white/85 dark:bg-[#060810]/85 border-r border-slate-200/70 dark:border-white/[0.08] p-5 shadow-[4px_0_24px_-4px_rgba(0,0,0,0.03)] dark:shadow-2xl backdrop-blur-2xl lg:flex transition-colors duration-300">
+      {/* ==================== DESKTOP SIDEBAR (FLOATING SPATIAL LIQUID GLASS DOCK) ==================== */}
+      <aside className="fixed left-3 top-3 bottom-3 z-40 hidden w-[272px] flex-col rounded-[2rem] liquid-glass-dock p-5 lg:flex transition-all duration-300 overflow-hidden">
+        <div className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/90 dark:via-cyan-300/60 to-transparent" />
         {/* Brand Logo Header */}
         <div className="flex items-center justify-between mb-5 px-1">
           <Link href="/admin/dashboard" className="group flex items-center gap-3 transition-transform duration-200">
             {/* Holographic 3D Gem */}
-            <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-cyan-400 text-white shadow-[0_4px_20px_rgba(99,102,241,0.38)] ring-1 ring-white/30 transition-all duration-300 group-hover:scale-105 group-hover:shadow-[0_4px_28px_rgba(6,182,212,0.6)] overflow-hidden">
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/35 to-transparent rounded-t-2xl" />
+            <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-cyan-400 text-white shadow-[0_4px_20px_rgba(99,102,241,0.38)] ring-1 ring-white/40 transition-all duration-300 group-hover:scale-105 group-hover:shadow-[0_4px_28px_rgba(6,182,212,0.6)] overflow-hidden">
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/40 to-transparent rounded-t-2xl" />
               <span className="material-symbols-outlined text-[24px] relative z-10 transition-transform duration-300 group-hover:rotate-6 drop-shadow-sm">
                 view_in_ar
               </span>
@@ -262,7 +263,7 @@ export function AdminShell({
                   PRO
                 </span>
               </div>
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50/80 dark:bg-cyan-950/40 border border-indigo-200/60 dark:border-cyan-500/30 px-2 py-0.5 shadow-xs">
+              <div className="inline-flex items-center gap-1.5 rounded-full liquid-glass-pill px-2 py-0.5">
                 <span className="relative flex h-1.5 w-1.5 shrink-0">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500 shadow-[0_0_6px_#10b981]" />
@@ -297,13 +298,13 @@ export function AdminShell({
         </nav>
 
         {/* Bottom Actions & User Profile */}
-        <div className="mt-3 space-y-2.5 border-t border-slate-200/80 dark:border-white/10 pt-3.5 pb-1">
+        <div className="mt-3 space-y-2.5 border-t border-slate-200/60 dark:border-white/10 pt-3.5 pb-1">
           {/* Quick link to Storefront */}
           <Link
             href="/"
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center justify-between rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-100/70 dark:bg-white/[0.03] px-3.5 py-2 text-xs font-bold text-slate-700 dark:text-zinc-300 hover:border-indigo-400/60 hover:bg-indigo-50/70 hover:text-indigo-600 dark:hover:border-cyan-400/50 dark:hover:bg-cyan-500/10 dark:hover:text-cyan-300 transition-all shadow-xs"
+            className="group flex items-center justify-between rounded-2xl liquid-glass-btn px-3.5 py-2 text-xs font-bold text-slate-700 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-cyan-300 transition-all"
             title="Mở trang bán hàng Storefront trong tab mới"
           >
             <div className="flex items-center gap-2">
@@ -319,7 +320,7 @@ export function AdminShell({
 
           {/* Telegram Bot Token Action */}
           {telegramToken ? (
-            <div className="rounded-2xl bg-indigo-50/90 dark:bg-cyan-950/40 p-2.5 border border-indigo-200/80 dark:border-cyan-500/30 text-center shadow-xs backdrop-blur-xl">
+            <div className="rounded-2xl liquid-glass-card p-2.5 text-center">
               <p className="text-[9px] font-bold uppercase tracking-widest text-indigo-600 dark:text-cyan-400 mb-0.5">Mã liên kết Telegram Bot</p>
               <p className="font-mono text-sm font-black text-indigo-950 dark:text-white tracking-widest">{telegramToken}</p>
               <p className="text-[9.5px] text-slate-500 dark:text-zinc-400 mt-1">Gửi <span className="font-bold text-indigo-600 dark:text-cyan-400">/login {telegramToken}</span> cho bot</p>
@@ -328,7 +329,7 @@ export function AdminShell({
             <button
               onClick={generateTelegramToken}
               disabled={isGeneratingToken}
-              className="w-full group flex items-center justify-center gap-2 rounded-2xl border border-indigo-200/80 dark:border-cyan-500/30 bg-gradient-to-r from-indigo-50/80 via-sky-50/60 to-indigo-50/80 dark:from-indigo-950/30 dark:via-cyan-950/25 dark:to-indigo-950/30 px-3.5 py-2 text-xs font-bold text-indigo-700 dark:text-cyan-300 shadow-xs backdrop-blur-xl transition-all hover:border-indigo-400 dark:hover:border-cyan-400/60 hover:shadow-[0_0_15px_rgba(99,102,241,0.2)] active:scale-[0.99] disabled:opacity-50"
+              className="w-full group flex items-center justify-center gap-2 rounded-2xl liquid-glass-btn px-3.5 py-2 text-xs font-bold text-indigo-700 dark:text-cyan-300 transition-all active:scale-[0.99] disabled:opacity-50"
             >
               <span className="material-symbols-outlined text-[17px] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">send</span>
               <span>{isGeneratingToken ? "Đang tạo mã..." : "Liên kết Telegram Bot"}</span>
@@ -336,7 +337,7 @@ export function AdminShell({
           )}
 
           {/* Master Admin Identity Card */}
-          <div className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-white/[0.04] p-2.5 shadow-xs backdrop-blur-xl flex items-center gap-2.5">
+          <div className="rounded-2xl liquid-glass-card p-2.5 flex items-center gap-2.5">
             <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-cyan-400 text-white font-black text-xs shadow-md shadow-indigo-500/30 ring-1 ring-white/30">
               {username ? username.charAt(0).toUpperCase() : "A"}
               <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-[#07090e] shadow-[0_0_6px_#10b981]" />
@@ -367,8 +368,8 @@ export function AdminShell({
       )}
 
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-50 w-[290px] bg-white/95 dark:bg-[#07090e]/95 p-5 shadow-2xl lg:hidden border-r border-slate-200/90 dark:border-white/10 flex flex-col backdrop-blur-2xl transition-transform duration-300 ease-out ${
-          isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
+        className={`fixed top-2 bottom-2 left-2 z-50 w-[290px] rounded-[2rem] liquid-glass-ultra p-5 lg:hidden flex flex-col transition-all duration-300 ease-out ${
+          isMobileMenuOpen ? "translate-x-0 visible" : "-translate-x-[110%] invisible pointer-events-none"
         }`}
       >
         <div className="flex items-center justify-between mb-6 px-1">
@@ -449,17 +450,19 @@ export function AdminShell({
       </aside>
 
       {/* ==================== MAIN WORKSPACE AREA ==================== */}
-      <main className="min-h-screen lg:ml-[280px] flex flex-col justify-between">
+      <main className="min-h-screen lg:ml-[288px] flex flex-col justify-between">
         
-        {/* ==================== HEADER ==================== */}
-        <header className="sticky top-0 z-30 border-b border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-[#07090e]/85 backdrop-blur-2xl shadow-[0_4px_25px_-4px_rgba(0,0,0,0.03)] dark:shadow-none transition-colors duration-300 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1.5px] after:bg-gradient-to-r after:from-transparent after:via-indigo-500/60 dark:after:via-cyan-400/50 after:to-transparent after:shadow-[0_0_12px_rgba(99,102,241,0.5)]">
-          <div className="mx-auto flex h-20 items-center justify-between gap-4 lg:gap-6 px-6 lg:px-10">
+        {/* ==================== HEADER (FLOATING SPATIAL LIQUID GLASS ISLAND) ==================== */}
+        <header className="sticky top-3 z-30 mx-4 lg:mx-8 mt-3 rounded-[1.75rem] liquid-glass-dock transition-all duration-300">
+          <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/95 dark:via-cyan-300/60 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-14 bottom-0 h-px bg-gradient-to-r from-transparent via-indigo-500/50 dark:via-cyan-400/50 to-transparent" />
+          <div className="mx-auto flex h-[74px] items-center justify-between gap-4 lg:gap-6 px-5 lg:px-7">
             
             {/* Left Header section: Mobile menu, Brand Gem, Live Chrono & Atmospheric Hub, Omnibar Search */}
             <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-5">
               <button
                 onClick={() => setIsMobileMenuOpen(true)}
-                className="flex h-10 w-10 items-center justify-center rounded-2xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 text-slate-600 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-cyan-400 transition-all lg:hidden shadow-xs border border-slate-200/80 dark:border-white/10"
+                className="flex h-10 w-10 items-center justify-center rounded-2xl liquid-glass-btn text-slate-600 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-cyan-400 transition-all lg:hidden"
                 title="Mở menu"
               >
                 <span className="material-symbols-outlined text-[22px]">menu</span>
@@ -485,10 +488,10 @@ export function AdminShell({
 
             {/* Right Header section: Executive Actions, Quick Controls, VIP Identity Badge */}
             <div className="flex items-center gap-2.5 sm:gap-3">
-              {/* + Sản phẩm (Cyber Gradient Action Capsule) */}
+              {/* + Sản phẩm (Liquid Glass Gel Capsule) */}
               <Link
                 href="/admin/products/new"
-                className="group relative hidden lg:inline-flex items-center gap-2 overflow-hidden rounded-2xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 px-4 h-10 text-xs font-black text-white shadow-[0_6px_20px_-3px_rgba(99,102,241,0.45)] ring-1 ring-white/30 transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_8px_25px_-3px_rgba(99,102,241,0.65)] active:scale-95"
+                className="group relative hidden lg:inline-flex items-center gap-2 overflow-hidden rounded-2xl liquid-glass-btn-primary px-4 h-10 text-xs font-black text-white transition-all duration-300 hover:scale-[1.03] active:scale-95"
               >
                 <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full" />
                 <div className="flex h-5 w-5 items-center justify-center rounded-lg bg-white/20 text-white backdrop-blur-md">
@@ -497,12 +500,12 @@ export function AdminShell({
                 <span className="tracking-wide">Sản phẩm</span>
               </Link>
 
-              {/* + Danh mục (Executive Glass Capsule) */}
+              {/* + Danh mục (Executive Liquid Glass Capsule) */}
               <Link
                 href="/admin/categories/new"
-                className="group relative hidden lg:inline-flex items-center gap-2 rounded-2xl border border-slate-200/90 dark:border-white/12 bg-white/80 dark:bg-white/[0.05] px-4 h-10 text-xs font-bold text-slate-700 dark:text-zinc-200 shadow-xs backdrop-blur-xl transition-all duration-300 hover:scale-[1.03] hover:border-indigo-400/60 hover:bg-indigo-50/70 hover:text-indigo-600 dark:hover:border-cyan-400/50 dark:hover:bg-cyan-500/10 dark:hover:text-cyan-300 hover:shadow-[0_4px_16px_rgba(99,102,241,0.12)] active:scale-95"
+                className="group relative hidden lg:inline-flex items-center gap-2 rounded-2xl liquid-glass-btn px-4 h-10 text-xs font-bold text-slate-700 dark:text-zinc-200 transition-all duration-300 hover:scale-[1.03] hover:text-indigo-600 dark:hover:text-cyan-300 active:scale-95"
               >
-                <div className="flex h-5 w-5 items-center justify-center rounded-lg bg-slate-100 dark:bg-white/10 text-slate-500 dark:text-zinc-400 group-hover:bg-indigo-100 dark:group-hover:bg-cyan-400/20 group-hover:text-indigo-600 dark:group-hover:text-cyan-300 transition-colors">
+                <div className="flex h-5 w-5 items-center justify-center rounded-lg bg-slate-100/80 dark:bg-white/10 text-slate-500 dark:text-zinc-400 group-hover:bg-indigo-100 dark:group-hover:bg-cyan-400/20 group-hover:text-indigo-600 dark:group-hover:text-cyan-300 transition-colors">
                   <span className="material-symbols-outlined text-[15px] font-bold transition-transform duration-300 group-hover:rotate-90">add</span>
                 </div>
                 <span className="tracking-wide">Danh mục</span>
@@ -517,7 +520,7 @@ export function AdminShell({
               <Link
                 href="/admin/notifications"
                 prefetch
-                className="group relative flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-white/[0.05] text-slate-600 dark:text-zinc-300 shadow-xs backdrop-blur-xl transition-all duration-300 hover:scale-105 hover:border-indigo-400/60 hover:bg-indigo-50/70 hover:text-indigo-600 dark:hover:border-cyan-400/50 dark:hover:bg-cyan-500/10 dark:hover:text-cyan-300 hover:shadow-[0_0_16px_rgba(99,102,241,0.2)] active:scale-95"
+                className="group relative flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl liquid-glass-btn text-slate-600 dark:text-zinc-300 transition-all duration-300 hover:scale-105 hover:text-indigo-600 dark:hover:text-cyan-300 active:scale-95"
                 title="Thông báo hệ thống"
               >
                 <span className="material-symbols-outlined text-[20px] transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110">
@@ -530,7 +533,7 @@ export function AdminShell({
               </Link>
 
               {/* Executive VIP Identity Capsule */}
-              <div className="group hidden sm:flex items-center gap-3 rounded-2xl border border-slate-200/90 dark:border-white/12 bg-white/80 dark:bg-[#0c101d]/80 p-1.5 pl-3.5 shadow-xs backdrop-blur-xl hover:border-indigo-400/50 dark:hover:border-cyan-400/50 hover:shadow-md transition-all duration-300 cursor-default">
+              <div className="group hidden sm:flex items-center gap-3 rounded-2xl liquid-glass-pill p-1.5 pl-3.5 transition-all duration-300 cursor-default">
                 <div className="text-right">
                   <div className="flex items-center justify-end gap-1">
                     <p className="text-xs font-black tracking-tight text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-cyan-400 transition-colors">
@@ -565,10 +568,10 @@ export function AdminShell({
         </header>
 
         {/* ==================== CONTENT BODY ==================== */}
-        <div className="p-6 lg:p-10 pb-24 lg:pb-10 flex-1">{children}</div>
+        <div className="p-4 sm:p-6 lg:p-8 pb-28 lg:pb-10 flex-1">{children}</div>
 
-        {/* ==================== BOTTOM FIXED MOBILE NAVIGATION ==================== */}
-        <div className="fixed bottom-0 left-0 right-0 z-50 flex items-center justify-around h-16 border-t border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-[#07090e]/95 backdrop-blur-2xl shadow-2xl px-4 py-2 lg:hidden transition-colors duration-300">
+        {/* ==================== BOTTOM FIXED MOBILE NAVIGATION (LIQUID GLASS DOCK) ==================== */}
+        <div className="fixed bottom-3 left-3 right-3 z-50 flex items-center justify-around h-16 rounded-[1.75rem] liquid-glass-dock px-3 py-2 lg:hidden transition-all duration-300">
           {mobileDockMenu.map((item) => {
             const active = pathname.startsWith(item.href);
             return (
@@ -594,10 +597,10 @@ export function AdminShell({
         </div>
 
         {/* ==================== FOOTER ==================== */}
-        <footer className="mx-auto w-full flex flex-col items-center justify-between gap-4 border-t border-slate-200/80 dark:border-white/[0.06] bg-white/60 dark:bg-[#07090e]/60 px-6 py-6 text-xs font-medium text-slate-500 dark:text-zinc-500 sm:flex-row lg:px-10 transition-colors">
+        <footer className="mx-4 lg:mx-8 mb-4 flex flex-col items-center justify-between gap-4 rounded-[1.5rem] liquid-glass-card px-6 py-5 text-xs font-medium text-slate-500 dark:text-zinc-400 sm:flex-row transition-colors">
           <div className="flex items-center gap-2">
             <span className="font-headline font-black text-slate-800 dark:text-white">The Kinetic Vault Admin Control Panel</span>
-            <span>· Enterprise Edition</span>
+            <span>· Liquid Glass Ultra Edition</span>
           </div>
           <div className="flex items-center gap-6">
             <span className="text-slate-500 dark:text-zinc-400">Hệ thống bảo mật 2FA & RBAC kích hoạt</span>

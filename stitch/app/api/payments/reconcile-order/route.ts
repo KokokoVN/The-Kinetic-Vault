@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
+import { getUserIdFromAccessToken } from "@/lib/auth";
 import { getResolvedApiRoot } from "@/app/api/cart/_shared";
 import { syncOrderPaidFromPaymentRecords } from "@/lib/order-payment-sync";
+import { buildInternalServiceHeaders } from "@/lib/internal-service-headers";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -25,12 +27,38 @@ export async function POST(req: Request) {
   const paymentBase = (process.env.PAYMENT_SERVICE_URL ?? "http://localhost:8814").trim().replace(/\/+$/, "");
   const apiRoot = getResolvedApiRoot();
   const jar = await cookies();
-  const accessToken = jar.get("accessToken")?.value ?? null;
-  const gwHeaders: Record<string, string> = {};
-  if (accessToken?.trim()) gwHeaders.Authorization = `Bearer ${accessToken.trim()}`;
+  const accessToken = jar.get("accessToken")?.value?.trim() ?? "";
+  const userId = accessToken ? getUserIdFromAccessToken(accessToken) : null;
+  if (!accessToken || !userId) {
+    return NextResponse.json({ error: "UNAUTHORIZED", message: "Bạn cần đăng nhập để đồng bộ thanh toán." }, { status: 401 });
+  }
 
   try {
-    const direct = await fetch(`${paymentBase}/order/${orderId}/reconcile-paid`, { method: "POST", cache: "no-store" });
+    const orderCheckRes = await fetch(`${apiRoot}/shop/orders/${encodeURIComponent(String(orderId))}`, {
+      method: "GET",
+      cache: "no-store",
+      headers: { Authorization: `Bearer ${accessToken}` },
+    });
+    if (!orderCheckRes.ok) {
+      return NextResponse.json(
+        { error: orderCheckRes.status === 403 ? "FORBIDDEN" : "NOT_FOUND" },
+        { status: orderCheckRes.status === 403 || orderCheckRes.status === 404 || orderCheckRes.status === 401 ? orderCheckRes.status : 502 },
+      );
+    }
+  } catch {
+    return NextResponse.json({ error: "UPSTREAM_ERROR" }, { status: 502 });
+  }
+
+  const gwHeaders: Record<string, string> = buildInternalServiceHeaders({
+    Authorization: `Bearer ${accessToken}`,
+  });
+
+  try {
+    const direct = await fetch(`${paymentBase}/order/${orderId}/reconcile-paid`, {
+      method: "POST",
+      cache: "no-store",
+      headers: gwHeaders,
+    });
     if (direct.ok) {
       await syncOrderPaidFromPaymentRecords(orderId, accessToken);
       const json = (await direct.json().catch(() => ({}))) as Record<string, unknown>;

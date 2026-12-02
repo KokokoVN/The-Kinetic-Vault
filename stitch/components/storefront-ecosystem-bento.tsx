@@ -26,7 +26,7 @@ export function StorefrontEcosystemBento() {
           {/* Card 1: Apple Silicon Flagship Studio */}
           <Link
             href="/?q=Apple#san-pham-noi-bat"
-            className="group relative flex flex-col justify-between overflow-hidden rounded-[2.25rem] border border-slate-200/80 dark:border-white/10 bg-gradient-to-br from-slate-900 via-indigo-950 to-zinc-950 p-7 text-white shadow-xl transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:border-indigo-400/50"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-[2.25rem] border border-white/25 bg-gradient-to-br from-slate-900/85 via-indigo-950/80 to-zinc-950/85 backdrop-blur-2xl backdrop-saturate-200 p-7 text-white shadow-[0_26px_65px_-15px_rgba(15,23,42,0.55),inset_0_1.5px_1px_rgba(255,255,255,0.35),inset_0_-1px_2px_rgba(99,102,241,0.35)] transition-all duration-300 hover:-translate-y-2 hover:border-indigo-400/60"
           >
             <div className="pointer-events-none absolute -right-16 -top-16 h-52 w-52 rounded-full bg-indigo-500/25 blur-[60px] group-hover:scale-125 transition-transform duration-500" />
             
@@ -60,7 +60,7 @@ export function StorefrontEcosystemBento() {
           {/* Card 2: Samsung Galaxy AI Experience */}
           <Link
             href="/?q=Samsung#san-pham-noi-bat"
-            className="group relative flex flex-col justify-between overflow-hidden rounded-[2.25rem] border border-cyan-500/30 bg-gradient-to-br from-cyan-950/90 via-slate-900 to-zinc-950 p-7 text-white shadow-xl transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:border-cyan-400/50"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-[2.25rem] border border-cyan-400/35 bg-gradient-to-br from-cyan-950/80 via-slate-900/80 to-zinc-950/85 backdrop-blur-2xl backdrop-saturate-200 p-7 text-white shadow-[0_26px_65px_-15px_rgba(8,145,178,0.42),inset_0_1.5px_1px_rgba(255,255,255,0.35),inset_0_-1px_2px_rgba(34,211,238,0.35)] transition-all duration-300 hover:-translate-y-2 hover:border-cyan-300/65"
           >
             <div className="pointer-events-none absolute -right-16 -top-16 h-52 w-52 rounded-full bg-cyan-400/25 blur-[60px] group-hover:scale-125 transition-transform duration-500" />
             
@@ -94,7 +94,7 @@ export function StorefrontEcosystemBento() {
           {/* Card 3: Cyber Gaming & High-Res Audio */}
           <Link
             href="/?q=Gaming#san-pham-noi-bat"
-            className="group relative flex flex-col justify-between overflow-hidden rounded-[2.25rem] border border-rose-500/30 bg-gradient-to-br from-rose-950/80 via-purple-950/60 to-zinc-950 p-7 text-white shadow-xl transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:border-rose-400/50"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-[2.25rem] border border-rose-400/35 bg-gradient-to-br from-rose-950/75 via-purple-950/65 to-zinc-950/85 backdrop-blur-2xl backdrop-saturate-200 p-7 text-white shadow-[0_26px_65px_-15px_rgba(190,18,60,0.38),inset_0_1.5px_1px_rgba(255,255,255,0.35),inset_0_-1px_2px_rgba(244,63,94,0.35)] transition-all duration-300 hover:-translate-y-2 hover:border-rose-300/65"
           >
             <div className="pointer-events-none absolute -right-16 -top-16 h-52 w-52 rounded-full bg-rose-500/25 blur-[60px] group-hover:scale-125 transition-transform duration-500" />
             

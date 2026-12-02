@@ -24,7 +24,7 @@ export function getResolvedApiRoot(): string {
 /**
  * URL POST cho tư vấn chatbot (server-side).
  * Mặc định: gateway /api/chatbot/chat.
- * Nếu chưa bật gateway: đặt CHATBOT_SERVICE_URL=http://127.0.0.1:8816/chat trong .env.local
+ * Nếu chưa bật gateway: đặt CHATBOT_SERVICE_URL=http://127.0.0.1:8826/chat trong .env.local
  */
 export function getChatbotServicePostUrl(): string {
   const direct = process.env.CHATBOT_SERVICE_URL?.trim();

@@ -4,6 +4,7 @@ import { useActionState, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { requestOtpAction } from "@/app/actions/auth";
 import { FloatingNotice } from "@/components/floating-notice";
+import { buildClientDeviceFingerprint } from "@/lib/auth-fingerprint";
 
 type Props = {
   action: (state: any, formData: FormData) => Promise<any>;
@@ -40,14 +41,7 @@ export function LoginLiveForm({ action, submitLabel = "Đăng Nhập Vào Hệ T
   const [otpError, setOtpError] = useState("");
   const [otpCode, setOtpCode] = useState("");
 
-  const deviceFingerprint = useMemo(() => {
-    if (typeof window === "undefined" || !identity.trim()) return "";
-    try {
-      return window.btoa(identity.trim()).replace(/=+$/g, "").slice(0, 32);
-    } catch {
-      return "";
-    }
-  }, [identity]);
+  const deviceFingerprint = useMemo(() => buildClientDeviceFingerprint(identity), [identity]);
 
   useEffect(() => {
     const id = identity.trim();
@@ -119,7 +113,7 @@ export function LoginLiveForm({ action, submitLabel = "Đăng Nhập Vào Hệ T
       <input type="hidden" name="deviceFingerprint" value={deviceFingerprint} />
 
       {/* Mode Switcher Tabs */}
-      <div className="relative flex rounded-2xl bg-slate-950/80 p-1.5 border border-slate-800/80 mb-6">
+      <div className="relative flex rounded-2xl liquid-glass-pill p-1.5 mb-6">
         <button
           type="button"
           onClick={() => setLoginMode("password")}
@@ -144,7 +138,7 @@ export function LoginLiveForm({ action, submitLabel = "Đăng Nhập Vào Hệ T
           Mã OTP
         </button>
         <div
-          className={`absolute top-1.5 bottom-1.5 w-[calc(50%-6px)] rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 transition-all duration-400 ease-out shadow-md ${
+          className={`pointer-events-none absolute top-1.5 bottom-1.5 w-[calc(50%-6px)] rounded-xl liquid-glass-btn-primary transition-all duration-300 ease-out ${
             loginMode === "password" ? "left-1.5" : "left-[calc(50%+3px)]"
           }`}
         />
@@ -162,7 +156,7 @@ export function LoginLiveForm({ action, submitLabel = "Đăng Nhập Vào Hệ T
           <input
             id="identity"
             name="username"
-            className="w-full rounded-2xl bg-slate-950/70 border border-slate-700/80 py-3.5 pl-14 pr-28 text-sm font-medium text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-4 focus:ring-cyan-500/10 transition-all"
+            className="w-full rounded-2xl liquid-glass-input py-3.5 pl-14 pr-28 text-sm font-medium text-white placeholder-slate-500 outline-none transition-all"
             placeholder={loginMode === "otp" ? "nhap.email@gmail.com" : "Nhập username hoặc email"}
             type="text"
             required
@@ -213,7 +207,7 @@ export function LoginLiveForm({ action, submitLabel = "Đăng Nhập Vào Hệ T
                 id="password"
                 name="password"
                 type={showPassword ? "text" : "password"}
-                className="w-full rounded-2xl bg-slate-950/70 border border-slate-700/80 py-3.5 pl-14 pr-12 text-sm font-medium text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-4 focus:ring-cyan-500/10 transition-all"
+                className="w-full rounded-2xl liquid-glass-input py-3.5 pl-14 pr-12 text-sm font-medium text-white placeholder-slate-500 outline-none transition-all"
                 placeholder="Nhập mật khẩu của bạn"
                 required
                 value={password}
@@ -241,7 +235,7 @@ export function LoginLiveForm({ action, submitLabel = "Đăng Nhập Vào Hệ T
 
       {/* OTP Mode Block */}
       {loginMode === "otp" && (
-        <div className="animate-in fade-in slide-in-from-bottom-2 duration-300 space-y-4 rounded-2xl border border-blue-900/60 bg-blue-950/20 p-5">
+        <div className="animate-in fade-in slide-in-from-bottom-2 duration-300 space-y-4 rounded-2xl liquid-glass-card p-5">
           {!otpSent ? (
             <div className="text-center space-y-4">
               <p className="text-xs text-slate-300">
@@ -261,7 +255,7 @@ export function LoginLiveForm({ action, submitLabel = "Đăng Nhập Vào Hệ T
                     setOtpError(res.error || "Không thể gửi mã OTP.");
                   }
                 }}
-                className="w-full rounded-xl bg-blue-600 hover:bg-blue-500 py-3 text-sm font-bold text-white shadow-lg shadow-blue-600/30 transition-all disabled:opacity-50 disabled:shadow-none flex items-center justify-center gap-2"
+                className="w-full rounded-xl liquid-glass-btn-primary py-3 text-sm font-bold text-white transition-all disabled:opacity-50 disabled:shadow-none flex items-center justify-center gap-2"
               >
                 {sendingOtp ? (
                   <>
@@ -291,7 +285,7 @@ export function LoginLiveForm({ action, submitLabel = "Đăng Nhập Vào Hệ T
                   maxLength={8}
                   value={otpCode}
                   onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ""))}
-                  className="w-full rounded-2xl bg-slate-950 border-2 border-blue-500 py-3 text-center text-2xl font-black tracking-[0.4em] text-cyan-300 outline-none focus:ring-4 focus:ring-blue-500/20"
+                  className="w-full rounded-2xl liquid-glass-input py-3 text-center text-2xl font-black tracking-[0.4em] text-cyan-300 outline-none"
                   placeholder="00000000"
                 />
               </div>
@@ -323,7 +317,7 @@ export function LoginLiveForm({ action, submitLabel = "Đăng Nhập Vào Hệ T
       <button
         type="submit"
         disabled={(loginMode === "otp" && !otpSent) || isPending}
-        className="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 py-4 font-black text-sm text-white shadow-xl shadow-blue-600/25 transition-all hover:scale-[1.01] hover:shadow-blue-500/40 active:scale-[0.99] disabled:opacity-50 disabled:scale-100 disabled:shadow-none mt-4"
+        className="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-2xl liquid-glass-btn-primary py-4 font-black text-sm text-white transition-all hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 disabled:scale-100 disabled:shadow-none mt-4"
       >
         {isPending ? (
           <>

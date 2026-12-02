@@ -96,7 +96,8 @@ export function FloatingNotice({ message, variant = "info", title, duration = 45
         visible ? "translate-y-0 opacity-100 scale-100" : "-translate-y-4 opacity-0 scale-95"
       }`}
     >
-      <div className={`relative overflow-hidden rounded-2xl border p-4 bg-zinc-950/95 backdrop-blur-2xl shadow-[0_25px_70px_-15px_rgba(0,0,0,0.95)] ${styleConfig.border}`}>
+      <div className={`dark relative overflow-hidden rounded-[1.75rem] liquid-glass-ultra p-4 ${styleConfig.border}`}>
+        <div className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/70 to-transparent" />
         <div className="flex items-start gap-3.5">
           <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border shadow-inner ${styleConfig.iconColor}`}>
             <span className="material-symbols-outlined text-[22px]">{styleConfig.icon}</span>

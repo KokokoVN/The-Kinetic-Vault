@@ -71,7 +71,7 @@ export default async function ComparePage({
 
   return (
     <StorefrontLayout isLoggedIn={isLoggedIn} username={username} activeMenu="products">
-      <div className="relative min-h-screen overflow-hidden bg-slate-50/50 dark:bg-[#060813] text-slate-900 dark:text-slate-100 transition-colors duration-500">
+      <div className="relative min-h-screen overflow-hidden bg-transparent text-slate-900 dark:text-slate-100 transition-colors duration-500">
         {/* Ambient background glows */}
         <div className="pointer-events-none absolute -top-40 left-1/3 h-[500px] w-[500px] rounded-full bg-indigo-500/10 dark:bg-indigo-500/5 blur-[130px]" />
         <div className="pointer-events-none absolute top-1/2 -right-40 h-[600px] w-[600px] rounded-full bg-purple-500/10 dark:bg-purple-500/5 blur-[150px]" />

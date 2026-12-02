@@ -15,7 +15,10 @@ export async function GET() {
 export async function PUT(req: NextRequest) {
   const session = await getAdminSession();
   if (!session.token) {
-    return NextResponse.json({ message: "Chưa đăng nhập hoặc không có quyền Admin" }, { status: 401 });
+    return NextResponse.json({ message: "Chưa đăng nhập" }, { status: 401 });
+  }
+  if (!session.canMutateCatalog) {
+    return NextResponse.json({ message: "Không có quyền Admin" }, { status: 403 });
   }
 
   try {
@@ -23,7 +26,7 @@ export async function PUT(req: NextRequest) {
     const updated = await updateStoreContact(body, {
       accessToken: session.token,
       username: session.username,
-      role: "ROLE_ADMIN",
+      role: session.role ?? undefined,
     });
     return NextResponse.json(updated);
   } catch (err: any) {

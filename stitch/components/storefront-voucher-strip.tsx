@@ -33,8 +33,9 @@ export function StorefrontVoucherStrip({ vouchers }: { vouchers: Voucher[] }) {
   return (
     <section className="relative z-10 px-4 sm:px-6 lg:px-8 py-8 my-4">
       <div className="mx-auto max-w-screen-2xl">
-        {/* Container with flagship glass styling */}
-        <div className="relative overflow-hidden rounded-[2.5rem] border border-indigo-200/60 dark:border-indigo-500/20 bg-gradient-to-r from-indigo-50/80 via-white to-cyan-50/80 dark:from-indigo-950/40 dark:via-zinc-950/80 dark:to-cyan-950/30 p-6 sm:p-8 backdrop-blur-2xl shadow-xl">
+        {/* Container with Liquid Glass Ultra styling */}
+        <div className="liquid-glass-ultra relative overflow-hidden rounded-[2.5rem] p-6 sm:p-8">
+          <div className="pointer-events-none absolute inset-x-10 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/95 dark:via-white/50 to-transparent" />
           
           {/* Ambient decorative blurs */}
           <div className="pointer-events-none absolute -left-10 -top-10 h-48 w-48 rounded-full bg-indigo-500/15 blur-[60px]" />
@@ -77,7 +78,7 @@ export function StorefrontVoucherStrip({ vouchers }: { vouchers: Voucher[] }) {
                 return (
                   <div
                     key={v.id ?? v.code}
-                    className="group relative flex w-[280px] sm:w-[320px] flex-col justify-between overflow-hidden rounded-[1.75rem] border border-slate-200/80 dark:border-white/10 bg-white/95 dark:bg-zinc-900/90 p-4 sm:p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-indigo-400/50 dark:hover:border-cyan-400/50 backdrop-blur-xl"
+                    className="liquid-glass-card group relative flex w-[280px] sm:w-[320px] flex-col justify-between overflow-hidden rounded-[1.75rem] p-4 sm:p-5 hover:-translate-y-1.5"
                   >
                     {/* Top ticket accent */}
                     <div className="flex items-start justify-between gap-2 mb-2">
@@ -107,10 +108,10 @@ export function StorefrontVoucherStrip({ vouchers }: { vouchers: Voucher[] }) {
                     <button
                       type="button"
                       onClick={() => handleCopy(v.code)}
-                      className={`inline-flex w-full items-center justify-center gap-1.5 rounded-xl py-2 px-3 text-xs font-black uppercase tracking-wider transition-all duration-200 ${
+                      className={`relative z-10 inline-flex w-full items-center justify-center gap-1.5 rounded-xl py-2 px-3 text-xs font-black uppercase tracking-wider transition-all duration-200 ${
                         isCopied
                           ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/30"
-                          : "bg-slate-100 dark:bg-white/10 text-slate-800 dark:text-white hover:bg-gradient-to-r hover:from-indigo-600 hover:to-cyan-500 hover:text-white hover:shadow-md hover:shadow-indigo-500/20 active:scale-95"
+                          : "liquid-glass-btn text-slate-800 dark:text-white hover:!bg-gradient-to-r hover:!from-indigo-600 hover:!to-cyan-500 hover:!text-white active:scale-95"
                       }`}
                     >
                       <span className="material-symbols-outlined text-sm">

@@ -1,5 +1,8 @@
 # stop-all-hidden.ps1
-# Tat toan bo he thong Microservices va Frontend an toan
+# Tat toan bo he thong Microservices va Frontend an toan (khong anh huong IDE / tien trinh khac)
+
+$root = $PSScriptRoot
+if (-not $root) { $root = (Get-Location).Path }
 
 Write-Host "==========================================================" -ForegroundColor Cyan
 Write-Host "  DANG TAT TOAN BO HE THONG MICROSERVICES VA FRONTEND... " -ForegroundColor Cyan
@@ -23,14 +26,32 @@ foreach ($port in $targetPorts) {
     }
 }
 
-# 2. Tat process Java cua project (khong dong den IDE Java Language Server)
+# 2. Tat process Java thuoc thu muc project (dang boot dở chua kip bind port, khong dong den IDE)
 try {
-    Get-Process java -ErrorAction SilentlyContinue | Where-Object {
-        $_.Path -like "*jdk*" -or $_.CommandLine -like "*eureka*" -or $_.CommandLine -like "*service*"
-    } | Stop-Process -Force -ErrorAction SilentlyContinue
+    Get-CimInstance Win32_Process -Filter "Name = 'java.exe'" -ErrorAction SilentlyContinue | Where-Object {
+        $_.CommandLine -and (
+            $_.CommandLine -like "*$root*" -or
+            $_.CommandLine -like "*0.0.1-SNAPSHOT.jar*"
+        )
+    } | ForEach-Object {
+        Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue
+    }
 } catch {}
 
-# 3. Dong cac cua so cmd/powershell co tieu de cua project neu co
+# 3. Tat process Node.js thuoc project (stitch Next.js hoac port80-redirector.js, khong tat Node cua IDE/he thong)
+try {
+    Get-CimInstance Win32_Process -Filter "Name = 'node.exe'" -ErrorAction SilentlyContinue | Where-Object {
+        $_.CommandLine -and (
+            $_.CommandLine -like "*$root*" -or
+            $_.CommandLine -like "*port80-redirector.js*" -or
+            $_.CommandLine -like "*next\dist\bin\next*"
+        )
+    } | ForEach-Object {
+        Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue
+    }
+} catch {}
+
+# 4. Dong cac cua so cmd/powershell co tieu de cua project neu co
 Get-Process cmd, powershell -ErrorAction SilentlyContinue | Where-Object {
     $_.MainWindowTitle -like "*Eureka*" -or
     $_.MainWindowTitle -like "*Service*" -or
@@ -40,11 +61,6 @@ Get-Process cmd, powershell -ErrorAction SilentlyContinue | Where-Object {
 } | ForEach-Object {
     Stop-Process -Id $_.Id -Force -ErrorAction SilentlyContinue
 }
-
-# 4. Dong port80-redirector process neu con chay
-try {
-    Get-Process node -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
-} catch {}
 
 Write-Host "==========================================================" -ForegroundColor Green
 Write-Host "  DA TAT TOAN BO HE THONG THANH CONG!                    " -ForegroundColor Green

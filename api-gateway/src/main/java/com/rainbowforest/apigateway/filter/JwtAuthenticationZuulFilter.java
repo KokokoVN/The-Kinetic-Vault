@@ -47,6 +47,9 @@ public class JwtAuthenticationZuulFilter extends ZuulFilter {
     @Autowired
     private JwtGatewayProperties jwtProperties;
 
+    @org.springframework.beans.factory.annotation.Value("${internal.service.secret:}")
+    private String internalSecret;
+
     private String effectiveKey;
 
     @PostConstruct
@@ -88,24 +91,40 @@ public class JwtAuthenticationZuulFilter extends ZuulFilter {
             return false;
         }
         String uri = req.getRequestURI();
-        if (!StringUtils.hasText(uri) || !StringUtils.hasText(jwtProperties.getSecret())) {
+        return StringUtils.hasText(uri) && StringUtils.hasText(jwtProperties.getSecret());
+    }
+
+    private static final java.util.regex.Pattern STRICT_ADMIN_PATTERN =
+            java.util.regex.Pattern.compile("(^|/)(admin|role)(/|$)");
+
+    private boolean isStrictAdminUri(String uri) {
+        if (!StringUtils.hasText(uri)) {
             return false;
         }
-
-        // Bất kỳ endpoint quản trị nào (/admin/** hoặc /carts/admin/** hoặc đổi role) KHÔNG ĐƯỢC PHÉP public
-        // Ngoại trừ các endpoint phục vụ media, hình ảnh sản phẩm công khai (/images/, /logos/, /file/)
         boolean isStaticMedia = uri.contains("/images/") || uri.contains("/logos/") || uri.contains("/file/");
-        if (!isStaticMedia && (uri.contains("/admin") || uri.endsWith("/admin") || uri.endsWith("/role") || uri.contains("/role/"))) {
-            return true;
-        }
+        return !isStaticMedia && STRICT_ADMIN_PATTERN.matcher(uri).find();
+    }
 
+    private boolean isPublicUri(String uri) {
+        if (isStrictAdminUri(uri)) {
+            return false;
+        }
         List<String> publicPatterns = jwtProperties.publicPathPatterns();
         for (String pattern : publicPatterns) {
             if (matchesPublicPath(pattern, uri)) {
-                return false;
+                return true;
             }
         }
-        return true;
+        return false;
+    }
+
+    private void clearSpoofedIdentityHeaders(RequestContext ctx) {
+        ctx.addZuulRequestHeader("X-User-Id", "");
+        ctx.addZuulRequestHeader("userId", "");
+        ctx.addZuulRequestHeader("X-Username", "");
+        ctx.addZuulRequestHeader("X-User-Name", "");
+        ctx.addZuulRequestHeader("X-User-Role", "");
+        ctx.addZuulRequestHeader("X-User-Roles", "");
     }
 
     @Override
@@ -118,12 +137,34 @@ public class JwtAuthenticationZuulFilter extends ZuulFilter {
         if (req == null) {
             return null;
         }
+        String reqInternalSecret = req.getHeader("X-Internal-Secret");
+        if (StringUtils.hasText(internalSecret) && StringUtils.hasText(reqInternalSecret)
+                && MessageDigest.isEqual(
+                        internalSecret.getBytes(StandardCharsets.UTF_8),
+                        reqInternalSecret.getBytes(StandardCharsets.UTF_8))) {
+            ctx.addZuulRequestHeader("X-User-Role", "ROLE_ADMIN");
+            ctx.addZuulRequestHeader("X-User-Roles", "ROLE_ADMIN");
+            return null;
+        }
+
+        // Luôn xóa các header định danh từ client bên ngoài để chống giả mạo X-User-Role / X-User-Id
+        clearSpoofedIdentityHeaders(ctx);
+
+        String uri = req.getRequestURI();
+        boolean publicRoute = isPublicUri(uri);
+
         String header = req.getHeader("Authorization");
         if (!StringUtils.hasText(header) || !header.startsWith("Bearer ")) {
+            if (publicRoute) {
+                return null;
+            }
             return unauthorized(ctx, "Thiếu hoặc sai định dạng Authorization (Bearer token)");
         }
         String token = header.substring(7).trim();
         if (!StringUtils.hasText(token) || token.length() > 4096) {
+            if (publicRoute) {
+                return null;
+            }
             return unauthorized(ctx, "Token rỗng hoặc quá dài");
         }
         try {
@@ -135,10 +176,13 @@ public class JwtAuthenticationZuulFilter extends ZuulFilter {
             // Validate token type nghiêm ngặt (chống refresh-token replay).
             Object typ = claims.get("typ");
             if (typ == null) {
-                return unauthorized(ctx, "Token thiếu claim 'typ'");
+                return publicRoute ? null : unauthorized(ctx, "Token thiếu claim 'typ'");
             }
             String typValue = String.valueOf(typ);
             if (!"access".equalsIgnoreCase(typValue)) {
+                if (publicRoute) {
+                    return null;
+                }
                 if ("refresh".equalsIgnoreCase(typValue)) {
                     return unauthorized(ctx, "Refresh token không dùng được cho API này; dùng access token");
                 }
@@ -148,13 +192,14 @@ public class JwtAuthenticationZuulFilter extends ZuulFilter {
             // Bắt buộc có user id.
             Object uid = claims.get("uid");
             if (uid == null) {
-                return unauthorized(ctx, "Token thiếu claim 'uid'");
+                return publicRoute ? null : unauthorized(ctx, "Token thiếu claim 'uid'");
             }
             ctx.addZuulRequestHeader("X-User-Id", uid.toString());
 
             String subject = claims.getSubject();
             if (StringUtils.hasText(subject)) {
                 ctx.addZuulRequestHeader("X-Username", subject);
+                ctx.addZuulRequestHeader("X-User-Name", subject);
             }
             Object role = claims.get("role");
             if (role != null) {
@@ -163,8 +208,7 @@ public class JwtAuthenticationZuulFilter extends ZuulFilter {
             }
 
             // Phân quyền: /admin/**, /carts/admin/** và thay đổi vai trò (role) chỉ dành cho role ADMIN.
-            String uri = req.getRequestURI();
-            if (uri != null && (uri.contains("/admin") || uri.endsWith("/admin") || uri.endsWith("/role") || uri.contains("/role/"))) {
+            if (isStrictAdminUri(uri)) {
                 String roleStr = role != null ? role.toString().toUpperCase() : "";
                 if (!roleStr.contains("ADMIN")) {
                     return forbidden(ctx, "Người dùng không đủ quyền truy cập tài nguyên quản trị");
@@ -172,19 +216,19 @@ public class JwtAuthenticationZuulFilter extends ZuulFilter {
             }
         } catch (ExpiredJwtException e) {
             log.debug("JWT expired: {}", e.toString());
-            return unauthorized(ctx, "Token đã hết hạn");
+            return publicRoute ? null : unauthorized(ctx, "Token đã hết hạn");
         } catch (MissingClaimException e) {
             log.debug("JWT missing claim: {}", e.toString());
-            return unauthorized(ctx, "Token thiếu claim bắt buộc");
+            return publicRoute ? null : unauthorized(ctx, "Token thiếu claim bắt buộc");
         } catch (SignatureException e) {
             log.debug("JWT signature invalid: {}", e.toString());
-            return unauthorized(ctx, "Chữ ký token không hợp lệ");
+            return publicRoute ? null : unauthorized(ctx, "Chữ ký token không hợp lệ");
         } catch (JwtException e) {
             log.debug("JWT invalid: {}", e.toString());
-            return unauthorized(ctx, "Token không hợp lệ");
+            return publicRoute ? null : unauthorized(ctx, "Token không hợp lệ");
         } catch (IllegalArgumentException e) {
             log.debug("JWT illegal arg: {}", e.toString());
-            return unauthorized(ctx, "Token không hợp lệ");
+            return publicRoute ? null : unauthorized(ctx, "Token không hợp lệ");
         }
         return null;
     }

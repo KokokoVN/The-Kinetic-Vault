@@ -71,12 +71,12 @@ public class UserServiceImpl implements UserService {
                     });
 
     public UserServiceImpl() {
-        // Configure RestTemplate - 5s connect, 10s read.
+        // Configure RestTemplate - 5s connect, 20s read (chạy nền trên asyncExecutor).
         this.restTemplate = new RestTemplate();
         this.restTemplate.setRequestFactory(
                 new org.springframework.http.client.SimpleClientHttpRequestFactory() {{
                     setConnectTimeout(5000);
-                    setReadTimeout(10000);
+                    setReadTimeout(20000);
                 }});
     }
 
@@ -697,21 +697,20 @@ public class UserServiceImpl implements UserService {
         if (fp.isEmpty()) {
             return;
         }
+        long ttlMinutes = Math.max(5, loginDeviceTokenExpireMinutes);
         Optional<UserLoginDeviceApprovalToken> existing
                 = userLoginDeviceApprovalTokenRepository.findTop1ByUser_IdAndDeviceFingerprintAndUsedAtIsNullOrderByIdDesc(user.getId(), fp);
         if (existing.isPresent()) {
             UserLoginDeviceApprovalToken old = existing.get();
-            if (old.getExpiresAt() != null && old.getExpiresAt().isAfter(LocalDateTime.now())) {
-                old.setOtpCode(generateSecureOtp(8));
-                old.setDeviceLabel(deviceLabel != null ? deviceLabel.trim() : null);
+            LocalDateTime recentCutoff = LocalDateTime.now().plusMinutes(ttlMinutes).minusSeconds(30);
+            if (old.getExpiresAt() != null && old.getExpiresAt().isAfter(recentCutoff)) {
+                // Giữ nguyên OTP vừa cấp trong 30 giây gần nhất để tránh click đúp làm hỏng OTP đang gửi tới Gmail.
+                old.setDeviceLabel(deviceLabel != null ? deviceLabel.trim() : old.getDeviceLabel());
                 old.setIpAddress(trimToNull(ipAddress));
                 old.setLocationLabel(trimToNull(location));
                 old.setTimezoneLabel(trimToNull(timeZone));
                 old.setLocaleLabel(trimToNull(locale));
-                old.setToken(UUID.randomUUID().toString().replace("-", "") + UUID.randomUUID().toString().replace("-", ""));
-                old.setExpiresAt(LocalDateTime.now().plusMinutes(Math.max(5, loginDeviceTokenExpireMinutes)));
                 userLoginDeviceApprovalTokenRepository.save(old);
-                sendLoginDeviceApprovalEmail(user, old);
                 return;
             }
         }
@@ -725,9 +724,24 @@ public class UserServiceImpl implements UserService {
         approvalToken.setTimezoneLabel(trimToNull(timeZone));
         approvalToken.setLocaleLabel(trimToNull(locale));
         approvalToken.setToken(UUID.randomUUID().toString().replace("-", "") + UUID.randomUUID().toString().replace("-", ""));
-        approvalToken.setExpiresAt(LocalDateTime.now().plusMinutes(Math.max(5, loginDeviceTokenExpireMinutes)));
+        approvalToken.setExpiresAt(LocalDateTime.now().plusMinutes(ttlMinutes));
         userLoginDeviceApprovalTokenRepository.save(approvalToken);
         sendLoginDeviceApprovalEmail(user, approvalToken);
+    }
+
+    private void invalidatePendingLoginTokens(Long userId) {
+        if (userId == null) {
+            return;
+        }
+        List<UserLoginDeviceApprovalToken> unused = userLoginDeviceApprovalTokenRepository.findAllByUser_IdAndUsedAtIsNull(userId);
+        if (unused == null || unused.isEmpty()) {
+            return;
+        }
+        LocalDateTime now = LocalDateTime.now();
+        for (UserLoginDeviceApprovalToken t : unused) {
+            t.setUsedAt(now);
+        }
+        userLoginDeviceApprovalTokenRepository.saveAll(unused);
     }
 
     @Override
@@ -758,8 +772,7 @@ public class UserServiceImpl implements UserService {
                 approvalToken.getLocationLabel(),
                 approvalToken.getTimezoneLabel(),
                 approvalToken.getLocaleLabel());
-        approvalToken.setUsedAt(LocalDateTime.now());
-        userLoginDeviceApprovalTokenRepository.save(approvalToken);
+        invalidatePendingLoginTokens(user.getId());
         return user;
     }
 
@@ -797,8 +810,7 @@ public class UserServiceImpl implements UserService {
                 approvalToken.getLocationLabel(),
                 approvalToken.getTimezoneLabel(),
                 approvalToken.getLocaleLabel());
-        approvalToken.setUsedAt(LocalDateTime.now());
-        userLoginDeviceApprovalTokenRepository.save(approvalToken);
+        invalidatePendingLoginTokens(user.getId());
         user.setLastLoginAt(LocalDateTime.now());
         user.setLastLoginIp(approvalToken.getIpAddress());
         user.setLastLoginDeviceFingerprint(approvalToken.getDeviceFingerprint());
@@ -809,22 +821,58 @@ public class UserServiceImpl implements UserService {
     @Override
     public String resendLoginOtp(String identity, String deviceFingerprint) {
         User user = findUserByIdentity(identity);
-        if (user == null || user.getId() == null || !user.isActivated() || deviceFingerprint == null || deviceFingerprint.trim().isEmpty()) {
+        if (user == null || user.getId() == null || !user.isActivated()
+                || user.getEmail() == null || user.getEmail().trim().isEmpty()
+                || deviceFingerprint == null || deviceFingerprint.trim().isEmpty()) {
             return null;
         }
+        String fp = deviceFingerprint.trim();
+        long ttlMinutes = Math.max(5, loginDeviceTokenExpireMinutes);
         Optional<UserLoginDeviceApprovalToken> existing
                 = userLoginDeviceApprovalTokenRepository.findTop1ByUser_IdAndDeviceFingerprintAndUsedAtIsNullOrderByIdDesc(
-                        user.getId(), deviceFingerprint.trim());
-        if (!existing.isPresent()) {
-            return null;
+                        user.getId(), fp);
+        if (existing.isPresent()) {
+            UserLoginDeviceApprovalToken prev = existing.get();
+            LocalDateTime cooldownCutoff = LocalDateTime.now().plusMinutes(ttlMinutes).minusSeconds(15);
+            if (prev.getExpiresAt() != null && prev.getExpiresAt().isAfter(cooldownCutoff)) {
+                return "OTP_SENT";
+            }
         }
-        UserLoginDeviceApprovalToken token = existing.get();
+        UserLoginDeviceApprovalToken token = new UserLoginDeviceApprovalToken();
+        token.setUser(user);
+        token.setDeviceFingerprint(fp);
+        if (existing.isPresent()) {
+            UserLoginDeviceApprovalToken prev = existing.get();
+            token.setDeviceLabel(prev.getDeviceLabel());
+            token.setIpAddress(prev.getIpAddress());
+            token.setLocationLabel(prev.getLocationLabel());
+            token.setTimezoneLabel(prev.getTimezoneLabel());
+            token.setLocaleLabel(prev.getLocaleLabel());
+        }
         token.setOtpCode(generateSecureOtp(8));
         token.setToken(UUID.randomUUID().toString().replace("-", "") + UUID.randomUUID().toString().replace("-", ""));
-        token.setExpiresAt(LocalDateTime.now().plusMinutes(Math.max(5, loginDeviceTokenExpireMinutes)));
+        token.setExpiresAt(LocalDateTime.now().plusMinutes(ttlMinutes));
         userLoginDeviceApprovalTokenRepository.save(token);
         sendLoginDeviceApprovalEmail(user, token);
         return "OTP_SENT";
+    }
+
+    @Override
+    public void complete2faLogin(User user, String deviceFingerprint, String ipAddress) {
+        if (user == null || user.getId() == null) {
+            return;
+        }
+        String fp = deviceFingerprint != null ? deviceFingerprint.trim() : "";
+        if (!fp.isEmpty()) {
+            markLoginDeviceSeen(user, fp, null, trimToNull(ipAddress), null, null, null);
+            user.setLastLoginDeviceFingerprint(fp);
+        }
+        invalidatePendingLoginTokens(user.getId());
+        user.setLastLoginAt(LocalDateTime.now());
+        if (ipAddress != null && !ipAddress.trim().isEmpty()) {
+            user.setLastLoginIp(ipAddress.trim());
+        }
+        userRepository.save(user);
     }
 
     @Override
@@ -1376,6 +1424,7 @@ public class UserServiceImpl implements UserService {
         if (sendUrl.isEmpty()) {
             return;
         }
+        String recipient = recipientEmail.trim().toLowerCase(java.util.Locale.ROOT);
         String username = user != null && user.getUserName() != null ? user.getUserName() : "ban";
         String htmlBody
                 = "<p style=\"margin:0 0 16px 0;font-size:15px;line-height:1.6;\">Xin chào <strong>" + escapeHtml(username) + "</strong>,</p>"
@@ -1384,21 +1433,7 @@ public class UserServiceImpl implements UserService {
                 + "  <span style=\"display:inline-block;background:#f1f5f9;border:1px solid #e2e8f0;color:#0f172a;font-size:32px;font-weight:900;letter-spacing:12px;padding:16px 24px;border-radius:16px;\">" + escapeHtml(otp) + "</span>"
                 + "</div>"
                 + "<p style=\"margin:0;font-size:13px;line-height:1.6;color:#64748b;text-align:center;\">Mã này chỉ có hiệu lực trong thời gian ngắn. Nếu không phải bạn, hãy bỏ qua email này.</p>";
-        try {
-            // Sử dụng Jackson để serialize JSON an toàn.
-            java.util.Map<String, Object> payload = new java.util.LinkedHashMap<>();
-            payload.put("channel", "EMAIL");
-            payload.put("recipient", recipientEmail.trim().toLowerCase(java.util.Locale.ROOT));
-            payload.put("subject", "Ma OTP doi Gmail");
-            payload.put("body", htmlBody);
-            payload.put("html", true);
-            String json = objectMapper.writeValueAsString(payload);
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.valueOf("application/json;charset=UTF-8"));
-            restTemplate.postForEntity(sendUrl, new HttpEntity<String>(json, headers), String.class);
-        } catch (Exception e) {
-            log.warn("Failed to send OTP email to {}: {}", recipientEmail, String.valueOf(e.getMessage()));
-        }
+        postNotification("EMAIL", recipient, "Ma OTP doi Gmail", htmlBody, true);
     }
 
     private void sendEmailChangedNotice(String oldEmail, String newEmail, User user) {
@@ -1418,21 +1453,7 @@ public class UserServiceImpl implements UserService {
                 + "  <p style=\"margin:0;font-size:14px;color:#64748b;\">Email mới: <strong style=\"color:#0f172a;\">" + escapeHtml(newEmail) + "</strong></p>"
                 + "</div>"
                 + "<p style=\"margin:0;font-size:13px;line-height:1.6;color:#ef4444;\">Nếu bạn không thực hiện thay đổi này, vui lòng liên hệ admin và đổi mật khẩu ngay lập tức!</p>";
-        try {
-            // Dùng Jackson cho JSON an toàn (tránh escape sai gây JSON injection).
-            java.util.Map<String, Object> payload = new java.util.LinkedHashMap<>();
-            payload.put("channel", "EMAIL");
-            payload.put("recipient", oldEmail.trim().toLowerCase(java.util.Locale.ROOT));
-            payload.put("subject", "Thong bao thay doi Gmail");
-            payload.put("body", htmlBody);
-            payload.put("html", true);
-            String json = objectMapper.writeValueAsString(payload);
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.valueOf("application/json;charset=UTF-8"));
-            restTemplate.postForEntity(sendUrl, new HttpEntity<String>(json, headers), String.class);
-        } catch (Exception e) {
-            log.warn("Failed to send email-changed notice to {}: {}", oldEmail, String.valueOf(e.getMessage()));
-        }
+        postNotification("EMAIL", oldEmail.trim().toLowerCase(java.util.Locale.ROOT), "Thong bao thay doi Gmail", htmlBody, true);
     }
 
     private void sendPasswordChangedNotice(User user, String performedBy) {
@@ -1453,21 +1474,7 @@ public class UserServiceImpl implements UserService {
                 + "  <p style=\"margin:0;font-size:14px;color:#64748b;\">Thực hiện bởi: <strong style=\"color:#0f172a;\">" + escapeHtml(changedBy) + "</strong></p>"
                 + "</div>"
                 + "<p style=\"margin:0;font-size:13px;line-height:1.6;color:#ef4444;\">Nếu bạn không thực hiện thay đổi này, tài khoản của bạn có thể đang gặp rủi ro. Vui lòng liên hệ hỗ trợ ngay lập tức!</p>";
-        try {
-            // Jackson cho JSON an toàn.
-            java.util.Map<String, Object> payload = new java.util.LinkedHashMap<>();
-            payload.put("channel", "EMAIL");
-            payload.put("recipient", recipient);
-            payload.put("subject", "Thong bao thay doi mat khau");
-            payload.put("body", htmlBody);
-            payload.put("html", true);
-            String json = objectMapper.writeValueAsString(payload);
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.valueOf("application/json;charset=UTF-8"));
-            restTemplate.postForEntity(sendUrl, new HttpEntity<String>(json, headers), String.class);
-        } catch (Exception e) {
-            log.warn("Failed to send password-changed notice to {}: {}", recipient, String.valueOf(e.getMessage()));
-        }
+        postNotification("EMAIL", recipient, "Thong bao thay doi mat khau", htmlBody, true);
     }
 
     private static final class PendingRegistration {
@@ -1838,21 +1845,26 @@ public class UserServiceImpl implements UserService {
         if (sendUrl.isEmpty() || recipient == null || recipient.trim().isEmpty()) {
             return;
         }
-        // Sử dụng Jackson để serialize JSON (chống JSON injection / XSS).
-        try {
-            java.util.Map<String, Object> payload = new java.util.LinkedHashMap<>();
-            payload.put("channel", channel);
-            payload.put("recipient", recipient.trim());
-            payload.put("subject", subject != null ? subject : "");
-            payload.put("body", body != null ? body : "");
-            payload.put("html", html);
-            String json = objectMapper.writeValueAsString(payload);
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.valueOf("application/json;charset=UTF-8"));
-            restTemplate.postForEntity(sendUrl, new HttpEntity<String>(json, headers), String.class);
-        } catch (Exception e) {
-            log.warn("Failed to send {} notification to {}: {}", channel, recipient, String.valueOf(e.getMessage()));
-        }
+        final String targetRecipient = recipient.trim();
+        final String safeSubject = subject != null ? subject : "";
+        final String safeBody = body != null ? body : "";
+        asyncExecutor.submit(() -> {
+            // Sử dụng Jackson để serialize JSON (chống JSON injection / XSS).
+            try {
+                java.util.Map<String, Object> payload = new java.util.LinkedHashMap<>();
+                payload.put("channel", channel);
+                payload.put("recipient", targetRecipient);
+                payload.put("subject", safeSubject);
+                payload.put("body", safeBody);
+                payload.put("html", html);
+                String json = objectMapper.writeValueAsString(payload);
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.valueOf("application/json;charset=UTF-8"));
+                restTemplate.postForEntity(sendUrl, new HttpEntity<String>(json, headers), String.class);
+            } catch (Exception e) {
+                log.warn("Failed to send {} notification to {}: {}", channel, targetRecipient, String.valueOf(e.getMessage()));
+            }
+        });
     }
 
     private void sendLoginDeviceApprovalEmail(User user, UserLoginDeviceApprovalToken loginOtp) {

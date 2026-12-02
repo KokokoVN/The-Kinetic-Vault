@@ -18,7 +18,8 @@ public class TelegramAuthController {
 
     @PostMapping("/generate-token")
     public ResponseEntity<?> generateToken(@RequestHeader("X-User-Id") Long userId, @RequestHeader("X-User-Role") String role) {
-        if (!"ROLE_ADMIN".equals(role) && !"ROLE_STAFF".equals(role)) {
+        String upperRole = role != null ? role.trim().toUpperCase() : "";
+        if (!upperRole.contains("ADMIN") && !upperRole.contains("STAFF")) {
             return ResponseEntity.status(403).body("Only Admin and Staff can link Telegram accounts.");
         }
 

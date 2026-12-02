@@ -313,7 +313,7 @@ export function RegisterVerifyClient({ identity, verified }: Props) {
       )}
 
       {/* Thanh trạng thái thời hạn OTP trực quan */}
-      <div className="mb-6 rounded-2xl border border-slate-800/80 bg-slate-950/60 p-3.5 backdrop-blur-md">
+      <div className="mb-6 rounded-2xl liquid-glass-card p-3.5">
         <div className="flex items-center justify-between text-xs">
           <div className="flex items-center gap-1.5 font-bold">
             <span
@@ -388,7 +388,7 @@ export function RegisterVerifyClient({ identity, verified }: Props) {
         <button
           type="submit"
           disabled={!canSubmit || submitState === "submitting"}
-          className="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 py-4 text-sm font-black text-white shadow-xl shadow-blue-600/25 transition-all hover:scale-[1.01] hover:shadow-blue-500/40 active:scale-[0.99] disabled:opacity-50 disabled:scale-100 disabled:shadow-none"
+          className="group relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-2xl liquid-glass-btn-primary py-4 text-sm font-black text-white transition-all hover:scale-[1.01] active:scale-[0.99] disabled:opacity-50 disabled:scale-100 disabled:shadow-none"
         >
           {submitState === "submitting" ? (
             <>
@@ -408,12 +408,12 @@ export function RegisterVerifyClient({ identity, verified }: Props) {
         </button>
       </form>
 
-      <div className="mt-6 flex flex-col items-center justify-center gap-3 pt-4 border-t border-slate-800/80">
+      <div className="mt-6 flex flex-col items-center justify-center gap-3 pt-4 border-t border-white/10">
         <button
           type="button"
           onClick={handleResend}
           disabled={cooldown > 0 || resendState === "sending"}
-          className="rounded-xl border border-slate-700/80 bg-slate-950/60 px-5 py-2.5 text-xs font-bold text-slate-300 transition-all hover:bg-slate-900 hover:text-cyan-400 hover:border-cyan-500/50 disabled:cursor-not-allowed disabled:opacity-50 flex items-center gap-2"
+          className="rounded-xl liquid-glass-btn px-5 py-2.5 text-xs font-bold text-slate-300 transition-all hover:text-cyan-400 disabled:cursor-not-allowed disabled:opacity-50 flex items-center gap-2"
         >
           <span className="material-symbols-outlined text-[16px]">
             {resendState === "sending" ? "sync" : "forward_to_inbox"}

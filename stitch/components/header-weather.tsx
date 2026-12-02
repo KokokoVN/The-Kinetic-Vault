@@ -316,15 +316,15 @@ export function HeaderWeather() {
   const shortCity = weather ? formatCityShort(weather.city) : "Thời tiết";
 
   return (
-    <div className="relative inline-block" ref={dropdownRef}>
+    <div className="relative hidden lg:inline-block" ref={dropdownRef}>
       {/* Header Weather Trigger Button */}
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className={`group flex shrink-0 items-center gap-2 whitespace-nowrap rounded-2xl border px-3.5 py-2 text-xs font-semibold shadow-xs backdrop-blur-xl transition-all duration-300 select-none ${
+        className={`group flex shrink-0 items-center gap-2 whitespace-nowrap rounded-2xl px-3.5 py-2 text-xs font-semibold transition-all duration-300 select-none ${
           isOpen
-            ? "border-sky-500/60 bg-sky-50/70 dark:bg-sky-500/10 text-sky-600 dark:text-sky-300 shadow-[0_0_16px_rgba(14,165,233,0.25)]"
-            : "border-slate-200/80 dark:border-white/10 bg-white/70 dark:bg-white/[0.04] text-slate-700 dark:text-zinc-200 hover:border-sky-500/40 hover:shadow-[0_0_16px_rgba(14,165,233,0.15)]"
+            ? "liquid-glass-pill border-sky-500/60 text-sky-600 dark:text-sky-300 shadow-[0_0_16px_rgba(14,165,233,0.25)]"
+            : "liquid-glass-btn text-slate-700 dark:text-zinc-200"
         }`}
         title="Khí tượng thời gian thực - Bấm xem chi tiết & radar 5 ngày"
       >
@@ -368,7 +368,7 @@ export function HeaderWeather() {
       {/* Weather Forecast Popover Dropdown */}
       {isOpen && (
         <div
-          className="absolute right-0 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 top-full mt-2.5 w-[330px] sm:w-[380px] rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/95 dark:bg-[#0c101d]/95 backdrop-blur-2xl p-4 sm:p-5 shadow-2xl shadow-indigo-950/20 dark:shadow-black/70 z-50 animate-in fade-in zoom-in-95 duration-200"
+          className="absolute right-0 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 top-full mt-2.5 w-[330px] sm:w-[380px] rounded-[2rem] liquid-glass-ultra p-4 sm:p-5 z-50 animate-in fade-in zoom-in-95 duration-200"
           role="dialog"
           aria-label="Chi tiết dự báo thời tiết"
         >

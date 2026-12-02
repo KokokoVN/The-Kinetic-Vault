@@ -49,7 +49,7 @@ export function HeaderDateTime() {
 
   return (
     <div
-      className="hidden xl:inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/70 dark:bg-white/[0.04] px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-zinc-200 shadow-xs backdrop-blur-xl transition-all duration-300 hover:border-emerald-500/50 hover:shadow-[0_0_16px_rgba(16,185,129,0.2)] select-none group"
+      className="hidden 2xl:inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-2xl liquid-glass-pill px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-zinc-200 transition-all duration-300 hover:border-emerald-500/50 hover:shadow-[0_0_16px_rgba(16,185,129,0.2)] select-none group"
       suppressHydrationWarning
       title="Hệ thống thời gian thực chuẩn TKV"
     >

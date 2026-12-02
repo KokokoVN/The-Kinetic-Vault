@@ -11,7 +11,7 @@ const DEFAULT_SLIDES: PromoBanner[] = [
     id: -1,
     title: "iPhone 16 Pro Max - Sẵn Hàng Giao Ngay",
     imageUrl: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=1400&q=80",
-    linkUrl: "/products/1",
+    linkUrl: "/product/1",
     active: true,
     position: 1,
   },
@@ -19,7 +19,7 @@ const DEFAULT_SLIDES: PromoBanner[] = [
     id: -2,
     title: "Galaxy S24 Ultra - Quyền Năng Galaxy AI",
     imageUrl: "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=1400&q=80",
-    linkUrl: "/products/2",
+    linkUrl: "/product/2",
     active: true,
     position: 2,
   },
@@ -27,7 +27,7 @@ const DEFAULT_SLIDES: PromoBanner[] = [
     id: -3,
     title: "MacBook Pro M3 Pro - Trạm Sáng Tạo Di Động",
     imageUrl: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1400&q=80",
-    linkUrl: "/products/3",
+    linkUrl: "/product/3",
     active: true,
     position: 3,
   },
@@ -172,8 +172,9 @@ export function StorefrontHeroBanner({ banners }: { banners: PromoBanner[] }) {
 
   return (
     <div className="mx-auto max-w-screen-2xl mb-8 mt-1">
-      {/* Outer ambient container with flagship glass border */}
-      <div className="relative rounded-[2rem] sm:rounded-[2.5rem] border border-slate-200/80 dark:border-white/10 bg-white/70 dark:bg-zinc-950/70 p-2.5 sm:p-3.5 shadow-xl shadow-slate-200/50 dark:shadow-2xl dark:shadow-black/70 backdrop-blur-2xl transition-colors">
+      {/* Outer ambient container with Liquid Glass Ultra border & specular meniscus */}
+      <div className="liquid-glass-ultra relative rounded-[2rem] sm:rounded-[2.5rem] p-2.5 sm:p-3.5 transition-all">
+        <div className="pointer-events-none absolute inset-x-10 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/95 dark:via-white/50 to-transparent z-20" />
         
         {/* Subtle ambient light halos behind the frame */}
         <div className="pointer-events-none absolute -left-10 -top-10 h-72 w-72 rounded-full bg-indigo-500/15 dark:bg-indigo-600/25 blur-[90px]" />
@@ -289,13 +290,13 @@ export function StorefrontHeroBanner({ banners }: { banners: PromoBanner[] }) {
                       </div>
 
                       {/* Bottom Action CTAs */}
-                      <div className="flex flex-wrap items-center gap-3 pt-2 pb-6 sm:pb-2">
+                      <div className="flex flex-wrap items-center gap-3 pt-2 pb-12 sm:pb-2">
                         <Link
-                          href={banner.linkUrl || "/products"}
-                          className="group/btn inline-flex items-center gap-2.5 rounded-2xl bg-gradient-to-r from-indigo-500 via-indigo-600 to-cyan-500 px-6 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-sm font-black uppercase tracking-wider text-white shadow-xl shadow-indigo-500/30 transition-all hover:scale-105 hover:shadow-cyan-500/40 active:scale-95"
+                          href={(banner.linkUrl || "/products").replace(/^\/products\/(\d+)$/, "/product/$1")}
+                          className="group/btn inline-flex items-center gap-2.5 rounded-2xl liquid-glass-btn-primary px-6 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-sm font-black uppercase tracking-wider text-white transition-all hover:scale-105 active:scale-95"
                         >
-                          <span>Khám Phá Ngay</span>
-                          <span className="material-symbols-outlined text-base transition-transform group-hover/btn:translate-x-1">arrow_forward</span>
+                          <span className="relative z-10">Khám Phá Ngay</span>
+                          <span className="material-symbols-outlined text-base relative z-10 transition-transform group-hover/btn:translate-x-1">arrow_forward</span>
                         </Link>
                         
                         <Link
@@ -342,7 +343,7 @@ export function StorefrontHeroBanner({ banners }: { banners: PromoBanner[] }) {
 
               {/* Modern Progress Pill Indicators */}
               {sliderBanners.length > 1 && (
-                <div className="absolute bottom-4 left-1/2 z-30 flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/15 bg-black/50 px-4 py-2 backdrop-blur-xl shadow-2xl">
+                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 sm:left-auto sm:right-6 sm:translate-x-0 z-30 flex items-center gap-2 rounded-full border border-white/15 bg-black/50 px-4 py-2 backdrop-blur-xl shadow-2xl">
                   {/* Current index readout */}
                   <span className="text-[10px] font-black uppercase tracking-widest text-cyan-300 mr-1 hidden sm:inline">
                     {String(currentIndex + 1).padStart(2, "0")} / {String(sliderBanners.length).padStart(2, "0")}
@@ -393,7 +394,7 @@ export function StorefrontHeroBanner({ banners }: { banners: PromoBanner[] }) {
                 return (
                   <Link
                     key={banner.id ?? index}
-                    href={banner.linkUrl || "/products"}
+                    href={(banner.linkUrl || "/products").replace(/^\/products\/(\d+)$/, "/product/$1")}
                     className="group/side relative flex-1 min-h-[210px] sm:min-h-[235px] flex flex-col justify-between overflow-hidden rounded-[1.5rem] sm:rounded-[2rem] border border-slate-200/80 dark:border-white/10 bg-slate-900 p-5 sm:p-6 text-white shadow-md transition-all duration-300 hover:shadow-2xl hover:border-indigo-500/50 hover:scale-[1.01] active:scale-95"
                   >
                     {/* Background Graphic & Atmosphere */}

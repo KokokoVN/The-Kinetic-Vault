@@ -19,6 +19,7 @@ type CodCartCheckoutRequest = {
   shippingAddress?: string | null;
   phoneNumber?: string | null;
   selectedCartItems?: SelectedCartItem[] | null;
+  voucherCode?: string | null;
 };
 
 function normalizeSelectedItems(raw: unknown): Array<{ productId: number; variantId: number | null; quantity: number; variantLabel: string | null; subTotal: number | null }> {
@@ -78,6 +79,7 @@ export async function POST(req: Request) {
     shippingAddress: typeof body?.shippingAddress === "string" ? body.shippingAddress : null,
     phoneNumber: typeof body?.phoneNumber === "string" ? body.phoneNumber : null,
     selectedCartItems,
+    voucherCode: typeof body?.voucherCode === "string" && body.voucherCode.trim() ? body.voucherCode.trim() : null,
   };
   const base = getResolvedApiRoot();
   const url = `${base}/shop/orders/checkout/cod/cart`;

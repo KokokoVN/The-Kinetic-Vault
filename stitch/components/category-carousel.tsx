@@ -38,10 +38,7 @@ export function CategoryCarousel({ categories }: { categories: BackendCategory[]
   const duplicatedCategories = [...topCategories, ...topCategories, ...topCategories, ...topCategories];
 
   return (
-    <div className="group/carousel relative flex w-full overflow-hidden pb-4 pt-2">
-      {/* Ambient edge fades for smooth entry/exit */}
-      <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-r from-white/90 dark:from-zinc-950/90 to-transparent z-10" />
-      <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-l from-white/90 dark:from-zinc-950/90 to-transparent z-10" />
+    <div className="group/carousel relative flex w-full overflow-hidden pb-4 pt-2 [mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)]">
 
       <style dangerouslySetInnerHTML={{__html: `
         @keyframes categoryMarquee {
@@ -65,7 +62,7 @@ export function CategoryCarousel({ categories }: { categories: BackendCategory[]
             <Link
               key={`${cat.id}-${index}`}
               href={`/?category=${cat.id}`}
-              className="group relative flex min-w-[135px] max-w-[155px] sm:min-w-[155px] sm:max-w-[175px] flex-col items-center justify-center gap-3.5 overflow-hidden rounded-[1.75rem] border border-slate-200/80 dark:border-white/10 bg-white/90 dark:bg-zinc-900/80 p-4 sm:p-5 text-center shadow-xs dark:shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:border-indigo-400/50 dark:hover:border-cyan-400/50 hover:bg-gradient-to-b hover:from-white hover:to-indigo-50/40 dark:hover:from-zinc-900 dark:hover:to-cyan-950/20 hover:shadow-xl hover:shadow-indigo-500/10 backdrop-blur-xl"
+              className="liquid-glass-card group relative flex min-w-[135px] max-w-[155px] sm:min-w-[155px] sm:max-w-[175px] flex-col items-center justify-center gap-3.5 overflow-hidden rounded-[1.75rem] p-4 sm:p-5 text-center hover:-translate-y-1.5"
             >
               {cat.imageUrl ? (
                 <div className="relative flex h-14 w-14 overflow-hidden rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white shadow-xs transition-all duration-300 group-hover:shadow-md group-hover:scale-110">

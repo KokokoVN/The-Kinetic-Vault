@@ -25,7 +25,7 @@ export function StorefrontBrandMarquee() {
       <div className="mx-auto max-w-screen-2xl">
         {/* Section title */}
         <div className="mb-6 flex flex-col items-center justify-center gap-1.5 text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 dark:bg-white/5 px-3.5 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/10">
+          <span className="inline-flex items-center gap-1.5 rounded-full liquid-glass-pill px-3.5 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-slate-700 dark:text-slate-300">
             <span className="material-symbols-outlined text-xs">verified</span>
             Đối Tác Chính Hãng
           </span>
@@ -35,10 +35,7 @@ export function StorefrontBrandMarquee() {
         </div>
 
         {/* Marquee Container */}
-        <div className="group/brand relative flex w-full overflow-hidden py-3">
-          {/* Ambient Edge Fades */}
-          <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-12 sm:w-20 bg-gradient-to-r from-slate-50 dark:from-[#0a0710] to-transparent z-10" />
-          <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-12 sm:w-20 bg-gradient-to-l from-slate-50 dark:from-[#0a0710] to-transparent z-10" />
+        <div className="group/brand relative flex w-full overflow-hidden py-3 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
 
           <style dangerouslySetInnerHTML={{__html: `
             @keyframes brandMarquee {
@@ -59,7 +56,7 @@ export function StorefrontBrandMarquee() {
               <Link
                 key={`${b.name}-${idx}`}
                 href={`/?q=${encodeURIComponent(b.name)}#san-pham-noi-bat`}
-                className="group relative flex min-w-[200px] items-center gap-3 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/90 dark:bg-zinc-900/80 p-3.5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-indigo-400/50 dark:hover:border-cyan-400/50 hover:shadow-lg hover:shadow-indigo-500/10 backdrop-blur-xl"
+                className="group relative flex min-w-[200px] items-center gap-3 rounded-2xl liquid-glass-card p-3.5 transition-all duration-300 hover:-translate-y-1"
               >
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300 group-hover:bg-indigo-600 group-hover:text-white transition-all shadow-xs">
                   <span className="material-symbols-outlined text-lg">{b.icon}</span>

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
+import { LiquidGlassEngine } from "@/components/liquid-glass-engine";
 import { ProductConsultantChatWidget } from "@/components/product-consultant-chat-widget";
 import { ProductCompareProvider } from "@/components/product-compare-context";
 import { CompareFloatingBar } from "@/components/compare-floating-bar";
@@ -100,7 +101,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <NextTopLoader
-            color="#3b82f6"
+            color="#38bdf8"
             initialPosition={0.08}
             crawlSpeed={200}
             height={3}
@@ -108,15 +109,16 @@ export default function RootLayout({
             showSpinner={false}
             easing="ease"
             speed={200}
-            shadow="0 0 10px #3b82f6,0 0 5px #3b82f6"
+            shadow="0 0 14px #38bdf8, 0 0 6px #6366f1"
           />
+          <LiquidGlassEngine />
           <ProductCompareProvider>
-            {children}
+            <div className="relative z-10">{children}</div>
             <CompareFloatingBar />
             <ProductConsultantChatWidget />
           </ProductCompareProvider>
           <Toaster
-            theme="dark"
+            theme="system"
             position="top-right"
             expand={true}
             gap={8}
@@ -125,13 +127,13 @@ export default function RootLayout({
               duration: 4000,
               classNames: {
                 toast:
-                  "!rounded-2xl !border !border-white/15 !bg-zinc-950/95 !text-zinc-100 !shadow-[0_25px_70px_-15px_rgba(0,0,0,0.95)] !backdrop-blur-2xl !font-sans",
-                title: "!font-bold !text-sm !text-white",
-                description: "!text-xs !text-zinc-300",
+                  "!rounded-3xl !border !border-white/60 dark:!border-white/20 !bg-white/75 dark:!bg-slate-950/75 !text-slate-900 dark:!text-zinc-100 !shadow-[0_24px_64px_-12px_rgba(15,23,42,0.18),inset_0_1.5px_1px_rgba(255,255,255,0.9)] dark:!shadow-[0_25px_70px_-15px_rgba(0,0,0,0.88),inset_0_1px_1px_rgba(255,255,255,0.28)] !backdrop-blur-2xl !backdrop-saturate-200 !font-sans",
+                title: "!font-bold !text-sm !text-slate-900 dark:!text-white",
+                description: "!text-xs !text-slate-600 dark:!text-zinc-300",
                 actionButton: "!rounded-xl !text-xs !font-bold",
                 cancelButton: "!rounded-xl !text-xs",
                 closeButton:
-                  "!rounded-full !border !border-white/20 !bg-zinc-900 !text-zinc-400 hover:!text-white hover:!bg-zinc-800",
+                  "!rounded-full !border !border-slate-200/80 dark:!border-white/20 !bg-white/80 dark:!bg-zinc-900/80 !text-slate-500 dark:!text-zinc-400 hover:!text-slate-900 dark:hover:!text-white",
               },
             }}
           />

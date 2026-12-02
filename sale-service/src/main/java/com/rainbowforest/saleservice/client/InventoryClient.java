@@ -2,17 +2,17 @@ package com.rainbowforest.saleservice.client;
 
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.List;
 import java.util.Map;
 
 /**
- * Feign client gọi inventory-service qua API Gateway để lấy tồn kho thực tế.
+ * Feign client gọi trực tiếp inventory-service để lấy tồn kho thực tế theo sản phẩm.
  */
-@FeignClient(name = "inventory-client", url = "${inventory.service.url}")
+@FeignClient(name = "inventory-client", url = "${inventory.service.url:http://localhost:8820}")
 public interface InventoryClient {
 
-    @GetMapping("/api/inventory/admin/stock/balances")
-    List<Map<String, Object>> getStockBalances(@RequestParam("productId") Long productId);
+    @GetMapping("/admin/stock/balance/{productId}")
+    List<Map<String, Object>> getStockBalances(@PathVariable("productId") Long productId);
 }

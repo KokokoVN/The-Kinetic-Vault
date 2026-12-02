@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
 import { getResolvedApiRoot } from "@/app/api/cart/_shared";
+import { buildInternalServiceHeaders } from "@/lib/internal-service-headers";
+import { verifyOrderForPayment } from "@/lib/payment-order-verify";
 
 type CreateSepayRequest = {
   orderId?: number | null;
@@ -14,16 +15,17 @@ export const dynamic = "force-dynamic";
 export async function POST(req: Request) {
   try {
     const body = (await req.json().catch(() => null)) as CreateSepayRequest | null;
-    const amountVnd = Math.floor(Number(body?.amountVnd ?? 0));
-    if (!Number.isFinite(amountVnd) || amountVnd <= 0) {
-      return NextResponse.json({ error: "BAD_REQUEST", message: "amountVnd không hợp lệ." }, { status: 400 });
-    }
     const orderIdRaw = Number(body?.orderId ?? 0);
     const orderId = Number.isFinite(orderIdRaw) && orderIdRaw > 0 ? Math.floor(orderIdRaw) : null;
     if (!orderId) {
       return NextResponse.json({ error: "BAD_REQUEST", message: "Thiếu orderId." }, { status: 400 });
     }
-    const orderNumber = String(body?.orderNumber ?? "").trim();
+    const verified = await verifyOrderForPayment(orderId);
+    if (!verified.ok) {
+      return verified.response;
+    }
+    const amountVnd = verified.amountVnd;
+    const orderNumber = verified.orderNumber || String(body?.orderNumber ?? "").trim();
 
     const acc = (process.env.SEPAY_ACC_NUMBER ?? "").trim();
     const bank = (process.env.SEPAY_BANK ?? "").trim();
@@ -41,15 +43,10 @@ export async function POST(req: Request) {
       method: "SEPAY",
     };
 
-    const jar = await cookies();
-    const accessToken = jar.get("accessToken")?.value?.trim();
-    const headers: Record<string, string> = { 
+    const headers: Record<string, string> = buildInternalServiceHeaders({
       "Content-Type": "application/json",
-      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-    };
-    if (accessToken) {
-      headers["Authorization"] = `Bearer ${accessToken}`;
-    }
+      Authorization: `Bearer ${verified.accessToken}`,
+    });
 
     let paymentId: number | null = null;
     let gatewayErrorText = "";
@@ -57,7 +54,7 @@ export async function POST(req: Request) {
       const createRes = await fetch(`${paymentBase}/create`, {
         method: "POST",
         cache: "no-store",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify(paymentCreateBody),
       });
       

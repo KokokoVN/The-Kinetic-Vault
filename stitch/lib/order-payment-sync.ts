@@ -1,4 +1,5 @@
 import { getResolvedApiRoot } from "@/app/api/cart/_shared";
+import { buildInternalServiceHeaders } from "@/lib/internal-service-headers";
 
 type PaymentRow = { status?: string | null; method?: string | null };
 
@@ -14,12 +15,16 @@ export async function syncOrderPaidFromPaymentRecords(orderId: number, accessTok
   const apiRoot = getResolvedApiRoot();
 
   const token = String(accessToken ?? "").trim();
-  const authHeaders: Record<string, string> = {};
+  const authHeaders: Record<string, string> = buildInternalServiceHeaders();
   if (token) authHeaders.Authorization = `Bearer ${token}`;
 
   let payments: unknown = null;
   try {
-    const r = await fetch(`${paymentBase}/order/${orderId}`, { method: "GET", cache: "no-store" });
+    const r = await fetch(`${paymentBase}/order/${orderId}`, {
+      method: "GET",
+      cache: "no-store",
+      headers: authHeaders,
+    });
     if (r.ok) payments = await r.json();
   } catch {
     /* direct payment-service unreachable */

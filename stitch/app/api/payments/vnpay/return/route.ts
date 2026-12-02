@@ -2,6 +2,8 @@ import crypto from "crypto";
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { getResolvedApiRoot } from "@/app/api/cart/_shared";
+import { buildInternalServiceHeaders } from "@/lib/internal-service-headers";
+import { safeRelativeRedirectPath } from "@/lib/payment-order-verify";
 
 function sortQuery(params: URLSearchParams): Record<string, string> {
   const out: Record<string, string> = {};
@@ -27,7 +29,7 @@ function hmacSha512Hex(secret: string, data: string): string {
 
 export async function GET(req: Request) {
   const url = new URL(req.url);
-  const next = (url.searchParams.get("next") ?? "/checkout/success").trim() || "/checkout/success";
+  const next = safeRelativeRedirectPath(url.searchParams.get("next"), "/checkout/success");
   const secureHash = (url.searchParams.get("vnp_SecureHash") ?? "").trim();
   if (!secureHash) {
     return NextResponse.redirect(new URL("/checkout?payment=failed&reason=missing_hash", url.origin));
@@ -66,15 +68,24 @@ export async function GET(req: Request) {
   if (paymentId != null) {
     const paymentBase = (process.env.PAYMENT_SERVICE_URL ?? "http://localhost:8814").trim().replace(/\/+$/, "");
     const apiRoot = getResolvedApiRoot();
+    const internalHeaders = buildInternalServiceHeaders();
     const actionPath = ok
       ? `/${paymentId}/complete?transactionRef=${encodeURIComponent(txnRef)}`
       : `/${paymentId}/fail`;
     try {
       let done = false;
-      const direct = await fetch(`${paymentBase}${actionPath}`, { method: "POST", cache: "no-store" });
+      const direct = await fetch(`${paymentBase}${actionPath}`, {
+        method: "POST",
+        cache: "no-store",
+        headers: internalHeaders,
+      });
       done = direct.ok;
       if (!done) {
-        const gw = await fetch(`${apiRoot}/payments${actionPath}`, { method: "POST", cache: "no-store" });
+        const gw = await fetch(`${apiRoot}/payments${actionPath}`, {
+          method: "POST",
+          cache: "no-store",
+          headers: internalHeaders,
+        });
         done = gw.ok;
       }
       void done;

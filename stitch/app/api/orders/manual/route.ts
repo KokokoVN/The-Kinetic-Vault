@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { getUserIdFromAccessToken } from "@/lib/auth";
+import { getRoleFromAccessToken, getUserIdFromAccessToken } from "@/lib/auth";
 import { getResolvedApiRoot } from "@/app/api/cart/_shared";
 
 type ManualOrderLineItem = {
@@ -50,7 +50,12 @@ function normalizeItems(raw: unknown): ManualOrderLineItem[] {
 export async function POST(req: Request) {
   const jar = await cookies();
   const accessToken = jar.get("accessToken")?.value?.trim() ?? "";
-  const derivedUserId = accessToken ? getUserIdFromAccessToken(accessToken) : null;
+  const derivedUserIdRaw = accessToken ? getUserIdFromAccessToken(accessToken) : null;
+  const derivedUserIdNum = derivedUserIdRaw != null ? Math.floor(Number(derivedUserIdRaw)) : 0;
+  const derivedUserId = Number.isFinite(derivedUserIdNum) && derivedUserIdNum > 0 ? derivedUserIdNum : null;
+  if (!accessToken || !derivedUserId) {
+    return NextResponse.json({ error: "UNAUTHORIZED", message: "Bạn cần đăng nhập để tạo đơn." }, { status: 401 });
+  }
 
   let body: ManualOrderCreateRequest | null = null;
   try {
@@ -64,11 +69,15 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "BAD_REQUEST", message: "Thiếu danh sách sản phẩm." }, { status: 400 });
   }
 
-  const userIdRaw = Number(body?.userId ?? derivedUserId ?? 0);
-  const userId = Number.isFinite(userIdRaw) && userIdRaw > 0 ? Math.floor(userIdRaw) : null;
-  if (!userId) {
-    return NextResponse.json({ error: "UNAUTHORIZED", message: "Bạn cần đăng nhập để tạo đơn." }, { status: 401 });
+  const role = (getRoleFromAccessToken(accessToken) ?? "").toUpperCase();
+  const isAdmin = role.includes("ADMIN");
+  const requestedUserId = body?.userId != null ? Math.floor(Number(body.userId)) : null;
+  if (requestedUserId && Number.isFinite(requestedUserId) && requestedUserId > 0 && requestedUserId !== derivedUserId && !isAdmin) {
+    return NextResponse.json({ error: "FORBIDDEN", message: "Không thể tạo đơn hàng cho người dùng khác." }, { status: 403 });
   }
+  const userId = isAdmin && requestedUserId && Number.isFinite(requestedUserId) && requestedUserId > 0
+    ? requestedUserId
+    : derivedUserId;
 
   const upstreamBody: ManualOrderCreateRequest = {
     userId,

@@ -92,21 +92,21 @@ export default async function RegisterPage({
   }
 
   return (
-    <div className="relative min-h-screen w-full bg-slate-950 text-slate-100 flex items-center justify-center p-4 sm:p-6 md:p-10 overflow-hidden font-sans">
+    <div className="aurora-bg relative min-h-screen w-full text-slate-100 flex items-center justify-center p-4 sm:p-6 md:p-10 overflow-hidden font-sans dark">
       {noticeMessage ? <FloatingNotice message={noticeMessage} variant={noticeVariant} /> : null}
 
-      {/* Dynamic Animated Background Mesh */}
+      {/* Dynamic Animated Liquid Prismatic Mesh */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute -top-[30%] -right-[10%] w-[700px] h-[700px] rounded-full bg-gradient-to-br from-indigo-600/30 to-purple-500/20 blur-[130px] animate-pulse" style={{ animationDuration: '8s' }} />
-        <div className="absolute bottom-[10%] -left-[15%] w-[650px] h-[650px] rounded-full bg-gradient-to-tr from-blue-600/25 to-cyan-600/20 blur-[140px] animate-pulse" style={{ animationDuration: '11s', animationDelay: '1s' }} />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b15_1px,transparent_1px),linear-gradient(to_bottom,#1e293b15_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
+        <div className="liquid-orb-slow absolute -top-[25%] -right-[10%] w-[720px] h-[720px] rounded-full bg-gradient-to-br from-indigo-500/35 via-violet-500/25 to-cyan-400/20 blur-[135px]" />
+        <div className="liquid-orb-reverse absolute bottom-[5%] -left-[15%] w-[680px] h-[680px] rounded-full bg-gradient-to-tr from-blue-500/30 via-cyan-500/20 to-indigo-500/25 blur-[140px]" />
       </div>
 
-      {/* Main Container Card */}
-      <div className="relative z-10 w-full max-w-[1100px] grid grid-cols-1 lg:grid-cols-12 rounded-[2.5rem] bg-slate-900/60 backdrop-blur-2xl border border-slate-800/80 shadow-[0_30px_90px_-20px_rgba(0,0,0,0.8)] overflow-hidden">
-        
+      {/* Main Spatial Liquid Glass Ultra Card */}
+      <div className="liquid-glass-ultra relative z-10 w-full max-w-[1100px] grid grid-cols-1 lg:grid-cols-12 rounded-[2.75rem] !border-white/20 overflow-hidden">
+        <div className="pointer-events-none absolute inset-x-12 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/75 to-transparent z-30" />
+
         {/* Left Side: Brand & Benefits Showcase */}
-        <div className="lg:col-span-5 relative hidden lg:flex flex-col justify-between p-12 bg-gradient-to-br from-indigo-950/80 via-slate-900/90 to-blue-950/80 border-r border-slate-800/60 overflow-hidden">
+        <div className="lg:col-span-5 relative hidden lg:flex flex-col justify-between p-12 bg-gradient-to-br from-indigo-950/55 via-slate-950/45 to-blue-950/55 border-r border-white/15 overflow-hidden">
           <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_30%_20%,rgba(99,102,241,0.15),transparent_50%)] pointer-events-none" />
           
           {/* Brand Header */}
@@ -139,39 +139,39 @@ export default async function RegisterPage({
 
             {/* Benefit Items */}
             <div className="pt-2 space-y-3">
-              <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-800/40 border border-slate-700/50 backdrop-blur-md">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-500/20 text-indigo-300">
+              <div className="liquid-glass-card flex items-center gap-3 p-3.5 rounded-2xl">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-500/20 text-indigo-300 border border-indigo-400/25 relative z-10">
                   <span className="material-symbols-outlined text-[20px]">card_giftcard</span>
                 </div>
-                <div>
+                <div className="relative z-10">
                   <h4 className="text-xs font-bold text-white">Voucher Đón Chào Đơn Đầu</h4>
-                  <p className="text-[11px] text-slate-400">Tặng mã giảm giá trực tiếp vào ví quà tặng</p>
+                  <p className="text-[11px] text-slate-300/90">Tặng mã giảm giá trực tiếp vào ví quà tặng</p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-800/40 border border-slate-700/50 backdrop-blur-md">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-500/20 text-cyan-300">
+              <div className="liquid-glass-card flex items-center gap-3 p-3.5 rounded-2xl">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-400/25 relative z-10">
                   <span className="material-symbols-outlined text-[20px]">notifications_active</span>
                 </div>
-                <div>
+                <div className="relative z-10">
                   <h4 className="text-xs font-bold text-white">Cập Nhật Trạng Thái Tức Thì</h4>
-                  <p className="text-[11px] text-slate-400">Hộp thư thông báo riêng biệt về đơn hàng & khuyến mãi</p>
+                  <p className="text-[11px] text-slate-300/90">Hộp thư thông báo riêng biệt về đơn hàng & khuyến mãi</p>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Footer note */}
-          <div className="relative z-10 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+          <div className="relative z-10 pt-4 border-t border-white/15 flex items-center justify-between text-xs text-slate-300/80">
             <span>© 2026 The Kinetic Vault</span>
             <span className="flex items-center gap-1 text-cyan-400 font-semibold">
-              <span className="h-2 w-2 rounded-full bg-cyan-400" /> Kích hoạt qua OTP Gmail
+              <span className="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" /> Kích hoạt qua OTP Gmail
             </span>
           </div>
         </div>
 
         {/* Right Side: Form Container */}
-        <div className="lg:col-span-7 p-6 sm:p-10 md:p-12 flex flex-col justify-center bg-slate-900/80 backdrop-blur-xl">
+        <div className="lg:col-span-7 p-6 sm:p-10 md:p-12 flex flex-col justify-center bg-slate-950/35">
           {/* Mobile Header Logo */}
           <div className="lg:hidden mb-8 flex items-center justify-between border-b border-slate-800 pb-5">
             <Link href="/" className="flex items-center gap-3">

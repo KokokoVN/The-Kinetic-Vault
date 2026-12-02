@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { formatWebActivityTime } from "@/lib/api";
-import { markNotificationRead, type NotificationMessage } from "@/lib/notification-api";
+import type { NotificationMessage } from "@/lib/notification-api";
 
 export type WebNotification = NotificationMessage;
 
@@ -96,7 +96,10 @@ function InboxItem({ n, router }: { n: WebNotification; router: any }) {
                   className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 px-5 py-2.5 text-xs font-bold text-white shadow-md shadow-cyan-500/20 transition-all hover:scale-105 hover:shadow-cyan-500/40"
                   onClick={async (e) => {
                     e.stopPropagation();
-                    await markNotificationRead(n.id);
+                    await fetch(`/api/notifications/${encodeURIComponent(String(n.id))}/read`, {
+                      method: "PATCH",
+                      cache: "no-store",
+                    });
                     router.refresh();
                   }}
                 >

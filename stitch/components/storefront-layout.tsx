@@ -25,8 +25,8 @@ type HeaderCounts = {
 
 function menuClass(active: boolean): string {
   return active
-    ? "relative flex items-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 text-white px-4 py-2 text-xs font-black shadow-[0_4px_16px_rgba(99,102,241,0.35)] ring-1 ring-white/25 transition-all duration-200 backdrop-blur-md whitespace-nowrap shrink-0"
-    : "relative flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold text-slate-600 dark:text-zinc-300 transition-all duration-200 hover:bg-slate-200/60 dark:hover:bg-white/10 hover:text-indigo-600 dark:hover:text-cyan-300 hover:scale-[1.02] whitespace-nowrap shrink-0";
+    ? "liquid-glass-btn-primary relative flex items-center gap-2 rounded-full text-white px-4 py-2 text-xs font-black whitespace-nowrap shrink-0"
+    : "relative flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold text-slate-700 dark:text-zinc-200 transition-all duration-250 hover:bg-white/65 dark:hover:bg-white/12 hover:text-indigo-600 dark:hover:text-cyan-300 hover:scale-[1.02] whitespace-nowrap shrink-0";
 }
 
 function badge(n: number): string {
@@ -140,26 +140,26 @@ export async function StorefrontLayout({
   const counts = await resolveHeaderCounts(isLoggedIn);
   const contact = await getStoreContact().catch(() => DEFAULT_STORE_CONTACT);
   return (
-    <div className="bg-[#f8fafc] dark:bg-[#060810] min-h-screen text-slate-900 dark:text-slate-100 selection:bg-indigo-500/30 relative overflow-x-hidden transition-colors duration-300">
-      {/* Top Banner with subtle shimmering gradient */}
-      <div className="hidden relative overflow-hidden bg-gradient-to-r from-slate-950 via-[#0a0d18] to-slate-950 text-white border-b border-indigo-500/20 px-4 py-2 text-center text-xs font-semibold sm:block backdrop-blur-xl">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.18),rgba(255,255,255,0))]" />
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
+    <div className="bg-transparent min-h-screen text-slate-900 dark:text-slate-100 selection:bg-cyan-400/30 relative overflow-x-hidden transition-colors duration-300">
+      {/* Top Banner with Liquid Glass Prismatic Strip */}
+      <div className="hidden relative overflow-hidden bg-white/45 dark:bg-slate-950/55 text-slate-800 dark:text-white border-b border-white/60 dark:border-white/10 px-4 sm:px-6 lg:px-8 py-2 text-center text-xs font-semibold sm:block backdrop-blur-2xl backdrop-saturate-200">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(56,189,248,0.18),rgba(255,255,255,0))]" />
+        <div className="mx-auto flex max-w-screen-2xl items-center justify-between gap-4 relative z-10">
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white shadow-[0_0_12px_rgba(251,146,60,0.6)] animate-pulse">
-              <span className="material-symbols-outlined text-[13px]">bolt</span>
-              VIP PRIVILEGE
+            <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-indigo-600 via-sky-500 to-cyan-400 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white shadow-[0_4px_14px_rgba(56,189,248,0.45)] ring-1 ring-white/40">
+              <span className="material-symbols-outlined text-[13px]">diamond</span>
+              LIQUID ULTRA VIP
             </span>
-            <span className="text-zinc-300 font-medium tracking-wide">
+            <span className="text-slate-700 dark:text-zinc-200 font-semibold tracking-wide">
               Freeship toàn quốc từ 500.000₫ · Bảo hành chính hãng 1 đổi 1 trong 30 ngày.
             </span>
           </div>
-          <div className="hidden lg:flex items-center gap-4 text-[11px] font-bold text-zinc-400">
-            <span className="inline-flex items-center gap-1 text-cyan-400">
+          <div className="hidden lg:flex items-center gap-4 text-[11px] font-bold text-slate-600 dark:text-zinc-300">
+            <span className="inline-flex items-center gap-1 text-sky-600 dark:text-cyan-400">
               <span className="material-symbols-outlined text-[14px]">rocket_launch</span>
               Hỏa tốc 2H
             </span>
-            <span className="inline-flex items-center gap-1 text-emerald-400">
+            <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
               <span className="material-symbols-outlined text-[14px]">verified</span>
               100% Chính Hãng
             </span>
@@ -167,9 +167,12 @@ export async function StorefrontLayout({
         </div>
       </div>
 
-      {/* Main Glassmorphism Header */}
-      <header className="sticky top-0 z-50 w-full border-b border-slate-200/60 dark:border-white/[0.06] bg-white/75 dark:bg-[#060810]/75 backdrop-blur-2xl transition-all duration-300 shadow-[0_4px_25px_-5px_rgba(15,23,42,0.06)] dark:shadow-[0_10px_35px_-5px_rgba(0,0,0,0.8)] relative after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1.5px] after:bg-gradient-to-r after:from-transparent after:via-indigo-500/50 dark:after:via-cyan-400/40 after:to-transparent after:shadow-[0_0_8px_rgba(99,102,241,0.5)]">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      {/* Floating Spatial Liquid Glass Ultra Island Header */}
+      <header className="sticky top-2.5 z-50 w-full px-3 sm:px-6 lg:px-8 pt-1 transition-all duration-300">
+        <div className="liquid-glass-dock relative mx-auto flex h-[74px] max-w-screen-2xl items-center justify-between gap-2.5 sm:gap-4 rounded-[1.85rem] px-3.5 sm:px-6 overflow-visible">
+          {/* Specular Top Meniscus Highlight & Bottom Caustic Rim */}
+          <div className="pointer-events-none absolute inset-x-8 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/95 dark:via-white/50 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-10 bottom-0 h-[1.5px] bg-gradient-to-r from-transparent via-sky-400/60 dark:via-cyan-400/55 to-transparent" />
           
           {/* Logo Section */}
           <div className="flex shrink-0 items-center">
@@ -201,7 +204,7 @@ export async function StorefrontLayout({
                 </span>
                 
                 {/* Cyber Flagship Micro-Capsule */}
-                <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50/80 dark:bg-cyan-950/40 border border-indigo-200/60 dark:border-cyan-500/30 px-2 py-0.5 shadow-xs transition-all duration-200 group-hover:border-indigo-400/80 dark:group-hover:border-cyan-400/60">
+                <div className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-indigo-50/80 dark:bg-cyan-950/40 border border-indigo-200/60 dark:border-cyan-500/30 px-2 py-0.5 shadow-xs transition-all duration-200 group-hover:border-indigo-400/80 dark:group-hover:border-cyan-400/60">
                   <span className="relative flex h-1.5 w-1.5 shrink-0">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
                     <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-cyan-400 shadow-[0_0_6px_#22d3ee]" />
@@ -216,7 +219,7 @@ export async function StorefrontLayout({
 
           {/* Desktop Navigation Capsule */}
           <nav className="hidden shrink-0 items-center justify-center md:flex">
-            <div className="flex items-center gap-1 rounded-full border border-slate-200/70 dark:border-white/10 bg-white/70 dark:bg-white/[0.04] p-1.5 shadow-xs dark:shadow-2xl backdrop-blur-2xl ring-1 ring-slate-900/5 dark:ring-white/[0.05]">
+            <div className="liquid-glass-pill flex items-center gap-1 rounded-full p-1.5">
               <Link className={menuClass(activeMenu === "home")} href="/">
                 <span className="material-symbols-outlined text-[18px]">home</span>
                 <span className="whitespace-nowrap">Trang chủ</span>
@@ -248,7 +251,7 @@ export async function StorefrontLayout({
                   href="/notifications" 
                   aria-label="Thông báo"
                   title="Thông báo hệ thống"
-                  className="group relative flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-slate-200/70 dark:border-white/10 bg-white/70 dark:bg-white/[0.04] text-slate-700 dark:text-zinc-300 shadow-xs backdrop-blur-xl transition-all duration-200 hover:border-indigo-500/50 hover:bg-indigo-500/10 hover:text-indigo-600 dark:hover:text-cyan-300 hover:shadow-[0_0_15px_rgba(99,102,241,0.25)] hover:scale-105 active:scale-95"
+                  className="liquid-glass-btn group relative flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-slate-700 dark:text-zinc-200 hover:text-indigo-600 dark:hover:text-cyan-300 active:scale-95"
                 >
                   <span className="material-symbols-outlined text-[19px] transition-transform duration-200 group-hover:scale-110">notifications</span>
                   {counts.notifications > 0 && (
@@ -262,7 +265,7 @@ export async function StorefrontLayout({
                   href="/cart" 
                   aria-label="Giỏ hàng"
                   title="Giỏ hàng của bạn"
-                  className="hidden sm:flex group relative h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-slate-200/70 dark:border-white/10 bg-white/70 dark:bg-white/[0.04] text-slate-700 dark:text-zinc-300 shadow-xs backdrop-blur-xl transition-all duration-200 hover:border-indigo-500/50 hover:bg-indigo-500/10 hover:text-indigo-600 dark:hover:text-cyan-300 hover:shadow-[0_0_15px_rgba(99,102,241,0.25)] hover:scale-105 active:scale-95"
+                  className="liquid-glass-btn hidden sm:flex group relative h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-slate-700 dark:text-zinc-200 hover:text-indigo-600 dark:hover:text-cyan-300 active:scale-95"
                 >
                   <span className="material-symbols-outlined text-[19px] transition-transform duration-200 group-hover:scale-110">shopping_cart</span>
                   {counts.cart > 0 && (
@@ -272,13 +275,13 @@ export async function StorefrontLayout({
                   )}
                 </Link>
 
-                <div className="hidden h-6 w-px bg-slate-200/80 dark:bg-white/10 sm:block shrink-0" />
+                <div className="hidden h-6 w-px bg-slate-300/60 dark:bg-white/15 sm:block shrink-0" />
 
                 {/* Cyber Identity Card */}
                 <div className="hidden sm:flex items-center gap-2 shrink-0">
                   <Link 
                     href="/profile" 
-                    className="group flex items-center gap-2.5 rounded-2xl border border-slate-200/70 dark:border-white/10 bg-white/70 dark:bg-white/[0.04] px-3 py-1.5 shadow-xs backdrop-blur-xl transition-all duration-200 hover:border-indigo-500/50 hover:bg-indigo-500/5 hover:shadow-[0_0_15px_rgba(99,102,241,0.15)]"
+                    className="liquid-glass-btn group flex items-center gap-2.5 rounded-2xl px-3 py-1.5"
                     title="Xem hồ sơ cá nhân"
                   >
                     <div className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-cyan-400 text-white shadow-xs">
@@ -328,7 +331,7 @@ export async function StorefrontLayout({
             ) : (
               <div className="flex items-center gap-2">
                 <Link
-                  className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-slate-200/90 dark:border-white/15 bg-white/90 dark:bg-white/[0.06] px-3.5 sm:px-4 py-2 text-xs font-bold text-slate-800 dark:text-zinc-100 shadow-xs backdrop-blur-xl transition-all duration-200 hover:border-indigo-500/60 hover:bg-indigo-500/10 hover:text-indigo-600 dark:hover:text-cyan-300 hover:shadow-sm"
+                  className="liquid-glass-btn inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full px-3.5 sm:px-4 py-2 text-xs font-bold text-slate-800 dark:text-zinc-100 hover:text-indigo-600 dark:hover:text-cyan-300"
                   href="/login"
                   title="Đăng nhập tài khoản"
                 >
@@ -336,7 +339,7 @@ export async function StorefrontLayout({
                   <span>Đăng nhập</span>
                 </Link>
                 <Link
-                  className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full bg-gradient-to-r from-indigo-600 via-purple-600 to-cyan-500 px-4 sm:px-5 py-2 text-xs font-black text-white shadow-md shadow-indigo-500/25 ring-1 ring-white/20 transition-all duration-200 hover:scale-105 hover:shadow-indigo-500/40 active:scale-95"
+                  className="liquid-glass-btn-primary hidden sm:inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full px-4 sm:px-5 py-2 text-xs font-black text-white active:scale-95"
                   href="/register"
                   title="Đăng ký tài khoản mới"
                 >
@@ -352,50 +355,50 @@ export async function StorefrontLayout({
       {/* Main Content Area */}
       <main className="min-h-screen pb-32 pt-6 md:pb-16">{children}</main>
 
-      {/* Flagship Luxury Footer */}
-      <footer className="relative overflow-hidden border-t border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#07090e] pt-16 pb-12 transition-colors duration-300">
+      {/* Flagship Liquid Glass Ultra Footer */}
+      <footer className="liquid-glass-ultra relative mx-2.5 sm:mx-5 lg:mx-8 mb-6 rounded-[2.5rem] overflow-hidden pt-14 pb-12 transition-colors duration-300">
         {/* Ambient background glows */}
-        <div className="pointer-events-none absolute -left-48 bottom-0 h-96 w-96 rounded-full bg-indigo-500/10 dark:bg-indigo-600/10 blur-[120px]" />
-        <div className="pointer-events-none absolute -right-48 bottom-0 h-96 w-96 rounded-full bg-cyan-500/10 blur-[120px]" />
+        <div className="pointer-events-none absolute -left-48 bottom-0 h-96 w-96 rounded-full bg-indigo-500/15 dark:bg-indigo-600/15 blur-[120px]" />
+        <div className="pointer-events-none absolute -right-48 bottom-0 h-96 w-96 rounded-full bg-cyan-500/15 blur-[120px]" />
 
         {/* 4 Trust pillars */}
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-16">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            <div className="flex items-center gap-4 rounded-3xl border border-slate-200/80 dark:border-white/[0.06] bg-slate-50/80 dark:bg-white/[0.02] p-5 backdrop-blur-xl">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+            <div className="liquid-glass-card flex items-center gap-4 rounded-3xl p-5">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/25 shadow-inner">
                 <span className="material-symbols-outlined text-2xl">local_shipping</span>
               </div>
-              <div>
+              <div className="relative z-10">
                 <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white">Giao Hàng Siêu Tốc</h4>
                 <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">Nội thành 2h, toàn quốc 2-3 ngày</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-4 rounded-3xl border border-slate-200/80 dark:border-white/[0.06] bg-slate-50/80 dark:bg-white/[0.02] p-5 backdrop-blur-xl">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">
+            <div className="liquid-glass-card flex items-center gap-4 rounded-3xl p-5">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border border-cyan-500/25 shadow-inner">
                 <span className="material-symbols-outlined text-2xl">verified_user</span>
               </div>
-              <div>
+              <div className="relative z-10">
                 <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white">100% Chính Hãng</h4>
                 <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">Cam kết bảo hành ủy quyền toàn quốc</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-4 rounded-3xl border border-slate-200/80 dark:border-white/[0.06] bg-slate-50/80 dark:bg-white/[0.02] p-5 backdrop-blur-xl">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+            <div className="liquid-glass-card flex items-center gap-4 rounded-3xl p-5">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/25 shadow-inner">
                 <span className="material-symbols-outlined text-2xl">published_with_changes</span>
               </div>
-              <div>
+              <div className="relative z-10">
                 <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white">Đổi Trả 7 Ngày</h4>
                 <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">Miễn phí nếu phát sinh lỗi phần cứng</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-4 rounded-3xl border border-slate-200/80 dark:border-white/[0.06] bg-slate-50/80 dark:bg-white/[0.02] p-5 backdrop-blur-xl">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
+            <div className="liquid-glass-card flex items-center gap-4 rounded-3xl p-5">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/25 shadow-inner">
                 <span className="material-symbols-outlined text-2xl">support_agent</span>
               </div>
-              <div>
+              <div className="relative z-10">
                 <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white">Hỗ Trợ 24/7</h4>
                 <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">Đội ngũ kỹ thuật viên chuyên sâu</p>
               </div>
@@ -552,13 +555,13 @@ export async function StorefrontLayout({
                 <input
                   type="email"
                   placeholder="Nhập email của bạn..."
-                  className="w-full min-w-0 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 px-4 py-2.5 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none transition-all focus:border-indigo-500 focus:bg-white dark:focus:bg-white/10"
+                  className="w-full min-w-0 rounded-2xl liquid-glass-input px-4 py-2.5 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none transition-all"
                 />
                 <button 
                   type="button" 
-                  className="flex shrink-0 items-center justify-center rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-500 px-4 py-2.5 text-white transition-all hover:scale-105 shadow-md shadow-indigo-500/20"
+                  className="flex shrink-0 items-center justify-center rounded-2xl liquid-glass-btn-primary px-4 py-2.5 text-white transition-all hover:scale-105"
                 >
-                  <span className="material-symbols-outlined text-sm">send</span>
+                  <span className="material-symbols-outlined text-sm relative z-10">send</span>
                 </button>
               </div>
             </div>
@@ -580,8 +583,8 @@ export async function StorefrontLayout({
         </div>
       </footer>
 
-      {/* Floating Mobile Bottom Navigation */}
-      <nav className="fixed bottom-5 left-1/2 z-50 flex w-[calc(100%-2.5rem)] max-w-md -translate-x-1/2 items-center justify-between rounded-full border border-slate-200/80 dark:border-white/15 bg-white/90 dark:bg-[#0b0f19]/90 px-3 py-2 backdrop-blur-2xl shadow-xl shadow-slate-300/40 dark:shadow-2xl dark:shadow-black/80 md:hidden ring-1 ring-slate-200/50 dark:ring-white/10">
+      {/* Floating Mobile Liquid Glass Dock */}
+      <nav className="liquid-glass-dock fixed bottom-4 left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 items-center justify-between rounded-full px-3 py-2 md:hidden">
         <Link 
           href="/" 
           className={`relative flex flex-col items-center justify-center px-3 py-1.5 transition-all ${activeMenu === "home" ? "text-indigo-600 dark:text-cyan-400 font-bold" : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"}`}

@@ -10,10 +10,18 @@ export async function POST(req: Request) {
   }
 
   const upstream = getChatbotServicePostUrl();
+  const cookieHeader = req.headers.get("cookie") ?? "";
+  const forwardHeaders: Record<string, string> = {
+    "Content-Type": "application/json; charset=utf-8",
+    "User-Agent": "KineticVault-BFF/1.0",
+  };
+  if (cookieHeader) {
+    forwardHeaders["Cookie"] = cookieHeader;
+  }
   try {
     const res = await fetch(upstream, {
       method: "POST",
-      headers: { "Content-Type": "application/json; charset=utf-8" },
+      headers: forwardHeaders,
       body: JSON.stringify(body),
       cache: "no-store",
     });
@@ -45,7 +53,7 @@ export async function POST(req: Request) {
   } catch (e) {
     const msg = e instanceof Error ? e.message : "Proxy error";
     const hint =
-      "Kiểm tra: (1) API Gateway :8900 đang chạy, hoặc đặt CHATBOT_SERVICE_URL=http://127.0.0.1:8816/chat trong stitch/.env.local; (2) ai-chatbot-service :8816 đang chạy.";
+      "Kiểm tra: (1) API Gateway :8900 đang chạy, hoặc đặt CHATBOT_SERVICE_URL=http://127.0.0.1:8826/chat trong stitch/.env.local; (2) ai-chatbot-service :8826 đang chạy.";
     return NextResponse.json(
       {
         error: "Không kết nối được chatbot",

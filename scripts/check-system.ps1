@@ -15,13 +15,17 @@ $ports = @(
     @{ Port = 15672; Name = "RabbitMQ Web Dashboard (Giao dien quan tri queue)" },
     @{ Port = 8810; Name = "Product Catalog Service (SanPham & DanhMuc)" },
     @{ Port = 8811; Name = "User Service (NguoiDung & XacThuc)" },
+    @{ Port = 8812; Name = "Product Recommendation Service (GoiY SanPham)" },
     @{ Port = 8813; Name = "Order Service (DonHang & XuLy)" },
-    @{ Port = 8814; Name = "Payment Service (ThanhToan VNPay/PayOS)" },
+    @{ Port = 8814; Name = "Payment Service (ThanhToan VNPay/PayOS/SePay)" },
     @{ Port = 8815; Name = "Notification Service (Gui Email & ThongBao)" },
     @{ Port = 8816; Name = "Sale Service (KhuyenMai & Voucher)" },
+    @{ Port = 8817; Name = "Activity Log Service (NhatKy HoatDong)" },
     @{ Port = 8818; Name = "Review Service (DanhGia & BinhLuan)" },
     @{ Port = 8820; Name = "Inventory Service (KhoHang & TonKho)" },
-    @{ Port = 8821; Name = "Cart Service (GioHang)" }
+    @{ Port = 8821; Name = "Cart Service (GioHang)" },
+    @{ Port = 8826; Name = "AI Chatbot Service (TuVan AI)" },
+    @{ Port = 8092; Name = "Telegram Service (CanhBao Bot Telegram)" }
 )
 
 foreach ($p in $ports) {

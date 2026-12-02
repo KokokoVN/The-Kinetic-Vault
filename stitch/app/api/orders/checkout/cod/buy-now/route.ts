@@ -18,6 +18,7 @@ type CodBuyNowRequest = {
   shippingAddress?: string | null;
   phoneNumber?: string | null;
   buyNowItem?: BuyNowItemInput | null;
+  voucherCode?: string | null;
 };
 
 export async function POST(req: Request) {
@@ -51,6 +52,7 @@ export async function POST(req: Request) {
     userId,
     shippingAddress: typeof body?.shippingAddress === "string" ? body.shippingAddress : null,
     phoneNumber: typeof body?.phoneNumber === "string" ? body.phoneNumber : null,
+    voucherCode: typeof body?.voucherCode === "string" && body.voucherCode.trim() ? body.voucherCode.trim() : null,
     buyNowItem: {
       productId: Math.floor(productId),
       quantity,

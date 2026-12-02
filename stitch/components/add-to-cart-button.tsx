@@ -452,25 +452,25 @@ export function AddToCartButton(props: { productId: string; hasVariants: boolean
           e.stopPropagation();
           void smartAddToCart();
         }}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 px-4 py-2.5 text-xs sm:text-sm font-black uppercase tracking-wider text-white shadow-md shadow-indigo-500/25 transition-all duration-300 hover:shadow-indigo-500/40 hover:scale-[1.01] active:scale-[0.98] disabled:opacity-50"
+        className="liquid-glass-btn-primary inline-flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-black uppercase tracking-wider text-white active:scale-[0.98] disabled:opacity-50"
       >
-        <span className="material-symbols-outlined text-[18px]">add_shopping_cart</span>
-        <span>{busy ? "Đang xử lý..." : "Thêm vào giỏ"}</span>
+        <span className="material-symbols-outlined text-[18px] relative z-10">add_shopping_cart</span>
+        <span className="relative z-10">{busy ? "Đang xử lý..." : "Thêm vào giỏ"}</span>
       </button>
 
       {open ? (
         mounted
           ? createPortal(
               <div
-                className="fixed inset-0 z-[120] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+                className="fixed inset-0 z-[120] flex items-center justify-center bg-slate-950/45 p-4 backdrop-blur-md"
                 onClick={(e) => {
                   e.preventDefault();
                   e.stopPropagation();
                   setOpen(false);
                 }}
               >
-                <div className="w-full max-w-xl overflow-hidden rounded-[2.5rem] border border-slate-200/80 dark:border-white/10 bg-white/95 dark:bg-zinc-950/95 shadow-2xl backdrop-blur-2xl">
-                  <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-white/10 bg-slate-50/70 dark:bg-zinc-900/50 px-6 py-5">
+                <div className="liquid-glass-ultra w-full max-w-xl overflow-hidden rounded-[2.5rem]">
+                  <div className="flex items-center justify-between border-b border-white/50 dark:border-white/10 bg-white/40 dark:bg-white/[0.03] px-6 py-5">
                     <div>
                       <p className="text-[10px] font-black uppercase tracking-[0.2em] text-indigo-600 dark:text-cyan-400">Chọn biến thể</p>
                       <p className="font-headline text-xl font-black text-slate-900 dark:text-white">Thêm vào giỏ hàng</p>

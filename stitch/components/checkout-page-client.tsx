@@ -642,7 +642,8 @@ export function CheckoutPageClient() {
         </nav>
 
         {/* Stepper Card */}
-        <div className="rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/80 dark:bg-[#0c1017]/80 p-5 sm:p-6 backdrop-blur-xl shadow-sm">
+        <div className="relative overflow-hidden rounded-[2rem] liquid-glass-ultra p-5 sm:p-6">
+          <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/95 dark:via-cyan-300/60 to-transparent" />
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h1 className="font-headline text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 bg-clip-text text-transparent">
@@ -698,7 +699,7 @@ export function CheckoutPageClient() {
           <div className="lg:col-span-8 space-y-6">
             
             {/* 1. SẢN PHẨM */}
-            <section className="rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#0c1017]/90 shadow-sm backdrop-blur-xl overflow-hidden">
+            <section className="rounded-[2rem] liquid-glass-ultra overflow-hidden">
               <div className="border-b border-slate-100 dark:border-white/[0.06] bg-slate-50/70 dark:bg-white/[0.02] p-5 flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
                   <span className="material-symbols-outlined font-bold">shopping_bag</span>
@@ -771,7 +772,7 @@ export function CheckoutPageClient() {
             </section>
 
             {/* 2. ĐỊA CHỈ */}
-            <section className="rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#0c1017]/90 shadow-sm backdrop-blur-xl overflow-hidden">
+            <section className="rounded-[2rem] liquid-glass-ultra overflow-hidden">
               <div className="border-b border-slate-100 dark:border-white/[0.06] bg-slate-50/70 dark:bg-white/[0.02] p-5 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-orange-500/10 text-orange-600 dark:text-orange-400 border border-orange-500/20">
@@ -829,7 +830,7 @@ export function CheckoutPageClient() {
             </section>
 
             {/* 3. PHƯƠNG THỨC THANH TOÁN */}
-            <section className="rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#0c1017]/90 shadow-sm backdrop-blur-xl overflow-hidden">
+            <section className="rounded-[2rem] liquid-glass-ultra overflow-hidden">
               <div className="border-b border-slate-100 dark:border-white/[0.06] bg-slate-50/70 dark:bg-white/[0.02] p-5 flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                   <span className="material-symbols-outlined font-bold">payments</span>
@@ -876,7 +877,8 @@ export function CheckoutPageClient() {
           {/* CỘT PHẢI (SIDEBAR) */}
           <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-[90px]">
             {/* VOUCHER & SUMMARY */}
-            <div className="rounded-3xl border border-slate-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#0c1017]/90 shadow-xl shadow-slate-200/50 dark:shadow-none backdrop-blur-xl overflow-hidden">
+            <div className="relative rounded-[2.25rem] liquid-glass-ultra overflow-hidden">
+              <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/95 dark:via-cyan-300/60 to-transparent" />
               <div className="p-5 border-b border-slate-100 dark:border-white/[0.06]">
                 <h3 className="font-headline text-lg font-bold">Mã giảm giá</h3>
                 <button
@@ -962,7 +964,7 @@ export function CheckoutPageClient() {
                     void startSepayQr();
                   }}
                   disabled={paying || finalTotal < 0 || !userAddress}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 py-4 text-base font-black text-white shadow-xl shadow-indigo-500/30 transition-all hover:opacity-95 hover:shadow-2xl hover:shadow-indigo-500/40 hover:-translate-y-0.5 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl liquid-glass-btn-primary py-4 text-base font-black text-white transition-all hover:scale-[1.01] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none"
                 >
                   {paying ? (
                     <span className="material-symbols-outlined animate-spin text-[20px]">progress_activity</span>
@@ -990,9 +992,9 @@ export function CheckoutPageClient() {
 
       {/* MODAL / BOTTOM SHEET ADDRESS MANAGEMENT */}
       {openAddressForm && (
-        <div className="fixed inset-0 z-[100] flex flex-col justify-end sm:items-center sm:justify-center bg-black/60 backdrop-blur-sm animate-in fade-in duration-300" onClick={() => setOpenAddressForm(false)}>
+        <div className="fixed inset-0 z-[100] flex flex-col justify-end sm:items-center sm:justify-center bg-slate-950/60 backdrop-blur-md animate-in fade-in duration-300" onClick={() => setOpenAddressForm(false)}>
           <div 
-            className="w-full sm:max-w-2xl bg-white dark:bg-[#0c1017] border border-slate-200/80 dark:border-white/10 rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-in slide-in-from-bottom-10 sm:slide-in-from-bottom-4 duration-300 ease-out"
+            className="w-full sm:max-w-2xl liquid-glass-ultra rounded-t-[2.25rem] sm:rounded-[2.25rem] overflow-hidden flex flex-col max-h-[90vh] animate-in slide-in-from-bottom-10 sm:slide-in-from-bottom-4 duration-300 ease-out"
             onClick={e => e.stopPropagation()}
           >
             <div className="flex items-center justify-between p-5 border-b border-slate-100 dark:border-white/[0.06] bg-slate-50/70 dark:bg-white/[0.02]">

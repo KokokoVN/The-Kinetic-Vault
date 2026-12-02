@@ -202,16 +202,16 @@ export default async function HomePage({
 
         {/* ================= 3. CATEGORY SHOWCASE ================= */}
         <section className="relative z-10 px-4 sm:px-6 lg:px-8 py-8 my-2">
-          <div className="mx-auto max-w-screen-2xl rounded-[2.5rem] border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-zinc-950/70 p-6 sm:p-10 backdrop-blur-2xl shadow-sm dark:shadow-2xl transition-colors">
+          <div className="liquid-glass-ultra mx-auto max-w-screen-2xl rounded-[2.5rem] p-6 sm:p-10 transition-all">
             <div className="mb-8 flex flex-col items-center justify-center gap-2 text-center">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/10 px-3.5 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-cyan-600 dark:text-cyan-400 border border-cyan-500/25 shadow-sm">
+              <span className="liquid-glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-cyan-700 dark:text-cyan-300">
                 <span className="material-symbols-outlined text-xs">grid_view</span>
                 Khám phá bộ sưu tập
               </span>
               <h3 className="font-headline text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-slate-900 dark:text-white">
                 Danh mục <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-cyan-500 dark:from-indigo-400 dark:to-cyan-400">Nổi Bật</span>
               </h3>
-              <p className="max-w-md text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">
+              <p className="max-w-md text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium">
                 Chọn danh mục để tìm kiếm nhanh thiết bị công nghệ bạn quan tâm nhất.
               </p>
             </div>
@@ -221,7 +221,7 @@ export default async function HomePage({
 
         {/* ================= 4. FLASH SALE / SIÊU KHUYẾN MÃI ================= */}
         {saleProducts.length > 0 && (
-          <section id="san-pham-sale" className="relative z-10 px-4 sm:px-6 lg:px-8 py-16 my-8 overflow-hidden rounded-[3rem] border border-rose-500/25 bg-gradient-to-b from-rose-500/10 via-rose-50/40 to-transparent dark:from-rose-950/30 dark:via-[#0c0814] dark:to-transparent shadow-2xl">
+          <section id="san-pham-sale" className="liquid-glass-ultra relative z-10 mx-4 sm:mx-6 lg:mx-8 px-4 sm:px-8 py-16 my-8 overflow-hidden rounded-[3rem] !border-rose-400/35">
             <div className="absolute -left-40 top-0 h-96 w-96 rounded-full bg-rose-500/15 blur-[120px]" />
             <div className="absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-pink-500/15 blur-[120px]" />
 
@@ -350,19 +350,19 @@ export default async function HomePage({
         {/* ================= 9. FEATURED COLLECTION & FILTER ================= */}
         <section id="san-pham-noi-bat" className="relative z-10 px-4 sm:px-6 lg:px-8 py-16">
           <div className="mx-auto max-w-screen-2xl">
-            <div className="mb-12 rounded-[2.5rem] border border-slate-200/80 dark:border-white/[0.08] bg-gradient-to-br from-indigo-950/40 via-[#0e1422] to-cyan-950/30 p-8 md:p-12 shadow-2xl backdrop-blur-2xl relative overflow-hidden text-center">
-              <div className="pointer-events-none absolute top-0 right-0 h-64 w-64 rounded-full bg-indigo-500/15 blur-[80px]" />
-              <div className="pointer-events-none absolute bottom-0 left-0 h-64 w-64 rounded-full bg-cyan-500/15 blur-[80px]" />
+            <div className="liquid-glass-ultra mb-12 rounded-[2.5rem] p-8 md:p-12 relative overflow-hidden text-center">
+              <div className="pointer-events-none absolute top-0 right-0 h-64 w-64 rounded-full bg-indigo-500/20 blur-[80px]" />
+              <div className="pointer-events-none absolute bottom-0 left-0 h-64 w-64 rounded-full bg-cyan-500/20 blur-[80px]" />
               
               <div className="relative z-10 flex flex-col items-center justify-center">
-                <p className="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-indigo-400 shadow-sm backdrop-blur-md">
+                <p className="liquid-glass-pill inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.22em] text-indigo-700 dark:text-cyan-300">
                   <span className="material-symbols-outlined text-xs">deployed_code</span>
                   Featured Collection
                 </p>
-                <h3 className="mt-4 text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white">
-                  Tất Cả Sản Phẩm <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">Cao Cấp</span>
+                <h3 className="mt-4 font-headline text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-slate-900 dark:text-white">
+                  Tất Cả Sản Phẩm <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-cyan-500 dark:from-indigo-400 dark:to-cyan-400">Cao Cấp</span>
                 </h3>
-                <p className="mt-3 font-medium text-slate-300 max-w-xl text-sm md:text-base">
+                <p className="mt-3 font-medium text-slate-600 dark:text-slate-300 max-w-xl text-sm md:text-base">
                   {keyword
                     ? `Kết quả tìm kiếm cho "${keyword}"`
                     : Number.isFinite(categoryId) && categoryId > 0
@@ -377,10 +377,10 @@ export default async function HomePage({
               <div className="mx-auto flex w-max min-w-full justify-start md:justify-center gap-2.5 whitespace-nowrap">
                 <Link
                   href={keyword ? `/?q=${encodeURIComponent(keyword)}#san-pham-noi-bat` : "/#san-pham-noi-bat"}
-                  className={`inline-flex min-h-[44px] items-center justify-center rounded-2xl px-5 py-2 text-xs font-black uppercase tracking-wider transition-all shadow-sm ${
+                  className={`inline-flex min-h-[44px] items-center justify-center rounded-full px-5 py-2 text-xs font-black uppercase tracking-wider transition-all ${
                     !Number.isFinite(categoryId) || categoryId <= 0 
-                      ? "bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-lg shadow-indigo-500/25 scale-105" 
-                      : "bg-slate-100 dark:bg-white/[0.04] text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-white/[0.08] hover:text-slate-900 dark:hover:text-white border border-slate-200/80 dark:border-white/[0.06]"
+                      ? "liquid-glass-btn-primary text-white scale-105" 
+                      : "liquid-glass-btn text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white"
                   }`}
                 >
                   Tất cả ({products.length})
@@ -394,10 +394,10 @@ export default async function HomePage({
                     <Link
                       key={cat.id}
                       href={href}
-                      className={`inline-flex min-h-[44px] items-center justify-center rounded-2xl px-5 py-2 text-xs font-black uppercase tracking-wider transition-all shadow-sm ${
+                      className={`inline-flex min-h-[44px] items-center justify-center rounded-full px-5 py-2 text-xs font-black uppercase tracking-wider transition-all ${
                         active 
-                          ? "bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-lg shadow-indigo-500/25 scale-105" 
-                          : "bg-slate-100 dark:bg-white/[0.04] text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-white/[0.08] hover:text-slate-900 dark:hover:text-white border border-slate-200/80 dark:border-white/[0.06]"
+                          ? "liquid-glass-btn-primary text-white scale-105" 
+                          : "liquid-glass-btn text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white"
                       }`}
                     >
                       {cat.name}

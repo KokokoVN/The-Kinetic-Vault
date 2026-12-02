@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { resendLoginOtp } from "@/lib/api";
 import { FloatingNotice } from "@/components/floating-notice";
+import { buildClientDeviceFingerprint } from "@/lib/auth-fingerprint";
 
 type PendingLoginPayload = {
   username?: string;
@@ -69,6 +69,7 @@ export function TwoFactorPendingAutoLogin({ fromAdmin }: { fromAdmin: boolean })
   const [statusText, setStatusText] = useState("");
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);
+  const verifiedRef = useRef(false);
 
   const fallbackPath = useMemo(() => (fromAdmin ? "/admin/login" : "/login"), [fromAdmin]);
   const otpAppValue = useMemo(() => otpApp.join(""), [otpApp]);
@@ -85,37 +86,52 @@ export function TwoFactorPendingAutoLogin({ fromAdmin }: { fromAdmin: boolean })
 
   useEffect(() => {
     try {
+      const urlIdentity =
+        typeof window !== "undefined"
+          ? new URLSearchParams(window.location.search).get("identity")?.trim() ?? ""
+          : "";
       const raw = sessionStorage.getItem("pendingDeviceApprovalLogin");
-      if (!raw) return;
-      const payload = JSON.parse(raw) as PendingLoginPayload;
-      const identity = String(payload.username ?? "").trim();
+      const payload = raw ? (JSON.parse(raw) as PendingLoginPayload) : null;
+      const identity = String(payload?.username ?? urlIdentity).trim();
+      if (!identity) return;
+      if (!raw) {
+        sessionStorage.setItem(
+          "pendingDeviceApprovalLogin",
+          JSON.stringify({ username: identity, context: fromAdmin ? "admin" : "user", at: Date.now() }),
+        );
+      }
       const storedFp = sessionStorage.getItem("pendingDeviceFingerprint") ?? "";
       if (storedFp) {
         setDeviceFingerprint(storedFp);
         return;
       }
-      if (identity) {
-        const generated = typeof window !== "undefined" ? window.btoa(identity).replace(/=+$/g, "").slice(0, 32) : identity.slice(0, 32);
+      const generated = buildClientDeviceFingerprint(identity);
+      if (generated) {
         sessionStorage.setItem("pendingDeviceFingerprint", generated);
         setDeviceFingerprint(generated);
       }
     } catch {
       // no-op
     }
-  }, []);
+  }, [fromAdmin]);
 
   const loadIdentity = () => {
     try {
       const raw = sessionStorage.getItem("pendingDeviceApprovalLogin");
       const payload = raw ? (JSON.parse(raw) as PendingLoginPayload) : null;
-      return payload?.username?.trim() ?? "";
+      const fromStorage = payload?.username?.trim() ?? "";
+      if (fromStorage) return fromStorage;
+      if (typeof window !== "undefined") {
+        return new URLSearchParams(window.location.search).get("identity")?.trim() ?? "";
+      }
+      return "";
     } catch {
       return "";
     }
   };
 
   const handleVerifyApp = async () => {
-    if (!canSubmitApp) return;
+    if (!canSubmitApp || loading || verifiedRef.current) return;
     const identity = loadIdentity();
     if (!identity) {
       setFailed(true);
@@ -133,6 +149,7 @@ export function TwoFactorPendingAutoLogin({ fromAdmin }: { fromAdmin: boolean })
       if (!res.ok || !data.ok) {
         throw new Error(data.message || "Mã xác thực không hợp lệ.");
       }
+      verifiedRef.current = true;
       try {
         sessionStorage.removeItem("pendingDeviceApprovalLogin");
         sessionStorage.removeItem("pendingDeviceFingerprint");
@@ -146,12 +163,14 @@ export function TwoFactorPendingAutoLogin({ fromAdmin }: { fromAdmin: boolean })
       setStatusText(e instanceof Error ? e.message : "Mã xác thực không hợp lệ.");
       setOtpApp(Array.from({ length: 6 }, () => ""));
     } finally {
-      setLoading(false);
+      if (!verifiedRef.current) {
+        setLoading(false);
+      }
     }
   };
 
   const handleVerifyEmail = async () => {
-    if (!canSubmitEmail) return;
+    if (!canSubmitEmail || loading || verifiedRef.current) return;
     const identity = loadIdentity();
     if (!identity) {
       setFailed(true);
@@ -169,6 +188,7 @@ export function TwoFactorPendingAutoLogin({ fromAdmin }: { fromAdmin: boolean })
       if (!res.ok || !data.ok) {
         throw new Error(data.message || "Mã OTP không hợp lệ hoặc đã hết hạn.");
       }
+      verifiedRef.current = true;
       try {
         sessionStorage.removeItem("pendingDeviceApprovalLogin");
         sessionStorage.removeItem("pendingDeviceFingerprint");
@@ -182,13 +202,15 @@ export function TwoFactorPendingAutoLogin({ fromAdmin }: { fromAdmin: boolean })
       setStatusText(e instanceof Error ? e.message : "Mã OTP không hợp lệ hoặc đã hết hạn.");
       setOtpEmail(Array.from({ length: 8 }, () => ""));
     } finally {
-      setLoading(false);
+      if (!verifiedRef.current) {
+        setLoading(false);
+      }
     }
   };
 
   // Tự động kiểm tra mã khi nhập đủ số (Auto-Submit)
   useEffect(() => {
-    if (mode === "app" && canSubmitApp && !loading) {
+    if (mode === "app" && canSubmitApp && !loading && !verifiedRef.current) {
       const timer = setTimeout(() => {
         void handleVerifyApp();
       }, 150);
@@ -197,7 +219,7 @@ export function TwoFactorPendingAutoLogin({ fromAdmin }: { fromAdmin: boolean })
   }, [mode, canSubmitApp, loading]);
 
   useEffect(() => {
-    if (mode === "email" && canSubmitEmail && !loading) {
+    if (mode === "email" && canSubmitEmail && !loading && !verifiedRef.current) {
       const timer = setTimeout(() => {
         void handleVerifyEmail();
       }, 150);
@@ -207,15 +229,20 @@ export function TwoFactorPendingAutoLogin({ fromAdmin }: { fromAdmin: boolean })
 
   const handleResendEmail = async () => {
     const identity = loadIdentity();
-    if (!identity || cooldown > 0 || !deviceFingerprint) return;
+    if (!identity || cooldown > 0 || !deviceFingerprint || loading || verifiedRef.current) return;
     try {
       setLoading(true);
-      const ok = await resendLoginOtp({ identity, deviceFingerprint });
-      if (!ok) {
-        throw new Error("Gửi lại OTP thất bại");
+      const res = await fetch("/api/auth/login-otp/resend", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ identity, deviceFingerprint }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string };
+      if (!res.ok || !data.ok) {
+        throw new Error(data.message || "Gửi lại OTP thất bại");
       }
       setOtpEmail(Array.from({ length: 8 }, () => ""));
-      setStatusText("Đã gửi lại mã OTP mới vào hộp thư.");
+      setStatusText(data.message || "Đã gửi lại mã OTP mới vào hộp thư.");
       setCooldown(60);
       setFailed(false);
     } catch (e) {

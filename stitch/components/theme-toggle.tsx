@@ -15,7 +15,7 @@ export function ThemeToggle() {
       <button 
         type="button" 
         aria-label="Chuyển chế độ sáng/tối" 
-        className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-slate-200/70 dark:border-white/10 bg-white/70 dark:bg-white/[0.04] text-slate-600 dark:text-zinc-300 shadow-xs backdrop-blur-xl transition-all"
+        className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl liquid-glass-btn text-slate-600 dark:text-zinc-300 transition-all"
       >
         <span className="material-symbols-outlined text-[19px]">light_mode</span>
       </button>
@@ -28,7 +28,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="group relative flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-white/[0.05] text-slate-700 dark:text-zinc-300 shadow-xs backdrop-blur-xl transition-all duration-300 hover:border-indigo-500/50 hover:bg-indigo-50/80 dark:hover:bg-cyan-500/10 hover:text-indigo-600 dark:hover:text-cyan-300 hover:shadow-[0_0_16px_rgba(99,102,241,0.25)] hover:scale-105 active:scale-95"
+      className="group relative flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl liquid-glass-btn text-slate-700 dark:text-zinc-300 transition-all duration-300 hover:text-indigo-600 dark:hover:text-cyan-300 hover:scale-105 active:scale-95"
       title={isDark ? "Chuyển sang giao diện Sáng" : "Chuyển sang giao diện Tối"}
       aria-label="Chuyển chế độ sáng/tối"
     >

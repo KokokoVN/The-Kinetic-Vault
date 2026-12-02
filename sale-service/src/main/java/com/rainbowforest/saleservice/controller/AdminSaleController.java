@@ -245,9 +245,13 @@ public class AdminSaleController {
         }
         // Validate magic bytes (chống bypass extension).
         try (java.io.InputStream is = file.getInputStream()) {
-            byte[] head = new byte[8];
-            int read = is.read(head);
-            if (read < 4) {
+            byte[] head = new byte[12];
+            int total = 0;
+            int read;
+            while (total < head.length && (read = is.read(head, total, head.length - total)) != -1) {
+                total += read;
+            }
+            if (total < 4) {
                 return ResponseEntity.badRequest().body(java.util.Map.of("message", "File không hợp lệ"));
             }
             boolean validMagic = false;
@@ -256,12 +260,9 @@ public class AdminSaleController {
             } else if (ext.equals(".png")) {
                 validMagic = head[0] == (byte) 0x89 && head[1] == 'P' && head[2] == 'N' && head[3] == 'G';
             } else if (ext.equals(".webp")) {
-                validMagic = head[0] == 'R' && head[1] == 'I' && head[2] == 'F' && head[3] == 'F';
-                if (validMagic && read >= 12) {
-                    byte[] extBytes = new byte[4];
-                    int n = is.read(extBytes);
-                    validMagic = n == 4 && extBytes[0] == 'W' && extBytes[1] == 'E' && extBytes[2] == 'B' && extBytes[3] == 'P';
-                }
+                validMagic = total >= 12
+                        && head[0] == 'R' && head[1] == 'I' && head[2] == 'F' && head[3] == 'F'
+                        && head[8] == 'W' && head[9] == 'E' && head[10] == 'B' && head[11] == 'P';
             }
             if (!validMagic) {
                 return ResponseEntity.badRequest().body(java.util.Map.of("message", "Nội dung file không khớp extension"));

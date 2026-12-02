@@ -37,10 +37,10 @@ export default async function ResetPasswordPage({
 
   if (!token) {
     return (
-      <div className="relative min-h-screen w-full bg-slate-950 text-slate-100 flex items-center justify-center p-4 sm:p-6 md:p-10 overflow-hidden font-sans">
+      <div className="dark aurora-bg relative min-h-screen w-full bg-slate-950/90 text-slate-100 flex items-center justify-center p-4 sm:p-6 md:p-10 overflow-hidden font-sans">
         <FloatingNotice message="Liên kết đặt lại mật khẩu không hợp lệ hoặc đã hết hạn." variant="error" />
         
-        <div className="relative z-10 w-full max-w-[520px] rounded-[2.5rem] bg-slate-900/70 backdrop-blur-2xl border border-slate-800/80 p-8 sm:p-12 shadow-[0_30px_90px_-20px_rgba(0,0,0,0.8)] text-center space-y-6">
+        <div className="relative z-10 w-full max-w-[520px] rounded-[2.5rem] liquid-glass-ultra p-8 sm:p-12 text-center space-y-6">
           <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-red-500/20 text-red-400 border border-red-500/30">
             <span className="material-symbols-outlined text-[40px]">link_off</span>
           </div>
@@ -52,7 +52,7 @@ export default async function ResetPasswordPage({
           </div>
           <Link
             href="/forgot-password"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 py-3.5 text-sm font-bold text-white shadow-xl shadow-blue-600/25 transition-all hover:scale-[1.01]"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl liquid-glass-btn-primary py-3.5 text-sm font-bold text-white transition-all hover:scale-[1.01]"
           >
             Gửi lại yêu cầu quên mật khẩu
           </Link>
@@ -62,24 +62,25 @@ export default async function ResetPasswordPage({
   }
 
   return (
-    <div className="relative min-h-screen w-full bg-slate-950 text-slate-100 flex items-center justify-center p-4 sm:p-6 md:p-10 overflow-hidden font-sans">
+    <div className="dark aurora-bg relative min-h-screen w-full bg-slate-950/90 text-slate-100 flex items-center justify-center p-4 sm:p-6 md:p-10 overflow-hidden font-sans">
       {hasError ? (
         <FloatingNotice message="Không thể đặt lại mật khẩu. Token có thể hết hạn hoặc mật khẩu chưa hợp lệ." variant="error" />
       ) : null}
       
       {/* Background Animated Lights */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute -top-[20%] left-[20%] w-[650px] h-[650px] rounded-full bg-gradient-to-br from-indigo-600/25 to-cyan-500/20 blur-[130px] animate-pulse" style={{ animationDuration: '7s' }} />
-        <div className="absolute -bottom-[20%] right-[10%] w-[600px] h-[600px] rounded-full bg-gradient-to-tr from-blue-600/25 to-purple-600/20 blur-[140px] animate-pulse" style={{ animationDuration: '10s', animationDelay: '2s' }} />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b15_1px,transparent_1px),linear-gradient(to_bottom,#1e293b15_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
+        <div className="liquid-orb-slow absolute -top-[20%] left-[20%] w-[650px] h-[650px] rounded-full bg-gradient-to-br from-indigo-600/25 to-cyan-500/20 blur-[130px]" />
+        <div className="liquid-orb-reverse absolute -bottom-[20%] right-[10%] w-[600px] h-[600px] rounded-full bg-gradient-to-tr from-blue-600/25 to-purple-600/20 blur-[140px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
       </div>
 
       {/* Main Container Card */}
-      <div className="relative z-10 w-full max-w-[540px] rounded-[2.5rem] bg-slate-900/70 backdrop-blur-2xl border border-slate-800/80 p-8 sm:p-12 shadow-[0_30px_90px_-20px_rgba(0,0,0,0.8)] overflow-hidden">
+      <div className="relative z-10 w-full max-w-[540px] rounded-[2.5rem] liquid-glass-ultra p-8 sm:p-12 overflow-hidden">
+        <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/70 to-transparent" />
         
         {/* Header Icon */}
         <div className="mb-8 flex flex-col items-center justify-center text-center">
-          <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-tr from-indigo-600 via-blue-600 to-cyan-400 text-white shadow-xl shadow-indigo-500/20 mb-4">
+          <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-tr from-indigo-600 via-blue-600 to-cyan-400 text-white shadow-xl shadow-indigo-500/20 mb-4 ring-1 ring-white/30">
             <span className="material-symbols-outlined text-[40px] font-black">password</span>
           </div>
           <span className="text-[11px] font-extrabold uppercase tracking-[0.3em] text-cyan-400 block mb-1">Thiết Lập Mật Khẩu Mới</span>
@@ -108,7 +109,7 @@ export default async function ResetPasswordPage({
                 required
                 minLength={8}
                 placeholder="Ít nhất 8 ký tự"
-                className="w-full rounded-2xl bg-slate-950/80 border border-slate-700/80 py-3.5 pl-14 pr-4 text-sm font-semibold text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-4 focus:ring-cyan-500/10 transition-all"
+                className="w-full rounded-2xl liquid-glass-input py-3.5 pl-14 pr-4 text-sm font-semibold text-white placeholder-slate-500 outline-none transition-all"
               />
             </div>
           </div>
@@ -128,14 +129,14 @@ export default async function ResetPasswordPage({
                 required
                 minLength={8}
                 placeholder="Xác nhận mật khẩu mới"
-                className="w-full rounded-2xl bg-slate-950/80 border border-slate-700/80 py-3.5 pl-14 pr-4 text-sm font-semibold text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-4 focus:ring-cyan-500/10 transition-all"
+                className="w-full rounded-2xl liquid-glass-input py-3.5 pl-14 pr-4 text-sm font-semibold text-white placeholder-slate-500 outline-none transition-all"
               />
             </div>
           </div>
 
           <button
             type="submit"
-            className="group relative w-full overflow-hidden rounded-2xl bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-500 py-4 font-black text-sm text-white shadow-xl shadow-indigo-600/25 transition-all hover:scale-[1.01] hover:shadow-indigo-500/40 active:scale-[0.99] flex items-center justify-center gap-2 mt-4"
+            className="group relative w-full overflow-hidden rounded-2xl liquid-glass-btn-primary py-4 font-black text-sm text-white transition-all hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2 mt-4"
           >
             <span className="uppercase tracking-wider">Lưu Mật Khẩu Mới</span>
             <span className="material-symbols-outlined text-[20px] transition-transform group-hover:translate-x-1">
@@ -145,7 +146,7 @@ export default async function ResetPasswordPage({
         </form>
 
         {/* Footer Redirect Link */}
-        <div className="mt-8 pt-6 border-t border-slate-800/80 text-center">
+        <div className="mt-8 pt-6 border-t border-white/10 text-center">
           <Link
             href="/login"
             className="inline-flex items-center gap-2 text-xs font-bold text-slate-400 hover:text-cyan-400 transition-colors"

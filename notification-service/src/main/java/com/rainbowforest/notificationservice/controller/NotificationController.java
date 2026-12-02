@@ -25,6 +25,9 @@ public class NotificationController {
     private final NotificationDispatchService dispatchService;
     private final ActivityLogPublisher activityLogPublisher;
 
+    @org.springframework.beans.factory.annotation.Value("${internal.service.secret:}")
+    private String expectedInternalSecret;
+
     public NotificationController(
             NotificationDispatchService dispatchService,
             ActivityLogPublisher activityLogPublisher) {
@@ -75,11 +78,12 @@ public class NotificationController {
     public ResponseEntity<NotificationMessage> getById(
             @PathVariable Long id,
             @RequestHeader(value = "X-User-Id", required = false) String userId,
-            @RequestHeader(value = "X-User-Role", required = false) String role) {
+            @RequestHeader(value = "X-User-Role", required = false) String role,
+            HttpServletRequest req) {
         return dispatchService.findById(id)
                 .map(msg -> {
-                    // IDOR protection: chỉ chủ sở hữu hoặc admin mới xem được.
-                    if (!canAccess(msg, userId, role)) {
+                    // IDOR protection: chỉ chủ sở hữu, admin hoặc BFF nội bộ mới xem được.
+                    if (!hasValidInternalSecret(req) && !canAccess(msg, userId, role)) {
                         log.warn("IDOR attempt: user={} tried to access notification={}", userId, id);
                         return new ResponseEntity<NotificationMessage>(HttpStatus.FORBIDDEN);
                     }
@@ -89,16 +93,17 @@ public class NotificationController {
     }
 
     /**
-     * GET /lookup?email=... - Chỉ admin hoặc chính chủ (qua X-User-Id) mới tra cứu.
+     * GET /lookup?email=... - Chỉ admin, internal BFF đã xác thực hoặc chính chủ mới tra cứu.
      * Tránh email enumeration và lộ notification của người khác.
      */
     @GetMapping(value = "/lookup", params = "email")
     public ResponseEntity<List<NotificationMessage>> byRecipient(
             @RequestParam String email,
             @RequestHeader(value = "X-User-Id", required = false) String userId,
-            @RequestHeader(value = "X-User-Role", required = false) String role) {
-        // Chỉ cho phép admin lookup; người dùng thường phải dùng /users/{id}/notifications.
-        if (!"ADMIN".equalsIgnoreCase(role)) {
+            @RequestHeader(value = "X-User-Role", required = false) String role,
+            HttpServletRequest req) {
+        boolean isAdmin = role != null && role.toUpperCase().contains("ADMIN");
+        if (!isAdmin && !hasValidInternalSecret(req)) {
             log.warn("Unauthorized notification lookup attempt: user={}, email={}", userId, maskRecipient(email));
             return new ResponseEntity<>(HttpStatus.FORBIDDEN);
         }
@@ -107,16 +112,17 @@ public class NotificationController {
     }
 
     /**
-     * PATCH /{id}/read - Mark read. Yêu cầu ownership check.
+     * PATCH /{id}/read - Mark read. Yêu cầu ownership check hoặc internal BFF.
      */
     @PatchMapping("/{id}/read")
     public ResponseEntity<NotificationMessage> markRead(
             @PathVariable Long id,
             @RequestHeader(value = "X-User-Id", required = false) String userId,
-            @RequestHeader(value = "X-User-Role", required = false) String role) {
+            @RequestHeader(value = "X-User-Role", required = false) String role,
+            HttpServletRequest req) {
         return dispatchService.findById(id)
                 .map(msg -> {
-                    if (!canAccess(msg, userId, role)) {
+                    if (!hasValidInternalSecret(req) && !canAccess(msg, userId, role)) {
                         log.warn("IDOR attempt on markRead: user={} tried notification={}", userId, id);
                         return new ResponseEntity<NotificationMessage>(HttpStatus.FORBIDDEN);
                     }
@@ -144,11 +150,24 @@ public class NotificationController {
                 .orElse(new ResponseEntity<>(HttpStatus.NOT_FOUND));
     }
 
+    private boolean hasValidInternalSecret(HttpServletRequest req) {
+        if (req == null || expectedInternalSecret == null || expectedInternalSecret.trim().isEmpty()) {
+            return false;
+        }
+        String header = req.getHeader("X-Internal-Secret");
+        if (header == null) {
+            return false;
+        }
+        return java.security.MessageDigest.isEqual(
+                expectedInternalSecret.getBytes(java.nio.charset.StandardCharsets.UTF_8),
+                header.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    }
+
     /**
      * Check quyền truy cập: admin hoặc chủ sở hữu notification.
      */
     private boolean canAccess(NotificationMessage msg, String userIdHeader, String role) {
-        if ("ADMIN".equalsIgnoreCase(role)) {
+        if (role != null && role.toUpperCase().contains("ADMIN")) {
             return true;
         }
         if (userIdHeader == null || userIdHeader.trim().isEmpty() || msg == null) {

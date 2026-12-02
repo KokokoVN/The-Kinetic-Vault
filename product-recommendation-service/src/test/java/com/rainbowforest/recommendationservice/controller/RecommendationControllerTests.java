@@ -123,7 +123,9 @@ public class RecommendationControllerTests {
         when(recommendationService.saveRecommendation(any(Recommendation.class))).thenReturn(recommendation);
         
         //then
-        mockMvc.perform(post("/{userId}/recommendations/{productId}",USER_ID, PRODUCT_ID).param("rating", RATING.toString()).content(requestJson).contentType(MediaType.APPLICATION_JSON_UTF8))
+        mockMvc.perform(post("/{userId}/recommendations/{productId}",USER_ID, PRODUCT_ID)
+                .header("X-User-Id", USER_ID.toString())
+                .param("rating", RATING.toString()).content(requestJson).contentType(MediaType.APPLICATION_JSON_UTF8))
                 .andExpect(status().isCreated())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON_UTF8))
                 .andExpect(jsonPath("$.rating").value(RATING));

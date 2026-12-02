@@ -15,17 +15,18 @@ export default async function DeviceApprovalPendingPage({
   const fromAdmin = String(sp?.from ?? "").trim().toLowerCase() === "admin";
 
   return (
-    <div className="relative min-h-screen w-full bg-[#07090e] text-zinc-100 flex items-center justify-center p-4 sm:p-6 lg:p-10 overflow-x-hidden">
+    <div className="dark aurora-bg relative min-h-screen w-full bg-[#060913]/90 text-zinc-100 flex items-center justify-center p-4 sm:p-6 lg:p-10 overflow-x-hidden">
       {/* Background ambient glowing gradient orbs */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -left-40 h-[650px] w-[650px] rounded-full bg-gradient-to-tr from-cyan-500/20 via-indigo-600/10 to-blue-500/15 blur-[150px]" />
-        <div className="absolute top-1/3 -right-40 h-[700px] w-[700px] rounded-full bg-gradient-to-bl from-indigo-500/20 via-purple-600/10 to-cyan-500/15 blur-[160px]" />
+        <div className="liquid-orb-slow absolute -top-40 -left-40 h-[650px] w-[650px] rounded-full bg-gradient-to-tr from-cyan-500/20 via-indigo-600/15 to-blue-500/15 blur-[150px]" />
+        <div className="liquid-orb-reverse absolute top-1/3 -right-40 h-[700px] w-[700px] rounded-full bg-gradient-to-bl from-indigo-500/20 via-purple-600/15 to-cyan-500/15 blur-[160px]" />
         <div className="absolute -bottom-40 left-1/3 h-[550px] w-[550px] rounded-full bg-blue-600/10 blur-[140px]" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff06_1px,transparent_1px),linear-gradient(to_bottom,#ffffff06_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
       </div>
 
       {/* Unified Luxury Container */}
-      <div className="relative z-10 w-full max-w-[1100px] rounded-3xl border border-white/10 bg-zinc-950/80 p-6 sm:p-10 lg:p-12 backdrop-blur-2xl shadow-2xl shadow-cyan-950/40">
+      <div className="relative z-10 w-full max-w-[1100px] rounded-[2.5rem] liquid-glass-ultra p-6 sm:p-10 lg:p-12 overflow-hidden">
+        <div className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/70 to-transparent" />
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
           {/* Left Panel: Security Brand Showcase */}
@@ -118,14 +119,14 @@ export default async function DeviceApprovalPendingPage({
                 href="https://mail.google.com/"
                 target="_blank"
                 rel="noreferrer"
-                className="flex-1 flex items-center justify-center space-x-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-600/25 transition-all hover:from-blue-500 hover:to-indigo-500"
+                className="flex-1 flex items-center justify-center space-x-2 rounded-2xl liquid-glass-btn-primary py-3.5 text-sm font-bold text-white transition-all hover:scale-[1.01]"
               >
                 <span className="material-symbols-outlined text-lg">mail</span>
                 <span>Mở Gmail</span>
               </a>
               <Link
                 href={fromAdmin ? "/admin/login" : "/login"}
-                className="flex-1 flex items-center justify-center space-x-2 rounded-xl border border-white/10 bg-white/5 py-3.5 text-sm font-bold text-zinc-300 transition-all hover:bg-white/10 hover:text-white"
+                className="flex-1 flex items-center justify-center space-x-2 rounded-2xl liquid-glass-btn py-3.5 text-sm font-bold text-zinc-200 transition-all hover:text-white"
               >
                 <span className="material-symbols-outlined text-lg">arrow_back</span>
                 <span>Quay lại đăng nhập</span>
